@@ -3,11 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --bg: #111114;
-  --surface: rgba(25, 24, 29, 0.78);
-  --surface-2: rgba(34, 32, 39, 0.85);
-  --orange: #ff6a1a;
-  --red: #ff2626;
+  --bg: #16161a;
+  --surface: rgba(30, 30, 36, 0.72);
+  --surface-solid: #1e1e24;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 html.lenis,
@@ -22,36 +21,37 @@ html.lenis body {
 body {
   background-color: var(--bg);
   color: #ffffff;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Subtle cinema film grain */
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Soft cinema grain */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Atmospheric moving fog clouds (light-black + warm orange/red ember diffusion) */
-@keyframes fogDriftA {
-  0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
-  50% { transform: translate3d(5%, 3%, 0) scale(1.08); }
+/* Balanced atmospheric neutral-charcoal fog with subtle warm coral edge wisps */
+@keyframes mistFloatA {
+  0%, 100% { transform: translate3d(-3%, -1%, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
 }
-@keyframes fogDriftB {
-  0%, 100% { transform: translate3d(4%, 2%, 0) scale(1.05); }
-  50% { transform: translate3d(-5%, -3%, 0) scale(0.96); }
-}
-@keyframes emberSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@keyframes mistFloatB {
+  0%, 100% { transform: translate3d(3%, 1%, 0) scale(1.04); }
+  50% { transform: translate3d(-3%, -2%, 0) scale(0.98); }
 }
 @keyframes lineDashFlow {
-  0% { stroke-dashoffset: 320; }
+  0% { stroke-dashoffset: 240; }
   100% { stroke-dashoffset: 0; }
 }
 @keyframes marquee-scroll {
@@ -59,37 +59,37 @@ body::before {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-.fog-layer-a {
-  background: radial-gradient(ellipse 65% 50% at 22% 28%, rgba(255, 92, 26, 0.16), transparent 68%),
-              radial-gradient(ellipse 55% 45% at 78% 20%, rgba(239, 35, 60, 0.14), transparent 70%);
-  animation: fogDriftA 18s ease-in-out infinite;
+.fog-veil-a {
+  background: radial-gradient(ellipse 65% 50% at 72% 28%, rgba(255, 255, 255, 0.055), transparent 68%),
+              radial-gradient(ellipse 45% 40% at 85% 35%, rgba(255, 107, 43, 0.08), transparent 68%);
+  animation: mistFloatA 20s ease-in-out infinite;
 }
 
-.fog-layer-b {
-  background: radial-gradient(ellipse 70% 55% at 65% 75%, rgba(255, 56, 20, 0.12), transparent 70%),
-              radial-gradient(ellipse 60% 45% at 20% 80%, rgba(255, 115, 29, 0.1), transparent 68%);
-  animation: fogDriftB 22s ease-in-out infinite;
-}
-
-.ember-ring-spin {
-  animation: emberSpin 8s linear infinite;
+.fog-veil-b {
+  background: radial-gradient(ellipse 60% 45% at 18% 72%, rgba(255, 255, 255, 0.045), transparent 68%),
+              radial-gradient(ellipse 40% 35% at 25% 82%, rgba(244, 63, 94, 0.065), transparent 70%);
+  animation: mistFloatB 24s ease-in-out infinite;
 }
 
 .plasma-stroke-flow {
-  stroke-dasharray: 18 14;
-  animation: lineDashFlow 4s linear infinite;
+  stroke-dasharray: 12 12;
+  animation: lineDashFlow 5s linear infinite;
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-.display-syne {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
-  letter-spacing: -0.04em;
+/* Custom thin horizontal scrollbar for slide thumbnail strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

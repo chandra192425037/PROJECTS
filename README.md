@@ -3,7 +3,7 @@
 **Full-Stack 2025–2026 AI/ML, Cybersecurity, Cloud & Core Engineering Monorepo**  
 **Author:** G Chandravardhan Reddy (`192425037`, B.Tech Artificial Intelligence & Machine Learning)
 
-This repository consolidates all **15 full-stack engineering applications** built across core computer science, data science, cybersecurity, cloud, and AI/ML domains into one clean, production-structured codebase.
+This repository consolidates all **16 full-stack engineering applications** built across core computer science, data science, cybersecurity, cloud, NLP, and AI/ML domains into one clean, production-structured codebase.
 
 ---
 
@@ -26,6 +26,7 @@ This repository consolidates all **15 full-stack engineering applications** buil
 | `TINS-PROJECT` | CSA6304 — Threat Intelligence & Network Security | **ExtensionWatch TINS** | `http://127.0.0.1:5001` |
 | `CNS-PROJECT` | CSA5119 — Cryptography and Network Security | **CryptoVote CNS** | `http://127.0.0.1:5002` |
 | `ENGINEERING-PORTFOLIO` | Unified B.Tech AI & ML Portfolio | **Engineering Showcase & Lab Portfolio** | `http://127.0.0.1:5173` |
+| `NLP-PROJECT` | DSA0310 — Natural Language Processing | **NeuroSum AI** | `Local Full-Stack App` |
 
 ---
 
@@ -135,6 +136,13 @@ This repository consolidates all **15 full-stack engineering applications** buil
 - **What we used:** React 18, TypeScript, Vite, Tailwind CSS, Three.js, GSAP (ScrollTrigger), Lenis smooth scroll, Framer Motion, and Lucide React.
 - **What we implemented:** Interactive holographic project cards, magnetic buttons, odometer engineering metrics, scroll-velocity skill marquee, WebGL backdrop shaders, and categorized project explorer linking live ports (`8001`–`8012`, `5001`, `5002`) and GitHub repos.
 - **What we contributed:** Designed and built the consolidated React + GSAP + Three.js + Lenis showcase cataloging the complete 3-year B.Tech AI & ML engineering portfolio.
+
+### 16. NeuroSum AI (`NLP-PROJECT`)
+- **Course:** DSA0310 — Natural Language Processing
+- **What it is:** A hybrid extractive-abstractive text summarization & factual verification research laboratory eliminating LLM hallucinations by coupling DistilBERT + Bi-TLSTM + GAN-RL salience selection with LLM synthesis and atomic claim source grounding.
+- **What we used:** Python 3.14, FastAPI, Uvicorn, SQLite, PyTorch, HuggingFace Transformers (DistilBERT), Scikit-Learn, SciPy, NLTK, spaCy, rouge-score, pypdf, React 19, TypeScript, Vite 8, Tailwind CSS, Framer Motion, Three.js, jsPDF, and Lucide React.
+- **What we implemented:** 3-stage summarization & verification pipeline (`extractive`, `abstractive`, `verification`, `evaluation`), safe CSV/XLSX/TXT/PDF dataset ingestion with strict disjoint Train/Val/Test splitting, controlled 3-model benchmarking (Extractive-Only vs Abstractive-Only vs Proposed Hybrid with ROUGE-1/2/L, BERTScore, FCS %), side-by-side experiment history comparisons, interactive 3D neural particle network, and IEEE/ACM-style PDF/CSV report export.
+- **What we contributed:** Architected the hybrid GAN-RL + LLM + atomic-claim NLI verification pipeline, implemented leak-free dataset splitting and 3-model experimentation lab routes, built the React 19 + Three.js + jsPDF research UI, and integrated SQLite checkpoint persistence.
 
 
 ---

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 /**
  * Refined Magnetic Pill Button with clean Coral-Orange -> Rose Gradient Accent.
@@ -193,6 +193,87 @@ export function DiscreteExpandingTabs({
         );
       })}
     </div>
+  );
+}
+
+/**
+ * True Scroll-Driven 3D Z-Depth Stage Wrapper (Dora AI / Immersive Studio style):
+ * Drives rotateX, translateZ, scale, and opacity smoothly from viewport scroll progress.
+ */
+export function SpatialScrollStage({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+
+  const rotateX = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [11, 0, 0, -9]);
+  const scale = useTransform(scrollYProgress, [0, 0.25, 0.78, 1], [0.91, 1, 1, 0.94]);
+  const y = useTransform(scrollYProgress, [0, 0.28, 0.75, 1], [56, 0, 0, -44]);
+  const opacity = useTransform(scrollYProgress, [0, 0.16, 0.85, 1], [0.15, 1, 1, 0.25]);
+
+  return (
+    <div ref={ref} className={`perspective-stage ${className}`}>
+      <motion.div
+        style={{
+          rotateX,
+          scale,
+          y,
+          opacity,
+          transformOrigin: '50% 50% -120px',
+        }}
+        className="preserve-3d will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Right-Edge 3D Flight Depth Rail & Live Z-Coordinate HUD.
+ */
+export function SpatialDepthHUD({
+  progress,
+  chapterLabel,
+}: {
+  progress: number;
+  chapterLabel: string;
+}) {
+  const depthMeters = (8 - progress * 106).toFixed(1);
+  const pct = Math.round(progress * 100);
+
+  return (
+    <>
+      {/* Fixed Bottom-Left Architectural Telemetry Pill */}
+      <div className="hidden sm:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-4 py-2 rounded-full bg-[#191920]/85 border border-white/10 backdrop-blur-2xl shadow-[0_14px_40px_rgba(0,0,0,0.55)] pointer-events-none">
+        <span className="w-2 h-2 rounded-sm bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e]" />
+        <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-white font-semibold">
+          {chapterLabel}
+        </span>
+        <span className="h-3 w-px bg-white/15" />
+        <span className="font-mono text-[11px] text-[#ff6b2b] tabular-nums">Z: {depthMeters}m</span>
+        <span className="font-mono text-[11px] text-zinc-400 tabular-nums">{pct}%</span>
+      </div>
+
+      {/* Fixed Right-Edge Laser Depth Scrub Rail */}
+      <div className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 pointer-events-none">
+        <span className="font-mono text-[9px] text-zinc-500 tracking-widest">00M</span>
+        <div className="relative w-1 h-44 rounded-full bg-white/10 overflow-hidden">
+          <div
+            className="w-full rounded-full bg-gradient-to-b from-[#ff6b2b] to-[#f43f5e] transition-[height] duration-75"
+            style={{ height: `${Math.max(6, pct)}%` }}
+          />
+        </div>
+        <span className="font-mono text-[9px] text-[#ff6b2b] tracking-widest">-98M</span>
+      </div>
+    </>
   );
 }
 

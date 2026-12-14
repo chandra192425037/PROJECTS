@@ -85,6 +85,23 @@ body::before {
   animation-play-state: paused;
 }
 
+.perspective-stage {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Architectural laser scanline subtle overlay on monolith hover */
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
 /* Custom thin horizontal scrollbar for slide thumbnail strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

@@ -1,4 +1,4 @@
-# MY PROJECT
+# PROJECTS
 
 **Full-Stack 2025–2026 AI/ML, Cybersecurity, Cloud & Core Engineering Monorepo**  
 **Author:** G Chandravardhan Reddy (`192425037`, B.Tech Artificial Intelligence & Machine Learning)

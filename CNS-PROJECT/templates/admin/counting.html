@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Vote Counting & Tally Cockpit - {{ election.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">MODULE 4 & 5: TALLY & PUBLICATION</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Decryption, Tallying & Result Publication</h1>
+                    <p class="text-secondary small mb-0">Election: <span class="text-dark fw-bold">{{ election.title }}</span> | Status: <span class="badge badge-cyber {% if election.status == 'OPEN' %}badge-open{% elif election.status == 'CLOSED' %}badge-closed{% elif election.status == 'PUBLISHED' %}badge-published{% else %}badge-draft{% endif %}">{{ election.status }}</span></p>
+                </div>
+                <a href="{{ url_for('admin.report', election_id=election.id) }}" class="btn btn-sm btn-cyber-outline">
+                    <i class="bi bi-file-earmark-pdf me-1"></i> Audit Report
+                </a>
+            </div>
+        </div>
+
+        <!-- Counting Protocol Guard Alert -->
+        {% if election.status == 'OPEN' %}
+            <div class="alert alert-warning border border-warning p-4 mb-4" style="background: rgba(245, 158, 11, 0.12); border-radius: 10px;">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-lock-fill text-warning fs-1 me-3"></i>
+                        <div>
+                            <h5 class="text-warning fw-bold mb-1">Decryption Locked: Election is Currently OPEN</h5>
+                            <p class="text-light small mb-0">
+                                Cryptographic rule: Ballots cannot be decrypted until the election has officially closed. Close the election to unlock the Authority private key decryption protocol.
+                            </p>
+                        </div>
+                    </div>
+                    <form method="POST" action="{{ url_for('admin.election_detail', election_id=election.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="set_status">
+                        <input type="hidden" name="status" value="CLOSED">
+                        <button type="submit" class="btn btn-warning fw-bold">
+                            <i class="bi bi-door-closed-fill me-1"></i> Close Election Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% elif election.status in ('CLOSED', 'TALLIED', 'PUBLISHED') %}
+            <!-- Counting Execution Banner -->
+            <div class="card card-cyber card-cyber-glow p-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h4 class="h5 text-light fw-bold mb-1">
+                            {% if results %}
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Election Votes Decrypted & Tallied
+                            {% else %}
+                                <i class="bi bi-unlock-fill text-cyan me-1"></i> Ready for Decryption & Vote Counting
+                            {% endif %}
+                        </h4>
+                        <p class="text-secondary small mb-0">
+                            {{ ballots_count }} accepted encrypted ballot(s) waiting in registry. Re-verifies voter RSA-PSS signatures before decrypting with the Authority's RSA-2048 private key.
+                        </p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <form method="POST" action="{{ url_for('admin.counting', election_id=election.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-cyber-cyan">
+                                <i class="bi bi-cpu me-1"></i> {% if results %}Re-Count & Sign Tally{% else %}Decrypt & Tally Votes{% endif %}
+                            </button>
+                        </form>
+
+                        {% if election.status == 'TALLIED' %}
+                            <form method="POST" action="{{ url_for('admin.publish_results', election_id=election.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-cyber-primary">
+                                    <i class="bi bi-globe me-1"></i> Publish Certified Results
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Tally Results Display -->
+        {% if results %}
+            <div class="card card-cyber mb-4">
+                <div class="card-header card-header-cyber d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-light"><i class="bi bi-bar-chart text-cyan me-2"></i> Computed Vote Breakdown</h5>
+                    <span class="badge bg-success-subtle text-success border border-success font-mono"><i class="bi bi-pen me-1"></i> Authority Signed</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-cyber align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Candidate Name</th>
+                                    <th>Party</th>
+                                    <th>Votes Counted</th>
+                                    <th>Vote Percentage</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in results | sort(attribute='vote_count', reverse=True) %}
+                                    {% set pct = (r.vote_count / first_result.total_votes_cast * 100) if first_result.total_votes_cast > 0 else 0 %}
+                                    <tr>
+                                        <td class="fw-bold text-light">{{ r.candidate.name }}</td>
+                                        <td><span class="badge bg-secondary-subtle text-secondary border border-secondary">{{ r.candidate.party }}</span></td>
+                                        <td class="font-mono fs-5 text-cyan fw-bold">{{ r.vote_count }}</td>
+                                        <td style="min-width: 180px;">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="progress flex-grow-1" style="height: 8px; background: #080d19;">
+                                                    <div class="progress-bar bg-info" role="progressbar" style="width: {{ pct }}%;"></div>
+                                                </div>
+                                                <small class="text-light font-mono">{{ "%.1f"|format(pct) }}%</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if r.is_winner %}
+                                                <span class="badge bg-warning-subtle text-warning border border-warning"><i class="bi bi-trophy"></i> Winner (+{{ r.winning_margin }})</span>
+                                            {% else %}
+                                                <span class="text-muted small">Contender</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authority Signature Card -->
+            <div class="card card-cyber p-4">
+                <h5 class="card-title text-light mb-3"><i class="bi bi-shield-check text-cyan me-2"></i> Authority Tally Digital Signature</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small d-block">Tally Canonical SHA-256 Digest</label>
+                        <span class="hash-pill font-mono">{{ first_result.tally_digest }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small d-block">Turnout / Registered Ratio</label>
+                        <span class="text-light fw-bold">{{ first_result.total_votes_cast }} / {{ first_result.total_registered_voters }} ({{ first_result.turnout_percentage }}%)</span>
+                    </div>
+                    <div class="col-12">
+                        <label class="text-muted small d-block">Authority RSA-PSS Digital Signature (Base64)</label>
+                        <textarea class="form-control form-control-cyber font-mono small" rows="3" readonly>{{ first_result.tally_signature_b64 }}</textarea>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

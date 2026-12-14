@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Hash Chain Verification & Tamper Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">MODULE 5: CRYPTOGRAPHIC AUDIT CONSOLE</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Audit Ledger & Hash Chain Verifier</h1>
+                    <p class="text-secondary small mb-0">Sequential SHA-256 block traversal, backward link validation, and tamper-detection testing</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('admin.audit') }}" class="btn btn-sm btn-cyber-cyan">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Verify Entire Chain
+                    </a>
+                    <!-- Simulate Tamper Button -->
+                    <form method="POST" action="{{ url_for('admin.audit') }}" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="simulate_tamper" value="true">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Demonstrate tamper detection for academic evaluation">
+                            <i class="bi bi-shield-slash me-1"></i> Simulate Tamper Test
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Result Banner -->
+        <div class="card card-cyber mb-4 {% if chain_valid %}card-cyber-glow{% else %}border-danger{% endif %}">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center">
+                    {% if chain_valid %}
+                        <i class="bi bi-shield-fill-check text-success fs-1 me-3"></i>
+                        <div>
+                            <h4 class="h5 text-success fw-bold mb-1">
+                                <i class="bi bi-check-circle me-1"></i> Hash Chain Integrity: 100% Verified
+                            </h4>
+                            <p class="text-light small mb-0">{{ chain_msg }}</p>
+                        </div>
+                    {% else %}
+                        <i class="bi bi-shield-fill-x text-danger fs-1 me-3"></i>
+                        <div>
+                            <h4 class="h5 text-danger fw-bold mb-1">
+                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Cryptographic Tampering Detected!
+                            </h4>
+                            <p class="text-light small mb-1">{{ chain_msg }}</p>
+                            {% if simulated %}
+                                <div class="badge bg-warning-subtle text-warning border border-warning">
+                                    <i class="bi bi-info-circle me-1"></i> Academic Simulation: Block details temporarily modified in memory. Integrity check instantly caught the discrepancy!
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Audit Chain Blocks List -->
+        <div class="card card-cyber mb-4">
+            <div class="card-header card-header-cyber d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-light"><i class="bi bi-link-45deg text-cyan me-2"></i> Immutable Audit Chain Blocks ({{ audit_logs|length }})</h5>
+                <span class="badge bg-dark border border-secondary text-secondary">Genesis: 64 Zeros</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-cyber align-middle font-mono small">
+                        <thead>
+                            <tr>
+                                <th>Block #</th>
+                                <th>Event Type</th>
+                                <th>Event ID</th>
+                                <th>Previous Hash</th>
+                                <th>Current Block Hash</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in audit_logs %}
+                                <tr>
+                                    <td class="text-cyan fw-bold">#{{ log.id }}</td>
+                                    <td>
+                                        <span class="badge bg-dark border border-secondary text-light">{{ log.event_type }}</span>
+                                    </td>
+                                    <td class="text-muted">{{ log.event_id }}</td>
+                                    <td>
+                                        <span class="hash-pill" title="{{ log.prev_hash }}">{{ log.prev_hash[:12] }}...</span>
+                                    </td>
+                                    <td>
+                                        <span class="hash-pill" style="color: #00f5d4;" title="{{ log.current_hash }}">{{ log.current_hash[:12] }}...</span>
+                                    </td>
+                                    <td class="text-secondary">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">No audit blocks recorded yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Online Voting System Using Cryptography - Capstone Project in Cryptography & Network Security">
+    <title>{% block title %}Secure Online Voting System{% endblock %} | CNS Cryptography</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom Cybersecurity Theme CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Primary Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-cyber sticky-top">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('public.index') }}">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Electoral Seal" width="36" height="36" class="me-2">
+                <span>E-VOTE<span class="text-cyan">SECURE</span></span>
+                <span class="badge bg-light border border-secondary text-primary ms-2 d-none d-md-inline" style="font-size: 0.65rem;">
+                    <i class="bi bi-shield-check me-1"></i> OFFICIAL VOTING SYSTEM
+                </span>
+            </a>
+
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.index' %}active{% endif %}" href="{{ url_for('public.index') }}">
+                            <i class="bi bi-house-door me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.results' or request.endpoint == 'public.election_results' %}active{% endif %}" href="{{ url_for('public.results') }}">
+                            <i class="bi bi-bar-chart me-1"></i> Certified Results
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.audit_status' %}active{% endif %}" href="{{ url_for('public.audit_status') }}">
+                            <i class="bi bi-link-45deg me-1"></i> Hash Chain Audit
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.verify_receipt' %}active{% endif %}" href="{{ url_for('public.verify_receipt') }}">
+                            <i class="bi bi-patch-check me-1"></i> Verify Receipt
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'public.about' %}active{% endif %}" href="{{ url_for('public.about') }}">
+                            <i class="bi bi-info-circle me-1"></i> Architecture & Security
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'ADMIN' %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-cyan fw-bold" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-fill-gear me-1"></i> Authority: {{ current_user.username }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg" aria-labelledby="adminDropdown">
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i> Authority Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.voters') }}"><i class="bi bi-people me-2"></i> Voter Registry</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.elections') }}"><i class="bi bi-collection me-2"></i> Elections Management</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.ballots') }}"><i class="bi bi-archive me-2"></i> Encrypted Ballots</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.audit') }}"><i class="bi bi-journal-code me-2"></i> Audit Hash Chain</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right me-2"></i> Secure Logout</a></li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-cyan fw-bold" href="#" id="voterDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-badge me-1"></i> Voter: {{ current_user.voter_id }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg" aria-labelledby="voterDropdown">
+                                    <li><a class="dropdown-item" href="{{ url_for('voter.dashboard') }}"><i class="bi bi-speedometer me-2"></i> Voter Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('voter.elections') }}"><i class="bi bi-check2-circle me-2"></i> Available Elections</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('voter.profile') }}"><i class="bi bi-key me-2"></i> Cryptographic Key</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right me-2"></i> Secure Logout</a></li>
+                                </ul>
+                            </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-sm btn-cyber-outline" href="{{ url_for('auth.login') }}">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-cyber-cyan" href="{{ url_for('auth.register') }}">
+                                <i class="bi bi-person-plus me-1"></i> Voter Registration
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow-1 py-4">
+        <div class="container-fluid px-lg-4">
+            
+            <!-- Flash Message Alerts -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="row justify-content-center mb-3">
+                        <div class="col-12 col-xl-10">
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category if category != 'danger' else 'danger' }} alert-dismissible fade show border-0 shadow-sm" role="alert" style="border-radius: 8px;">
+                                    <div class="d-flex align-items-center">
+                                        {% if category == 'success' %}
+                                            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                                        {% elif category == 'danger' %}
+                                            <i class="bi bi-shield-x me-2 fs-5"></i>
+                                        {% elif category == 'warning' %}
+                                            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                                        {% else %}
+                                            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                                        {% endif %}
+                                        <div class="flex-grow-1">{{ message }}</div>
+                                    </div>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+                {% if error_title %}
+                    <div class="row justify-content-center my-5">
+                        <div class="col-md-6 text-center">
+                            <div class="card card-cyber p-5">
+                                <i class="bi bi-shield-exclamation text-danger mb-3" style="font-size: 3.5rem;"></i>
+                                <h2 class="h3 mb-2">{{ error_title }}</h2>
+                                <p class="text-secondary mb-4">{{ error_msg }}</p>
+                                <a href="{{ url_for('public.index') }}" class="btn btn-cyber-primary">Return to Home</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container-fluid px-lg-4">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-1 fw-bold text-light">
+                        <i class="bi bi-shield-check text-cyan me-1"></i> Secure Online Voting System Using Cryptography
+                    </p>
+                    <p class="mb-0 small text-muted">
+                        College Capstone Project | Cryptography & Network Security (CNS)
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="badge bg-dark border border-secondary text-secondary me-2">
+                        <i class="bi bi-cpu me-1"></i> RSA-OAEP & RSA-PSS (2048-Bit)
+                    </span>
+                    <span class="badge bg-dark border border-secondary text-secondary">
+                        <i class="bi bi-link me-1"></i> SHA-256 Hash Chain
+                    </span>
+                </div>
+            </div>
+            
+            <hr class="border-secondary my-3 opacity-25">
+            
+            <!-- Academic Demonstration Disclaimer -->
+            <div class="row">
+                <div class="col-12 text-center text-md-start">
+                    <div class="p-2 rounded" style="background: rgba(14, 22, 38, 0.6); font-size: 0.76rem; border: 1px solid #1e293b;">
+                        <span class="text-warning fw-bold"><i class="bi bi-cone-striped me-1"></i> ACADEMIC NOTICE & DISCLAIMER:</span>
+                        This platform is an academic proof-of-concept prototype developed for educational demonstration in Cryptography & Network Security. It is not certified for legally binding public governmental elections. The ballot receipt hash provides cryptographic proof of inclusion without revealing voter candidate selection; however, the basic architecture does not offer end-to-end receipt-freeness or coercion resistance against shoulder-surfing adversaries.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

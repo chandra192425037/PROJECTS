@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}All Elections Catalog{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 32px; height: 32px;">
+                <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1">OFFICIAL ELECTORAL REGISTRY</span>
+            </div>
+            <h2 class="h3 mb-1 text-dark position-relative">Elections & Ballots Catalog</h2>
+            <p class="text-secondary small mb-0 position-relative">Browse official active ballots, closed elections awaiting tallying, and certified public results</p>
+        </div>
+
+        {% if elections %}
+            <div class="row g-4">
+                {% for election in elections %}
+                    {% set has_voted = election.id in voted_election_ids %}
+                    <div class="col-md-6">
+                        <div class="card card-cyber p-4 h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="h5 text-light mb-0">{{ election.title }}</h4>
+                                {% if election.status == 'OPEN' %}
+                                    <span class="badge badge-cyber badge-open"><i class="bi bi-record-circle me-1"></i> OPEN</span>
+                                {% elif election.status == 'CLOSED' %}
+                                    <span class="badge badge-cyber badge-closed"><i class="bi bi-lock me-1"></i> CLOSED</span>
+                                {% elif election.status == 'PUBLISHED' %}
+                                    <span class="badge badge-cyber badge-published"><i class="bi bi-trophy me-1"></i> CERTIFIED</span>
+                                {% else %}
+                                    <span class="badge badge-cyber badge-draft">{{ election.status }}</span>
+                                {% endif %}
+                            </div>
+
+                            <p class="text-secondary small mb-3">{{ election.description or 'No official description provided.' }}</p>
+
+                            <div class="p-3 rounded mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color); font-size: 0.82rem;">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted"><i class="bi bi-clock me-1"></i> Start:</span>
+                                    <span class="text-light">{{ election.start_date.strftime('%Y-%m-%d %H:%M UTC') }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted"><i class="bi bi-clock-history me-1"></i> End:</span>
+                                    <span class="text-light">{{ election.end_date.strftime('%Y-%m-%d %H:%M UTC') }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted"><i class="bi bi-people me-1"></i> Candidates:</span>
+                                    <span class="text-cyan fw-bold">{{ election.candidates|length }}</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+                                <div>
+                                    {% if has_voted %}
+                                        <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-check-circle"></i> Voted</span>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    {% if election.status == 'OPEN' %}
+                                        {% if has_voted %}
+                                            <span class="text-muted small">Ballot already recorded</span>
+                                        {% else %}
+                                            <a href="{{ url_for('voter.cast_ballot', election_id=election.id) }}" class="btn btn-sm btn-cyber-cyan">
+                                                <i class="bi bi-pencil-square me-1"></i> Cast Vote
+                                            </a>
+                                        {% endif %}
+                                    {% elif election.status == 'PUBLISHED' %}
+                                        <a href="{{ url_for('public.election_results', election_id=election.id) }}" class="btn btn-sm btn-cyber-outline">
+                                            <i class="bi bi-bar-chart me-1"></i> View Results
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted small">Awaiting tally / closure</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card card-cyber p-5 text-center text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                No elections currently found in the system.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

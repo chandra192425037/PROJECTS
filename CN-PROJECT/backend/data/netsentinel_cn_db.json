@@ -1,0 +1,1810 @@
+{
+  "flows": [
+    {
+      "id": "CN-D2461FC3",
+      "cidr": "192.168.10.0/26",
+      "verdict": "MALICIOUS_FLOW",
+      "anomaly_probability": 100.0,
+      "ospf_path": [
+        "EDGE_GW",
+        "CORE_R1",
+        "AI_CLUSTER"
+      ],
+      "created_at": "2026-12-14T14:03:15.931204+00:00"
+    },
+    {
+      "id": "CN-SEED-2025",
+      "cidr": "192.168.10.0/26",
+      "verdict": "MALICIOUS_FLOW",
+      "anomaly_probability": 100.0,
+      "ospf_path": [
+        "EDGE_GW",
+        "CORE_R1",
+        "AI_CLUSTER"
+      ],
+      "created_at": "2026-12-14T13:27:55.032625+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-BE7BA7C3",
+      "name": "Zero-Trust NetFlow & Encrypted TLS Telemetry (240 flows)",
+      "source": "benchmark:netsentinel_cicflow_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 12,
+      "numeric_columns": [
+        "pkt_rate_pps",
+        "avg_pkt_bytes",
+        "syn_ack_ratio",
+        "payload_entropy",
+        "dst_port_entropy",
+        "tls_ja3_drift",
+        "anomaly_score"
+      ],
+      "all_columns": [
+        "pkt_rate_pps",
+        "avg_pkt_bytes",
+        "syn_ack_ratio",
+        "payload_entropy",
+        "dst_port_entropy",
+        "tls_ja3_drift",
+        "anomaly_score",
+        "threat_type"
+      ],
+      "recommended_target": "threat_type",
+      "column_profiles": [
+        {
+          "name": "pkt_rate_pps",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 198,
+          "min": 65.0,
+          "q25": 485.25,
+          "median": 739.0,
+          "mean": 932.648,
+          "q75": 1208.0,
+          "max": 4100.0,
+          "std": 677.028,
+          "skew": 1.763,
+          "outliers": 10,
+          "histogram": [
+            {
+              "bin": "65.0-569.4",
+              "count": 67
+            },
+            {
+              "bin": "569.4-1073.8",
+              "count": 80
+            },
+            {
+              "bin": "1073.8-1578.1",
+              "count": 33
+            },
+            {
+              "bin": "1578.1-2082.5",
+              "count": 16
+            },
+            {
+              "bin": "2082.5-2586.9",
+              "count": 7
+            },
+            {
+              "bin": "2586.9-3091.2",
+              "count": 3
+            },
+            {
+              "bin": "3091.2-3595.6",
+              "count": 2
+            },
+            {
+              "bin": "3595.6-4100.0",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "avg_pkt_bytes",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 194,
+          "min": 75.0,
+          "q25": 440.5,
+          "median": 735.0,
+          "mean": 742.9,
+          "q75": 1054.75,
+          "max": 1449.0,
+          "std": 383.204,
+          "skew": 0.14,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "75.0-246.8",
+              "count": 22
+            },
+            {
+              "bin": "246.8-418.5",
+              "count": 28
+            },
+            {
+              "bin": "418.5-590.2",
+              "count": 30
+            },
+            {
+              "bin": "590.2-762.0",
+              "count": 31
+            },
+            {
+              "bin": "762.0-933.8",
+              "count": 34
+            },
+            {
+              "bin": "933.8-1105.5",
+              "count": 20
+            },
+            {
+              "bin": "1105.5-1277.2",
+              "count": 22
+            },
+            {
+              "bin": "1277.2-1449.0",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "syn_ack_ratio",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 185,
+          "min": 0.018,
+          "q25": 0.239,
+          "median": 0.334,
+          "mean": 0.378,
+          "q75": 0.526,
+          "max": 0.903,
+          "std": 0.199,
+          "skew": 0.349,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 22
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 31
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 55
+            },
+            {
+              "bin": "0.3-0.5",
+              "count": 26
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 40
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 18
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 14
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "payload_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 205,
+          "min": 2.802,
+          "q25": 4.15,
+          "median": 5.484,
+          "mean": 5.428,
+          "q75": 6.671,
+          "max": 7.954,
+          "std": 1.46,
+          "skew": -0.052,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.8-3.4",
+              "count": 19
+            },
+            {
+              "bin": "3.4-4.1",
+              "count": 32
+            },
+            {
+              "bin": "4.1-4.7",
+              "count": 24
+            },
+            {
+              "bin": "4.7-5.4",
+              "count": 27
+            },
+            {
+              "bin": "5.4-6.0",
+              "count": 25
+            },
+            {
+              "bin": "6.0-6.7",
+              "count": 28
+            },
+            {
+              "bin": "6.7-7.3",
+              "count": 29
+            },
+            {
+              "bin": "7.3-8.0",
+              "count": 26
+            }
+          ]
+        },
+        {
+          "name": "dst_port_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 180,
+          "min": 0.41,
+          "q25": 1.748,
+          "median": 3.075,
+          "mean": 3.184,
+          "q75": 4.502,
+          "max": 6.19,
+          "std": 1.645,
+          "skew": 0.117,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.4-1.1",
+              "count": 25
+            },
+            {
+              "bin": "1.1-1.9",
+              "count": 30
+            },
+            {
+              "bin": "1.9-2.6",
+              "count": 30
+            },
+            {
+              "bin": "2.6-3.3",
+              "count": 31
+            },
+            {
+              "bin": "3.3-4.0",
+              "count": 22
+            },
+            {
+              "bin": "4.0-4.7",
+              "count": 24
+            },
+            {
+              "bin": "4.7-5.5",
+              "count": 25
+            },
+            {
+              "bin": "5.5-6.2",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "tls_ja3_drift",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 190,
+          "min": 0.0,
+          "q25": 0.222,
+          "median": 0.461,
+          "mean": 0.485,
+          "q75": 0.767,
+          "max": 0.999,
+          "std": 0.299,
+          "skew": 0.122,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 26
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 36
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 27
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 23
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 21
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 21
+            },
+            {
+              "bin": "0.7-0.9",
+              "count": 29
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "name": "anomaly_score",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 168,
+          "min": 0.207,
+          "q25": 0.391,
+          "median": 0.459,
+          "mean": 0.483,
+          "q75": 0.567,
+          "max": 0.892,
+          "std": 0.124,
+          "skew": 0.629,
+          "outliers": 2,
+          "histogram": [
+            {
+              "bin": "0.2-0.3",
+              "count": 9
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 29
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 69
+            },
+            {
+              "bin": "0.5-0.5",
+              "count": 44
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 38
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 12
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 5
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "threat_type",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "BENIGN",
+              "count": 175
+            },
+            {
+              "label": "C2_EXFIL",
+              "count": 21
+            },
+            {
+              "label": "DDoS_SYN",
+              "count": 14
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "pkt_rate_pps",
+          "avg_pkt_bytes",
+          "syn_ack_ratio",
+          "payload_entropy",
+          "dst_port_entropy",
+          "tls_ja3_drift",
+          "anomaly_score"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.021,
+            -0.004,
+            0.022,
+            -0.039,
+            -0.093,
+            0.716
+          ],
+          [
+            -0.021,
+            1.0,
+            -0.036,
+            0.001,
+            0.079,
+            0.137,
+            0.017
+          ],
+          [
+            -0.004,
+            -0.036,
+            1.0,
+            -0.012,
+            -0.029,
+            -0.028,
+            0.464
+          ],
+          [
+            0.022,
+            0.001,
+            -0.012,
+            1.0,
+            0.02,
+            0.023,
+            0.386
+          ],
+          [
+            -0.039,
+            0.079,
+            -0.029,
+            0.02,
+            1.0,
+            -0.137,
+            -0.085
+          ],
+          [
+            -0.093,
+            0.137,
+            -0.028,
+            0.023,
+            -0.137,
+            1.0,
+            0.287
+          ],
+          [
+            0.716,
+            0.017,
+            0.464,
+            0.386,
+            -0.085,
+            0.287,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "pkt_rate_pps": 731.0,
+          "avg_pkt_bytes": 1293.0,
+          "syn_ack_ratio": 0.495,
+          "payload_entropy": 6.234,
+          "dst_port_entropy": 5.08,
+          "tls_ja3_drift": 0.22,
+          "anomaly_score": 0.476,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 827.0,
+          "avg_pkt_bytes": 99.0,
+          "syn_ack_ratio": 0.176,
+          "payload_entropy": 4.943,
+          "dst_port_entropy": 0.79,
+          "tls_ja3_drift": 0.01,
+          "anomaly_score": 0.322,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 427.0,
+          "avg_pkt_bytes": 735.0,
+          "syn_ack_ratio": 0.077,
+          "payload_entropy": 7.726,
+          "dst_port_entropy": 2.19,
+          "tls_ja3_drift": 0.666,
+          "anomaly_score": 0.423,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 727.0,
+          "avg_pkt_bytes": 584.0,
+          "syn_ack_ratio": 0.789,
+          "payload_entropy": 6.04,
+          "dst_port_entropy": 2.6,
+          "tls_ja3_drift": 0.039,
+          "anomaly_score": 0.53,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 273.0,
+          "avg_pkt_bytes": 314.0,
+          "syn_ack_ratio": 0.047,
+          "payload_entropy": 5.754,
+          "dst_port_entropy": 1.91,
+          "tls_ja3_drift": 0.796,
+          "anomaly_score": 0.351,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 3372.0,
+          "avg_pkt_bytes": 1218.0,
+          "syn_ack_ratio": 0.248,
+          "payload_entropy": 7.773,
+          "dst_port_entropy": 1.36,
+          "tls_ja3_drift": 0.554,
+          "anomaly_score": 0.86,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 498.0,
+          "avg_pkt_bytes": 315.0,
+          "syn_ack_ratio": 0.353,
+          "payload_entropy": 3.799,
+          "dst_port_entropy": 2.89,
+          "tls_ja3_drift": 0.346,
+          "anomaly_score": 0.344,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 469.0,
+          "avg_pkt_bytes": 606.0,
+          "syn_ack_ratio": 0.163,
+          "payload_entropy": 3.978,
+          "dst_port_entropy": 0.69,
+          "tls_ja3_drift": 0.962,
+          "anomaly_score": 0.381,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 585.0,
+          "avg_pkt_bytes": 1282.0,
+          "syn_ack_ratio": 0.396,
+          "payload_entropy": 5.554,
+          "dst_port_entropy": 4.31,
+          "tls_ja3_drift": 0.77,
+          "anomaly_score": 0.488,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 2298.0,
+          "avg_pkt_bytes": 250.0,
+          "syn_ack_ratio": 0.132,
+          "payload_entropy": 4.679,
+          "dst_port_entropy": 2.03,
+          "tls_ja3_drift": 0.544,
+          "anomaly_score": 0.581,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1487.0,
+          "avg_pkt_bytes": 439.0,
+          "syn_ack_ratio": 0.293,
+          "payload_entropy": 6.959,
+          "dst_port_entropy": 1.48,
+          "tls_ja3_drift": 0.949,
+          "anomaly_score": 0.65,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 224.0,
+          "avg_pkt_bytes": 651.0,
+          "syn_ack_ratio": 0.724,
+          "payload_entropy": 7.361,
+          "dst_port_entropy": 1.36,
+          "tls_ja3_drift": 0.793,
+          "anomaly_score": 0.597,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 1605.0,
+          "avg_pkt_bytes": 857.0,
+          "syn_ack_ratio": 0.422,
+          "payload_entropy": 4.284,
+          "dst_port_entropy": 4.35,
+          "tls_ja3_drift": 0.313,
+          "anomaly_score": 0.526,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1009.0,
+          "avg_pkt_bytes": 557.0,
+          "syn_ack_ratio": 0.31,
+          "payload_entropy": 5.349,
+          "dst_port_entropy": 2.67,
+          "tls_ja3_drift": 0.566,
+          "anomaly_score": 0.483,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 92.0,
+          "avg_pkt_bytes": 1440.0,
+          "syn_ack_ratio": 0.306,
+          "payload_entropy": 5.181,
+          "dst_port_entropy": 2.95,
+          "tls_ja3_drift": 0.706,
+          "anomaly_score": 0.372,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 2810.0,
+          "avg_pkt_bytes": 298.0,
+          "syn_ack_ratio": 0.525,
+          "payload_entropy": 5.779,
+          "dst_port_entropy": 3.37,
+          "tls_ja3_drift": 0.684,
+          "anomaly_score": 0.824,
+          "threat_type": "DDoS_SYN"
+        },
+        {
+          "pkt_rate_pps": 1247.0,
+          "avg_pkt_bytes": 1099.0,
+          "syn_ack_ratio": 0.33,
+          "payload_entropy": 3.106,
+          "dst_port_entropy": 4.42,
+          "tls_ja3_drift": 0.298,
+          "anomaly_score": 0.411,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1550.0,
+          "avg_pkt_bytes": 555.0,
+          "syn_ack_ratio": 0.606,
+          "payload_entropy": 5.187,
+          "dst_port_entropy": 0.69,
+          "tls_ja3_drift": 0.613,
+          "anomaly_score": 0.647,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 166.0,
+          "avg_pkt_bytes": 1228.0,
+          "syn_ack_ratio": 0.462,
+          "payload_entropy": 6.252,
+          "dst_port_entropy": 3.78,
+          "tls_ja3_drift": 0.309,
+          "anomaly_score": 0.403,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 285.0,
+          "avg_pkt_bytes": 454.0,
+          "syn_ack_ratio": 0.129,
+          "payload_entropy": 4.409,
+          "dst_port_entropy": 5.65,
+          "tls_ja3_drift": 0.262,
+          "anomaly_score": 0.255,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 343.0,
+          "avg_pkt_bytes": 1112.0,
+          "syn_ack_ratio": 0.069,
+          "payload_entropy": 4.073,
+          "dst_port_entropy": 3.93,
+          "tls_ja3_drift": 0.083,
+          "anomaly_score": 0.207,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 888.0,
+          "avg_pkt_bytes": 950.0,
+          "syn_ack_ratio": 0.309,
+          "payload_entropy": 5.651,
+          "dst_port_entropy": 5.36,
+          "tls_ja3_drift": 0.325,
+          "anomaly_score": 0.439,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 819.0,
+          "avg_pkt_bytes": 823.0,
+          "syn_ack_ratio": 0.241,
+          "payload_entropy": 6.407,
+          "dst_port_entropy": 3.69,
+          "tls_ja3_drift": 0.347,
+          "anomaly_score": 0.436,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 572.0,
+          "avg_pkt_bytes": 798.0,
+          "syn_ack_ratio": 0.503,
+          "payload_entropy": 4.189,
+          "dst_port_entropy": 5.93,
+          "tls_ja3_drift": 0.278,
+          "anomaly_score": 0.402,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 787.0,
+          "avg_pkt_bytes": 1448.0,
+          "syn_ack_ratio": 0.736,
+          "payload_entropy": 5.188,
+          "dst_port_entropy": 2.68,
+          "tls_ja3_drift": 0.447,
+          "anomaly_score": 0.557,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 638.0,
+          "avg_pkt_bytes": 442.0,
+          "syn_ack_ratio": 0.244,
+          "payload_entropy": 5.359,
+          "dst_port_entropy": 6.19,
+          "tls_ja3_drift": 0.104,
+          "anomaly_score": 0.343,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1226.0,
+          "avg_pkt_bytes": 1017.0,
+          "syn_ack_ratio": 0.411,
+          "payload_entropy": 3.998,
+          "dst_port_entropy": 3.16,
+          "tls_ja3_drift": 0.025,
+          "anomaly_score": 0.419,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1163.0,
+          "avg_pkt_bytes": 537.0,
+          "syn_ack_ratio": 0.233,
+          "payload_entropy": 7.444,
+          "dst_port_entropy": 2.78,
+          "tls_ja3_drift": 0.456,
+          "anomaly_score": 0.53,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1400.0,
+          "avg_pkt_bytes": 1437.0,
+          "syn_ack_ratio": 0.27,
+          "payload_entropy": 7.21,
+          "dst_port_entropy": 2.31,
+          "tls_ja3_drift": 0.478,
+          "anomaly_score": 0.569,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 286.0,
+          "avg_pkt_bytes": 1311.0,
+          "syn_ack_ratio": 0.663,
+          "payload_entropy": 2.842,
+          "dst_port_entropy": 5.93,
+          "tls_ja3_drift": 0.787,
+          "anomaly_score": 0.445,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1058.0,
+          "avg_pkt_bytes": 1173.0,
+          "syn_ack_ratio": 0.186,
+          "payload_entropy": 3.349,
+          "dst_port_entropy": 2.08,
+          "tls_ja3_drift": 0.999,
+          "anomaly_score": 0.455,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 215.0,
+          "avg_pkt_bytes": 334.0,
+          "syn_ack_ratio": 0.255,
+          "payload_entropy": 7.474,
+          "dst_port_entropy": 3.67,
+          "tls_ja3_drift": 0.771,
+          "anomaly_score": 0.455,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 807.0,
+          "avg_pkt_bytes": 1039.0,
+          "syn_ack_ratio": 0.166,
+          "payload_entropy": 4.777,
+          "dst_port_entropy": 0.64,
+          "tls_ja3_drift": 0.81,
+          "anomaly_score": 0.431,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 280.0,
+          "avg_pkt_bytes": 80.0,
+          "syn_ack_ratio": 0.279,
+          "payload_entropy": 5.524,
+          "dst_port_entropy": 1.65,
+          "tls_ja3_drift": 0.876,
+          "anomaly_score": 0.426,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 385.0,
+          "avg_pkt_bytes": 1069.0,
+          "syn_ack_ratio": 0.401,
+          "payload_entropy": 5.412,
+          "dst_port_entropy": 1.54,
+          "tls_ja3_drift": 0.984,
+          "anomaly_score": 0.49,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 781.0,
+          "avg_pkt_bytes": 394.0,
+          "syn_ack_ratio": 0.129,
+          "payload_entropy": 4.852,
+          "dst_port_entropy": 6.11,
+          "tls_ja3_drift": 0.437,
+          "anomaly_score": 0.362,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 499.0,
+          "avg_pkt_bytes": 735.0,
+          "syn_ack_ratio": 0.565,
+          "payload_entropy": 6.547,
+          "dst_port_entropy": 5.51,
+          "tls_ja3_drift": 0.023,
+          "anomaly_score": 0.446,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 412.0,
+          "avg_pkt_bytes": 657.0,
+          "syn_ack_ratio": 0.394,
+          "payload_entropy": 3.297,
+          "dst_port_entropy": 2.12,
+          "tls_ja3_drift": 0.955,
+          "anomaly_score": 0.421,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 715.0,
+          "avg_pkt_bytes": 660.0,
+          "syn_ack_ratio": 0.295,
+          "payload_entropy": 3.102,
+          "dst_port_entropy": 4.96,
+          "tls_ja3_drift": 0.249,
+          "anomaly_score": 0.32,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1011.0,
+          "avg_pkt_bytes": 1197.0,
+          "syn_ack_ratio": 0.1,
+          "payload_entropy": 6.764,
+          "dst_port_entropy": 0.59,
+          "tls_ja3_drift": 0.329,
+          "anomaly_score": 0.429,
+          "threat_type": "BENIGN"
+        }
+      ],
+      "created_at": "2026-12-14T14:03:16.235653+00:00"
+    },
+    {
+      "id": "DS-98612022",
+      "name": "Zero-Trust NetFlow & Encrypted TLS Telemetry (240 flows)",
+      "source": "benchmark:netsentinel_cicflow_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 12,
+      "numeric_columns": [
+        "pkt_rate_pps",
+        "avg_pkt_bytes",
+        "syn_ack_ratio",
+        "payload_entropy",
+        "dst_port_entropy",
+        "tls_ja3_drift",
+        "anomaly_score"
+      ],
+      "all_columns": [
+        "pkt_rate_pps",
+        "avg_pkt_bytes",
+        "syn_ack_ratio",
+        "payload_entropy",
+        "dst_port_entropy",
+        "tls_ja3_drift",
+        "anomaly_score",
+        "threat_type"
+      ],
+      "recommended_target": "threat_type",
+      "column_profiles": [
+        {
+          "name": "pkt_rate_pps",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 198,
+          "min": 65.0,
+          "q25": 485.25,
+          "median": 739.0,
+          "mean": 932.648,
+          "q75": 1208.0,
+          "max": 4100.0,
+          "std": 677.028,
+          "skew": 1.763,
+          "outliers": 10,
+          "histogram": [
+            {
+              "bin": "65.0-569.4",
+              "count": 67
+            },
+            {
+              "bin": "569.4-1073.8",
+              "count": 80
+            },
+            {
+              "bin": "1073.8-1578.1",
+              "count": 33
+            },
+            {
+              "bin": "1578.1-2082.5",
+              "count": 16
+            },
+            {
+              "bin": "2082.5-2586.9",
+              "count": 7
+            },
+            {
+              "bin": "2586.9-3091.2",
+              "count": 3
+            },
+            {
+              "bin": "3091.2-3595.6",
+              "count": 2
+            },
+            {
+              "bin": "3595.6-4100.0",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "avg_pkt_bytes",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 194,
+          "min": 75.0,
+          "q25": 440.5,
+          "median": 735.0,
+          "mean": 742.9,
+          "q75": 1054.75,
+          "max": 1449.0,
+          "std": 383.204,
+          "skew": 0.14,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "75.0-246.8",
+              "count": 22
+            },
+            {
+              "bin": "246.8-418.5",
+              "count": 28
+            },
+            {
+              "bin": "418.5-590.2",
+              "count": 30
+            },
+            {
+              "bin": "590.2-762.0",
+              "count": 31
+            },
+            {
+              "bin": "762.0-933.8",
+              "count": 34
+            },
+            {
+              "bin": "933.8-1105.5",
+              "count": 20
+            },
+            {
+              "bin": "1105.5-1277.2",
+              "count": 22
+            },
+            {
+              "bin": "1277.2-1449.0",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "syn_ack_ratio",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 185,
+          "min": 0.018,
+          "q25": 0.239,
+          "median": 0.334,
+          "mean": 0.378,
+          "q75": 0.526,
+          "max": 0.903,
+          "std": 0.199,
+          "skew": 0.349,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 22
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 31
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 55
+            },
+            {
+              "bin": "0.3-0.5",
+              "count": 26
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 40
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 18
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 14
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "payload_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 205,
+          "min": 2.802,
+          "q25": 4.15,
+          "median": 5.484,
+          "mean": 5.428,
+          "q75": 6.671,
+          "max": 7.954,
+          "std": 1.46,
+          "skew": -0.052,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.8-3.4",
+              "count": 19
+            },
+            {
+              "bin": "3.4-4.1",
+              "count": 32
+            },
+            {
+              "bin": "4.1-4.7",
+              "count": 24
+            },
+            {
+              "bin": "4.7-5.4",
+              "count": 27
+            },
+            {
+              "bin": "5.4-6.0",
+              "count": 25
+            },
+            {
+              "bin": "6.0-6.7",
+              "count": 28
+            },
+            {
+              "bin": "6.7-7.3",
+              "count": 29
+            },
+            {
+              "bin": "7.3-8.0",
+              "count": 26
+            }
+          ]
+        },
+        {
+          "name": "dst_port_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 180,
+          "min": 0.41,
+          "q25": 1.748,
+          "median": 3.075,
+          "mean": 3.184,
+          "q75": 4.502,
+          "max": 6.19,
+          "std": 1.645,
+          "skew": 0.117,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.4-1.1",
+              "count": 25
+            },
+            {
+              "bin": "1.1-1.9",
+              "count": 30
+            },
+            {
+              "bin": "1.9-2.6",
+              "count": 30
+            },
+            {
+              "bin": "2.6-3.3",
+              "count": 31
+            },
+            {
+              "bin": "3.3-4.0",
+              "count": 22
+            },
+            {
+              "bin": "4.0-4.7",
+              "count": 24
+            },
+            {
+              "bin": "4.7-5.5",
+              "count": 25
+            },
+            {
+              "bin": "5.5-6.2",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "tls_ja3_drift",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 190,
+          "min": 0.0,
+          "q25": 0.222,
+          "median": 0.461,
+          "mean": 0.485,
+          "q75": 0.767,
+          "max": 0.999,
+          "std": 0.299,
+          "skew": 0.122,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 26
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 36
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 27
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 23
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 21
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 21
+            },
+            {
+              "bin": "0.7-0.9",
+              "count": 29
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "name": "anomaly_score",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 168,
+          "min": 0.207,
+          "q25": 0.391,
+          "median": 0.459,
+          "mean": 0.483,
+          "q75": 0.567,
+          "max": 0.892,
+          "std": 0.124,
+          "skew": 0.629,
+          "outliers": 2,
+          "histogram": [
+            {
+              "bin": "0.2-0.3",
+              "count": 9
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 29
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 69
+            },
+            {
+              "bin": "0.5-0.5",
+              "count": 44
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 38
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 12
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 5
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "threat_type",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "BENIGN",
+              "count": 175
+            },
+            {
+              "label": "C2_EXFIL",
+              "count": 21
+            },
+            {
+              "label": "DDoS_SYN",
+              "count": 14
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "pkt_rate_pps",
+          "avg_pkt_bytes",
+          "syn_ack_ratio",
+          "payload_entropy",
+          "dst_port_entropy",
+          "tls_ja3_drift",
+          "anomaly_score"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.021,
+            -0.004,
+            0.022,
+            -0.039,
+            -0.093,
+            0.716
+          ],
+          [
+            -0.021,
+            1.0,
+            -0.036,
+            0.001,
+            0.079,
+            0.137,
+            0.017
+          ],
+          [
+            -0.004,
+            -0.036,
+            1.0,
+            -0.012,
+            -0.029,
+            -0.028,
+            0.464
+          ],
+          [
+            0.022,
+            0.001,
+            -0.012,
+            1.0,
+            0.02,
+            0.023,
+            0.386
+          ],
+          [
+            -0.039,
+            0.079,
+            -0.029,
+            0.02,
+            1.0,
+            -0.137,
+            -0.085
+          ],
+          [
+            -0.093,
+            0.137,
+            -0.028,
+            0.023,
+            -0.137,
+            1.0,
+            0.287
+          ],
+          [
+            0.716,
+            0.017,
+            0.464,
+            0.386,
+            -0.085,
+            0.287,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "pkt_rate_pps": 731.0,
+          "avg_pkt_bytes": 1293.0,
+          "syn_ack_ratio": 0.495,
+          "payload_entropy": 6.234,
+          "dst_port_entropy": 5.08,
+          "tls_ja3_drift": 0.22,
+          "anomaly_score": 0.476,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 827.0,
+          "avg_pkt_bytes": 99.0,
+          "syn_ack_ratio": 0.176,
+          "payload_entropy": 4.943,
+          "dst_port_entropy": 0.79,
+          "tls_ja3_drift": 0.01,
+          "anomaly_score": 0.322,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 427.0,
+          "avg_pkt_bytes": 735.0,
+          "syn_ack_ratio": 0.077,
+          "payload_entropy": 7.726,
+          "dst_port_entropy": 2.19,
+          "tls_ja3_drift": 0.666,
+          "anomaly_score": 0.423,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 727.0,
+          "avg_pkt_bytes": 584.0,
+          "syn_ack_ratio": 0.789,
+          "payload_entropy": 6.04,
+          "dst_port_entropy": 2.6,
+          "tls_ja3_drift": 0.039,
+          "anomaly_score": 0.53,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 273.0,
+          "avg_pkt_bytes": 314.0,
+          "syn_ack_ratio": 0.047,
+          "payload_entropy": 5.754,
+          "dst_port_entropy": 1.91,
+          "tls_ja3_drift": 0.796,
+          "anomaly_score": 0.351,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 3372.0,
+          "avg_pkt_bytes": 1218.0,
+          "syn_ack_ratio": 0.248,
+          "payload_entropy": 7.773,
+          "dst_port_entropy": 1.36,
+          "tls_ja3_drift": 0.554,
+          "anomaly_score": 0.86,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 498.0,
+          "avg_pkt_bytes": 315.0,
+          "syn_ack_ratio": 0.353,
+          "payload_entropy": 3.799,
+          "dst_port_entropy": 2.89,
+          "tls_ja3_drift": 0.346,
+          "anomaly_score": 0.344,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 469.0,
+          "avg_pkt_bytes": 606.0,
+          "syn_ack_ratio": 0.163,
+          "payload_entropy": 3.978,
+          "dst_port_entropy": 0.69,
+          "tls_ja3_drift": 0.962,
+          "anomaly_score": 0.381,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 585.0,
+          "avg_pkt_bytes": 1282.0,
+          "syn_ack_ratio": 0.396,
+          "payload_entropy": 5.554,
+          "dst_port_entropy": 4.31,
+          "tls_ja3_drift": 0.77,
+          "anomaly_score": 0.488,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 2298.0,
+          "avg_pkt_bytes": 250.0,
+          "syn_ack_ratio": 0.132,
+          "payload_entropy": 4.679,
+          "dst_port_entropy": 2.03,
+          "tls_ja3_drift": 0.544,
+          "anomaly_score": 0.581,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1487.0,
+          "avg_pkt_bytes": 439.0,
+          "syn_ack_ratio": 0.293,
+          "payload_entropy": 6.959,
+          "dst_port_entropy": 1.48,
+          "tls_ja3_drift": 0.949,
+          "anomaly_score": 0.65,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 224.0,
+          "avg_pkt_bytes": 651.0,
+          "syn_ack_ratio": 0.724,
+          "payload_entropy": 7.361,
+          "dst_port_entropy": 1.36,
+          "tls_ja3_drift": 0.793,
+          "anomaly_score": 0.597,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 1605.0,
+          "avg_pkt_bytes": 857.0,
+          "syn_ack_ratio": 0.422,
+          "payload_entropy": 4.284,
+          "dst_port_entropy": 4.35,
+          "tls_ja3_drift": 0.313,
+          "anomaly_score": 0.526,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1009.0,
+          "avg_pkt_bytes": 557.0,
+          "syn_ack_ratio": 0.31,
+          "payload_entropy": 5.349,
+          "dst_port_entropy": 2.67,
+          "tls_ja3_drift": 0.566,
+          "anomaly_score": 0.483,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 92.0,
+          "avg_pkt_bytes": 1440.0,
+          "syn_ack_ratio": 0.306,
+          "payload_entropy": 5.181,
+          "dst_port_entropy": 2.95,
+          "tls_ja3_drift": 0.706,
+          "anomaly_score": 0.372,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 2810.0,
+          "avg_pkt_bytes": 298.0,
+          "syn_ack_ratio": 0.525,
+          "payload_entropy": 5.779,
+          "dst_port_entropy": 3.37,
+          "tls_ja3_drift": 0.684,
+          "anomaly_score": 0.824,
+          "threat_type": "DDoS_SYN"
+        },
+        {
+          "pkt_rate_pps": 1247.0,
+          "avg_pkt_bytes": 1099.0,
+          "syn_ack_ratio": 0.33,
+          "payload_entropy": 3.106,
+          "dst_port_entropy": 4.42,
+          "tls_ja3_drift": 0.298,
+          "anomaly_score": 0.411,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1550.0,
+          "avg_pkt_bytes": 555.0,
+          "syn_ack_ratio": 0.606,
+          "payload_entropy": 5.187,
+          "dst_port_entropy": 0.69,
+          "tls_ja3_drift": 0.613,
+          "anomaly_score": 0.647,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 166.0,
+          "avg_pkt_bytes": 1228.0,
+          "syn_ack_ratio": 0.462,
+          "payload_entropy": 6.252,
+          "dst_port_entropy": 3.78,
+          "tls_ja3_drift": 0.309,
+          "anomaly_score": 0.403,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 285.0,
+          "avg_pkt_bytes": 454.0,
+          "syn_ack_ratio": 0.129,
+          "payload_entropy": 4.409,
+          "dst_port_entropy": 5.65,
+          "tls_ja3_drift": 0.262,
+          "anomaly_score": 0.255,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 343.0,
+          "avg_pkt_bytes": 1112.0,
+          "syn_ack_ratio": 0.069,
+          "payload_entropy": 4.073,
+          "dst_port_entropy": 3.93,
+          "tls_ja3_drift": 0.083,
+          "anomaly_score": 0.207,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 888.0,
+          "avg_pkt_bytes": 950.0,
+          "syn_ack_ratio": 0.309,
+          "payload_entropy": 5.651,
+          "dst_port_entropy": 5.36,
+          "tls_ja3_drift": 0.325,
+          "anomaly_score": 0.439,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 819.0,
+          "avg_pkt_bytes": 823.0,
+          "syn_ack_ratio": 0.241,
+          "payload_entropy": 6.407,
+          "dst_port_entropy": 3.69,
+          "tls_ja3_drift": 0.347,
+          "anomaly_score": 0.436,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 572.0,
+          "avg_pkt_bytes": 798.0,
+          "syn_ack_ratio": 0.503,
+          "payload_entropy": 4.189,
+          "dst_port_entropy": 5.93,
+          "tls_ja3_drift": 0.278,
+          "anomaly_score": 0.402,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 787.0,
+          "avg_pkt_bytes": 1448.0,
+          "syn_ack_ratio": 0.736,
+          "payload_entropy": 5.188,
+          "dst_port_entropy": 2.68,
+          "tls_ja3_drift": 0.447,
+          "anomaly_score": 0.557,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 638.0,
+          "avg_pkt_bytes": 442.0,
+          "syn_ack_ratio": 0.244,
+          "payload_entropy": 5.359,
+          "dst_port_entropy": 6.19,
+          "tls_ja3_drift": 0.104,
+          "anomaly_score": 0.343,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1226.0,
+          "avg_pkt_bytes": 1017.0,
+          "syn_ack_ratio": 0.411,
+          "payload_entropy": 3.998,
+          "dst_port_entropy": 3.16,
+          "tls_ja3_drift": 0.025,
+          "anomaly_score": 0.419,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1163.0,
+          "avg_pkt_bytes": 537.0,
+          "syn_ack_ratio": 0.233,
+          "payload_entropy": 7.444,
+          "dst_port_entropy": 2.78,
+          "tls_ja3_drift": 0.456,
+          "anomaly_score": 0.53,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1400.0,
+          "avg_pkt_bytes": 1437.0,
+          "syn_ack_ratio": 0.27,
+          "payload_entropy": 7.21,
+          "dst_port_entropy": 2.31,
+          "tls_ja3_drift": 0.478,
+          "anomaly_score": 0.569,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 286.0,
+          "avg_pkt_bytes": 1311.0,
+          "syn_ack_ratio": 0.663,
+          "payload_entropy": 2.842,
+          "dst_port_entropy": 5.93,
+          "tls_ja3_drift": 0.787,
+          "anomaly_score": 0.445,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1058.0,
+          "avg_pkt_bytes": 1173.0,
+          "syn_ack_ratio": 0.186,
+          "payload_entropy": 3.349,
+          "dst_port_entropy": 2.08,
+          "tls_ja3_drift": 0.999,
+          "anomaly_score": 0.455,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 215.0,
+          "avg_pkt_bytes": 334.0,
+          "syn_ack_ratio": 0.255,
+          "payload_entropy": 7.474,
+          "dst_port_entropy": 3.67,
+          "tls_ja3_drift": 0.771,
+          "anomaly_score": 0.455,
+          "threat_type": "C2_EXFIL"
+        },
+        {
+          "pkt_rate_pps": 807.0,
+          "avg_pkt_bytes": 1039.0,
+          "syn_ack_ratio": 0.166,
+          "payload_entropy": 4.777,
+          "dst_port_entropy": 0.64,
+          "tls_ja3_drift": 0.81,
+          "anomaly_score": 0.431,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 280.0,
+          "avg_pkt_bytes": 80.0,
+          "syn_ack_ratio": 0.279,
+          "payload_entropy": 5.524,
+          "dst_port_entropy": 1.65,
+          "tls_ja3_drift": 0.876,
+          "anomaly_score": 0.426,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 385.0,
+          "avg_pkt_bytes": 1069.0,
+          "syn_ack_ratio": 0.401,
+          "payload_entropy": 5.412,
+          "dst_port_entropy": 1.54,
+          "tls_ja3_drift": 0.984,
+          "anomaly_score": 0.49,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 781.0,
+          "avg_pkt_bytes": 394.0,
+          "syn_ack_ratio": 0.129,
+          "payload_entropy": 4.852,
+          "dst_port_entropy": 6.11,
+          "tls_ja3_drift": 0.437,
+          "anomaly_score": 0.362,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 499.0,
+          "avg_pkt_bytes": 735.0,
+          "syn_ack_ratio": 0.565,
+          "payload_entropy": 6.547,
+          "dst_port_entropy": 5.51,
+          "tls_ja3_drift": 0.023,
+          "anomaly_score": 0.446,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 412.0,
+          "avg_pkt_bytes": 657.0,
+          "syn_ack_ratio": 0.394,
+          "payload_entropy": 3.297,
+          "dst_port_entropy": 2.12,
+          "tls_ja3_drift": 0.955,
+          "anomaly_score": 0.421,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 715.0,
+          "avg_pkt_bytes": 660.0,
+          "syn_ack_ratio": 0.295,
+          "payload_entropy": 3.102,
+          "dst_port_entropy": 4.96,
+          "tls_ja3_drift": 0.249,
+          "anomaly_score": 0.32,
+          "threat_type": "BENIGN"
+        },
+        {
+          "pkt_rate_pps": 1011.0,
+          "avg_pkt_bytes": 1197.0,
+          "syn_ack_ratio": 0.1,
+          "payload_entropy": 6.764,
+          "dst_port_entropy": 0.59,
+          "tls_ja3_drift": 0.329,
+          "anomaly_score": 0.429,
+          "threat_type": "BENIGN"
+        }
+      ],
+      "created_at": "2026-12-14T14:03:16.230512+00:00"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptographic Ballot Receipt - {{ ballot.ballot_uuid }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-8">
+
+        <!-- Receipt Card -->
+        <div class="card card-cyber card-cyber-glow p-4 p-md-5 my-3 position-relative overflow-hidden" style="border: 2px solid rgba(16, 185, 129, 0.4); box-shadow: 0 10px 40px rgba(16, 185, 129, 0.15);">
+            <!-- Watermark Seal in Background -->
+            <div class="position-absolute" style="top: 50%; right: -50px; transform: translateY(-50%); opacity: 0.06; pointer-events: none; width: 420px; height: 420px;">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Authority Seal Watermark" style="width: 100%; height: 100%;">
+            </div>
+
+            <!-- Certified Stamp Ribbon / Header -->
+            <div class="text-center mb-4 position-relative">
+                <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle mb-3" style="background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 70%); border: 2px solid var(--color-success); box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);">
+                    <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 54px; height: 54px;">
+                </div>
+                <div>
+                    <span class="badge bg-success-subtle text-success border border-success px-3 py-1 font-mono mb-2 d-inline-block tracking-wider" style="letter-spacing: 0.1em; font-size: 0.8rem;">
+                        <i class="bi bi-shield-check me-1"></i> OFFICIAL CRYPTOGRAPHIC BALLOT RECEIPT
+                    </span>
+                </div>
+                <h1 class="h3 fw-bold text-dark mb-1">Ballot Cast, Sealed & Recorded</h1>
+                <p class="text-secondary small mb-0">Your vote is encrypted with RSA-OAEP 2048, digitally signed with RSA-PSS, and permanently anchored in the public audit log.</p>
+            </div>
+
+            <!-- Receipt Breakdown Table -->
+            <div class="p-4 rounded-3 mb-4 position-relative" style="background: #f8fafc; border: 1px solid var(--border-color);">
+                <!-- Verified Stamp Badge Overlay -->
+                <div class="d-none d-sm-block position-absolute" style="top: 15px; right: 20px; border: 2px dashed #059669; color: #059669; padding: 6px 14px; border-radius: 6px; transform: rotate(4deg); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; font-weight: 700; opacity: 0.9;">
+                    AUTHENTICATED // CAST
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Election Name</label>
+                        <span class="text-dark fw-bold"><i class="bi bi-check2-square text-cyan me-1"></i> {{ ballot.election.title }}</span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Ballot Status</label>
+                        <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-check-circle me-1"></i> ACCEPTED & COMMITTED</span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Ballot UUID</label>
+                        <span class="font-mono text-cyan fw-bold">{{ ballot.ballot_uuid }}</span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Recorded Timestamp (UTC)</label>
+                        <span class="text-secondary small"><i class="bi bi-clock me-1"></i> {{ ballot.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted small d-block">Digital Signature Scheme</label>
+                        <span class="badge bg-light border border-secondary text-secondary font-mono">
+                            <i class="bi bi-pen me-1"></i> {{ ballot.signature.signature_algorithm if ballot.signature else 'RSA-PSS-SHA256' }} (Verified Authentic Voter Signature)
+                        </span>
+                    </div>
+
+                    <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="text-cyan small fw-bold mb-0"><i class="bi bi-hash me-1"></i> Official SHA-256 Ballot Receipt Hash</label>
+                            <button class="btn btn-sm btn-cyber-outline copy-trigger" data-copy-target="receiptHashText">
+                                <i class="bi bi-clipboard me-1"></i> Copy Hash
+                            </button>
+                        </div>
+                        <div class="p-2 rounded font-mono text-break small" id="receiptHashText" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0284c7; box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);">
+                            {{ ballot.ballot_hash }}
+                        </div>
+                        <small class="text-muted mt-1 d-block" style="font-size: 0.76rem;">
+                            <i class="bi bi-shield-lock me-1 text-cyan"></i> Keep this receipt hash to verify inclusion in the public audit ledger at any time. It cryptographically proves your ballot is counted without disclosing your confidential candidate selection.
+                        </small>
+                    </div>
+
+                    <div class="col-12 pt-2">
+                        <label class="text-muted small d-block">RSA-OAEP 2048-Bit Ciphertext (Sealed Ballot Payload)</label>
+                        <div class="p-2 rounded font-mono text-break text-muted small" style="background: #ffffff; border: 1px solid #cbd5e1; max-height: 80px; overflow-y: auto;">
+                            {{ ballot.encrypted_ballot }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center position-relative">
+                <button onclick="window.print()" class="btn btn-outline-secondary">
+                    <i class="bi bi-printer me-1"></i> Print / Save Receipt
+                </button>
+                <div class="d-flex gap-2">
+                    <form method="POST" action="{{ url_for('public.verify_receipt') }}" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="receipt_hash" value="{{ ballot.ballot_hash }}">
+                        <button type="submit" class="btn btn-cyber-cyan">
+                            <i class="bi bi-patch-check me-1"></i> Verify in Public Audit Chain
+                        </button>
+                    </form>
+                    <a href="{{ url_for('voter.dashboard') }}" class="btn btn-cyber-primary">
+                        <i class="bi bi-house me-1"></i> Return to Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

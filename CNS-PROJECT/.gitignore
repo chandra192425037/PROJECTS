@@ -1,0 +1,14 @@
+.env
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+keys/*.pem
+!keys/README.md
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/

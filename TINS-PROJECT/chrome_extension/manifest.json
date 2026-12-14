@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ExtensionWatch - Security Auditor Companion",
+  "version": "1.0.0",
+  "description": "Companion auditor for ExtensionWatch intelligence platform. Audits installed browser extensions for malicious behavior and high-risk permissions.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ExtensionWatch Auditor"
+  },
+  "permissions": [
+    "management",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ]
+}

@@ -1,0 +1,2376 @@
+{
+  "releases": [
+    {
+      "id": "PR-SEED-2025",
+      "pr_title": "Refactor checkout payment retry handler",
+      "defect_risk_pct": 100.0,
+      "release_gate": "BLOCK_MERGE",
+      "cocomo_effort_person_days": 2.12,
+      "created_at": "2026-12-14T13:27:54.844980+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-C0652541",
+      "name": "smoke.csv",
+      "source": "upload",
+      "rows": 8,
+      "columns_count": 3,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "all_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "recommended_target": "target_col",
+      "column_profiles": [
+        {
+          "name": "feat_a",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 1.2,
+          "q25": 2.925,
+          "median": 5.15,
+          "mean": 4.825,
+          "q75": 6.375,
+          "max": 8.3,
+          "std": 2.286,
+          "skew": -0.121,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.2-2.1",
+              "count": 1
+            },
+            {
+              "bin": "2.1-3.0",
+              "count": 1
+            },
+            {
+              "bin": "3.0-3.9",
+              "count": 1
+            },
+            {
+              "bin": "3.9-4.8",
+              "count": 0
+            },
+            {
+              "bin": "4.8-5.6",
+              "count": 2
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 1
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 1
+            },
+            {
+              "bin": "7.4-8.3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "feat_b",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 4.5,
+          "q25": 6.675,
+          "median": 9.15,
+          "mean": 8.65,
+          "q75": 10.6,
+          "max": 12.1,
+          "std": 2.664,
+          "skew": -0.353,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4.5-5.5",
+              "count": 2
+            },
+            {
+              "bin": "5.5-6.4",
+              "count": 0
+            },
+            {
+              "bin": "6.4-7.3",
+              "count": 1
+            },
+            {
+              "bin": "7.3-8.3",
+              "count": 0
+            },
+            {
+              "bin": "8.3-9.2",
+              "count": 1
+            },
+            {
+              "bin": "9.2-10.2",
+              "count": 1
+            },
+            {
+              "bin": "10.2-11.1",
+              "count": 1
+            },
+            {
+              "bin": "11.1-12.1",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 0.625,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.484,
+          "skew": -0.644,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 3
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "feat_a",
+          "feat_b",
+          "target_col"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.987,
+            0.46
+          ],
+          [
+            0.987,
+            1.0,
+            0.393
+          ],
+          [
+            0.46,
+            0.393,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "feat_a": 1.2,
+          "feat_b": 4.5,
+          "target_col": 0
+        },
+        {
+          "feat_a": 2.4,
+          "feat_b": 5.1,
+          "target_col": 1
+        },
+        {
+          "feat_a": 3.1,
+          "feat_b": 7.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 4.8,
+          "feat_b": 8.9,
+          "target_col": 1
+        },
+        {
+          "feat_a": 5.5,
+          "feat_b": 9.4,
+          "target_col": 1
+        },
+        {
+          "feat_a": 6.1,
+          "feat_b": 10.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 7.2,
+          "feat_b": 11.8,
+          "target_col": 1
+        },
+        {
+          "feat_a": 8.3,
+          "feat_b": 12.1,
+          "target_col": 1
+        }
+      ],
+      "created_at": "2026-12-14T13:43:53.911876+00:00"
+    },
+    {
+      "id": "DS-1A68953C",
+      "name": "CI/CD Pull Request Blast-Radius & DORA (210 PRs)",
+      "source": "benchmark:releaseguard_dora_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "files_changed",
+        "loc_churn",
+        "test_coverage_pct",
+        "cyclomatic_delta",
+        "dependency_fanout",
+        "reviewer_count",
+        "defect_density",
+        "rollback_risk"
+      ],
+      "all_columns": [
+        "files_changed",
+        "loc_churn",
+        "test_coverage_pct",
+        "cyclomatic_delta",
+        "dependency_fanout",
+        "reviewer_count",
+        "defect_density",
+        "rollback_risk"
+      ],
+      "recommended_target": "rollback_risk",
+      "column_profiles": [
+        {
+          "name": "files_changed",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 47,
+          "min": 1.0,
+          "q25": 12.25,
+          "median": 28.0,
+          "mean": 25.786,
+          "q75": 39.0,
+          "max": 47.0,
+          "std": 14.521,
+          "skew": -0.202,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-6.8",
+              "count": 30
+            },
+            {
+              "bin": "6.8-12.5",
+              "count": 23
+            },
+            {
+              "bin": "12.5-18.2",
+              "count": 23
+            },
+            {
+              "bin": "18.2-24.0",
+              "count": 16
+            },
+            {
+              "bin": "24.0-29.8",
+              "count": 19
+            },
+            {
+              "bin": "29.8-35.5",
+              "count": 28
+            },
+            {
+              "bin": "35.5-41.2",
+              "count": 33
+            },
+            {
+              "bin": "41.2-47.0",
+              "count": 38
+            }
+          ]
+        },
+        {
+          "name": "loc_churn",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 203,
+          "min": 19.0,
+          "q25": 383.0,
+          "median": 742.5,
+          "mean": 838.276,
+          "q75": 1229.0,
+          "max": 2213.0,
+          "std": 563.774,
+          "skew": 0.495,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "19.0-293.2",
+              "count": 45
+            },
+            {
+              "bin": "293.2-567.5",
+              "count": 31
+            },
+            {
+              "bin": "567.5-841.8",
+              "count": 42
+            },
+            {
+              "bin": "841.8-1116.0",
+              "count": 27
+            },
+            {
+              "bin": "1116.0-1390.2",
+              "count": 28
+            },
+            {
+              "bin": "1390.2-1664.5",
+              "count": 11
+            },
+            {
+              "bin": "1664.5-1938.8",
+              "count": 19
+            },
+            {
+              "bin": "1938.8-2213.0",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "name": "test_coverage_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 46.2,
+          "q25": 63.55,
+          "median": 71.9,
+          "mean": 72.334,
+          "q75": 80.85,
+          "max": 98.6,
+          "std": 11.491,
+          "skew": 0.203,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "46.2-52.8",
+              "count": 4
+            },
+            {
+              "bin": "52.8-59.3",
+              "count": 24
+            },
+            {
+              "bin": "59.3-65.8",
+              "count": 45
+            },
+            {
+              "bin": "65.8-72.4",
+              "count": 34
+            },
+            {
+              "bin": "72.4-78.9",
+              "count": 43
+            },
+            {
+              "bin": "78.9-85.5",
+              "count": 29
+            },
+            {
+              "bin": "85.5-92.0",
+              "count": 19
+            },
+            {
+              "bin": "92.0-98.6",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "name": "cyclomatic_delta",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 33,
+          "min": 1.0,
+          "q25": 10.25,
+          "median": 17.0,
+          "mean": 17.376,
+          "q75": 26.0,
+          "max": 33.0,
+          "std": 9.139,
+          "skew": 0.035,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-5.0",
+              "count": 20
+            },
+            {
+              "bin": "5.0-9.0",
+              "count": 24
+            },
+            {
+              "bin": "9.0-13.0",
+              "count": 23
+            },
+            {
+              "bin": "13.0-17.0",
+              "count": 33
+            },
+            {
+              "bin": "17.0-21.0",
+              "count": 35
+            },
+            {
+              "bin": "21.0-25.0",
+              "count": 17
+            },
+            {
+              "bin": "25.0-29.0",
+              "count": 16
+            },
+            {
+              "bin": "29.0-33.0",
+              "count": 42
+            }
+          ]
+        },
+        {
+          "name": "dependency_fanout",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 17,
+          "min": 1.0,
+          "q25": 5.0,
+          "median": 8.5,
+          "mean": 8.895,
+          "q75": 13.0,
+          "max": 17.0,
+          "std": 4.872,
+          "skew": 0.038,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-3.0",
+              "count": 25
+            },
+            {
+              "bin": "3.0-5.0",
+              "count": 24
+            },
+            {
+              "bin": "5.0-7.0",
+              "count": 24
+            },
+            {
+              "bin": "7.0-9.0",
+              "count": 32
+            },
+            {
+              "bin": "9.0-11.0",
+              "count": 22
+            },
+            {
+              "bin": "11.0-13.0",
+              "count": 23
+            },
+            {
+              "bin": "13.0-15.0",
+              "count": 24
+            },
+            {
+              "bin": "15.0-17.0",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "reviewer_count",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 4,
+          "min": 1.0,
+          "q25": 2.0,
+          "median": 3.0,
+          "mean": 2.557,
+          "q75": 4.0,
+          "max": 4.0,
+          "std": 1.112,
+          "skew": -0.082,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-1.4",
+              "count": 49
+            },
+            {
+              "bin": "1.4-1.8",
+              "count": 0
+            },
+            {
+              "bin": "1.8-2.1",
+              "count": 50
+            },
+            {
+              "bin": "2.1-2.5",
+              "count": 0
+            },
+            {
+              "bin": "2.5-2.9",
+              "count": 0
+            },
+            {
+              "bin": "2.9-3.2",
+              "count": 56
+            },
+            {
+              "bin": "3.2-3.6",
+              "count": 0
+            },
+            {
+              "bin": "3.6-4.0",
+              "count": 55
+            }
+          ]
+        },
+        {
+          "name": "defect_density",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 152,
+          "min": 0.1,
+          "q25": 0.448,
+          "median": 1.94,
+          "mean": 2.134,
+          "q75": 3.395,
+          "max": 7.38,
+          "std": 1.766,
+          "skew": 0.633,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.1-1.0",
+              "count": 70
+            },
+            {
+              "bin": "1.0-1.9",
+              "count": 35
+            },
+            {
+              "bin": "1.9-2.8",
+              "count": 39
+            },
+            {
+              "bin": "2.8-3.7",
+              "count": 21
+            },
+            {
+              "bin": "3.7-4.6",
+              "count": 26
+            },
+            {
+              "bin": "4.6-5.6",
+              "count": 10
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 6
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "rollback_risk",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "mean": 0.157,
+          "q75": 0.0,
+          "max": 1.0,
+          "std": 0.364,
+          "skew": 1.898,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 177
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 33
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "files_changed",
+          "loc_churn",
+          "test_coverage_pct",
+          "cyclomatic_delta",
+          "dependency_fanout",
+          "reviewer_count",
+          "defect_density",
+          "rollback_risk"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.814,
+            -0.859,
+            -0.076,
+            0.054,
+            -0.051,
+            0.754,
+            0.212
+          ],
+          [
+            0.814,
+            1.0,
+            -0.679,
+            -0.047,
+            0.075,
+            -0.021,
+            0.914,
+            0.186
+          ],
+          [
+            -0.859,
+            -0.679,
+            1.0,
+            0.073,
+            -0.024,
+            0.041,
+            -0.66,
+            -0.338
+          ],
+          [
+            -0.076,
+            -0.047,
+            0.073,
+            1.0,
+            -0.058,
+            -0.11,
+            0.29,
+            0.164
+          ],
+          [
+            0.054,
+            0.075,
+            -0.024,
+            -0.058,
+            1.0,
+            0.088,
+            0.044,
+            0.028
+          ],
+          [
+            -0.051,
+            -0.021,
+            0.041,
+            -0.11,
+            0.088,
+            1.0,
+            -0.069,
+            -0.31
+          ],
+          [
+            0.754,
+            0.914,
+            -0.66,
+            0.29,
+            0.044,
+            -0.069,
+            1.0,
+            0.239
+          ],
+          [
+            0.212,
+            0.186,
+            -0.338,
+            0.164,
+            0.028,
+            -0.31,
+            0.239,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "files_changed": 21,
+          "loc_churn": 466.0,
+          "test_coverage_pct": 61.8,
+          "cyclomatic_delta": 2,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 34,
+          "loc_churn": 575.0,
+          "test_coverage_pct": 67.2,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 17,
+          "reviewer_count": 1,
+          "defect_density": 2.62,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 43,
+          "loc_churn": 1168.0,
+          "test_coverage_pct": 56.3,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 13,
+          "reviewer_count": 3,
+          "defect_density": 2.99,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 37,
+          "loc_churn": 1582.0,
+          "test_coverage_pct": 64.0,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 8,
+          "reviewer_count": 3,
+          "defect_density": 4.7,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 45,
+          "loc_churn": 2188.0,
+          "test_coverage_pct": 61.8,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 2,
+          "reviewer_count": 4,
+          "defect_density": 5.82,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 45,
+          "loc_churn": 1707.0,
+          "test_coverage_pct": 61.5,
+          "cyclomatic_delta": 17,
+          "dependency_fanout": 7,
+          "reviewer_count": 1,
+          "defect_density": 4.77,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 5,
+          "loc_churn": 118.0,
+          "test_coverage_pct": 98.6,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 12,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 2,
+          "loc_churn": 60.0,
+          "test_coverage_pct": 97.5,
+          "cyclomatic_delta": 2,
+          "dependency_fanout": 3,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 41,
+          "loc_churn": 1567.0,
+          "test_coverage_pct": 61.0,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 8,
+          "reviewer_count": 4,
+          "defect_density": 3.72,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 24,
+          "loc_churn": 1209.0,
+          "test_coverage_pct": 76.9,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 5,
+          "reviewer_count": 4,
+          "defect_density": 3.56,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 13,
+          "loc_churn": 420.0,
+          "test_coverage_pct": 76.6,
+          "cyclomatic_delta": 31,
+          "dependency_fanout": 4,
+          "reviewer_count": 1,
+          "defect_density": 1.67,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 44,
+          "loc_churn": 991.0,
+          "test_coverage_pct": 64.1,
+          "cyclomatic_delta": 22,
+          "dependency_fanout": 16,
+          "reviewer_count": 2,
+          "defect_density": 2.8,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 4,
+          "loc_churn": 88.0,
+          "test_coverage_pct": 93.4,
+          "cyclomatic_delta": 4,
+          "dependency_fanout": 2,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 11,
+          "loc_churn": 251.0,
+          "test_coverage_pct": 79.8,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 2,
+          "reviewer_count": 2,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 47,
+          "loc_churn": 2156.0,
+          "test_coverage_pct": 48.0,
+          "cyclomatic_delta": 17,
+          "dependency_fanout": 4,
+          "reviewer_count": 1,
+          "defect_density": 6.61,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 30,
+          "loc_churn": 472.0,
+          "test_coverage_pct": 65.2,
+          "cyclomatic_delta": 27,
+          "dependency_fanout": 1,
+          "reviewer_count": 1,
+          "defect_density": 1.97,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 909.0,
+          "test_coverage_pct": 73.4,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 5,
+          "reviewer_count": 3,
+          "defect_density": 3.43,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 44,
+          "loc_churn": 638.0,
+          "test_coverage_pct": 55.9,
+          "cyclomatic_delta": 1,
+          "dependency_fanout": 15,
+          "reviewer_count": 1,
+          "defect_density": 0.1,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 11,
+          "loc_churn": 560.0,
+          "test_coverage_pct": 90.4,
+          "cyclomatic_delta": 14,
+          "dependency_fanout": 7,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 34,
+          "loc_churn": 1235.0,
+          "test_coverage_pct": 60.3,
+          "cyclomatic_delta": 23,
+          "dependency_fanout": 12,
+          "reviewer_count": 2,
+          "defect_density": 4.31,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 20,
+          "loc_churn": 322.0,
+          "test_coverage_pct": 73.9,
+          "cyclomatic_delta": 12,
+          "dependency_fanout": 13,
+          "reviewer_count": 2,
+          "defect_density": 0.32,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 8,
+          "loc_churn": 371.0,
+          "test_coverage_pct": 96.0,
+          "cyclomatic_delta": 10,
+          "dependency_fanout": 12,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 866.0,
+          "test_coverage_pct": 64.4,
+          "cyclomatic_delta": 32,
+          "dependency_fanout": 7,
+          "reviewer_count": 2,
+          "defect_density": 3.77,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 38,
+          "loc_churn": 567.0,
+          "test_coverage_pct": 62.6,
+          "cyclomatic_delta": 18,
+          "dependency_fanout": 15,
+          "reviewer_count": 2,
+          "defect_density": 2.2,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 32,
+          "loc_churn": 1183.0,
+          "test_coverage_pct": 56.1,
+          "cyclomatic_delta": 33,
+          "dependency_fanout": 13,
+          "reviewer_count": 1,
+          "defect_density": 4.93,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 37,
+          "loc_churn": 1684.0,
+          "test_coverage_pct": 67.6,
+          "cyclomatic_delta": 18,
+          "dependency_fanout": 4,
+          "reviewer_count": 2,
+          "defect_density": 4.79,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 33,
+          "loc_churn": 611.0,
+          "test_coverage_pct": 64.2,
+          "cyclomatic_delta": 7,
+          "dependency_fanout": 9,
+          "reviewer_count": 2,
+          "defect_density": 0.42,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 12,
+          "loc_churn": 580.0,
+          "test_coverage_pct": 81.9,
+          "cyclomatic_delta": 20,
+          "dependency_fanout": 8,
+          "reviewer_count": 4,
+          "defect_density": 1.42,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 38,
+          "loc_churn": 1683.0,
+          "test_coverage_pct": 58.0,
+          "cyclomatic_delta": 3,
+          "dependency_fanout": 11,
+          "reviewer_count": 4,
+          "defect_density": 3.86,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 41,
+          "loc_churn": 1770.0,
+          "test_coverage_pct": 61.9,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 3,
+          "reviewer_count": 3,
+          "defect_density": 6.11,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 32,
+          "loc_churn": 634.0,
+          "test_coverage_pct": 71.6,
+          "cyclomatic_delta": 15,
+          "dependency_fanout": 7,
+          "reviewer_count": 4,
+          "defect_density": 1.69,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 698.0,
+          "test_coverage_pct": 64.6,
+          "cyclomatic_delta": 16,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 1.83,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 27,
+          "loc_churn": 473.0,
+          "test_coverage_pct": 74.7,
+          "cyclomatic_delta": 30,
+          "dependency_fanout": 4,
+          "reviewer_count": 3,
+          "defect_density": 1.32,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 17,
+          "loc_churn": 546.0,
+          "test_coverage_pct": 68.4,
+          "cyclomatic_delta": 6,
+          "dependency_fanout": 2,
+          "reviewer_count": 2,
+          "defect_density": 0.31,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 7,
+          "loc_churn": 235.0,
+          "test_coverage_pct": 78.1,
+          "cyclomatic_delta": 31,
+          "dependency_fanout": 15,
+          "reviewer_count": 1,
+          "defect_density": 1.2,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 47,
+          "loc_churn": 1453.0,
+          "test_coverage_pct": 71.1,
+          "cyclomatic_delta": 5,
+          "dependency_fanout": 14,
+          "reviewer_count": 1,
+          "defect_density": 2.8,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 18,
+          "loc_churn": 655.0,
+          "test_coverage_pct": 62.5,
+          "cyclomatic_delta": 14,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 1.33,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 1,
+          "loc_churn": 25.0,
+          "test_coverage_pct": 90.9,
+          "cyclomatic_delta": 10,
+          "dependency_fanout": 8,
+          "reviewer_count": 1,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 35,
+          "loc_churn": 554.0,
+          "test_coverage_pct": 58.5,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 5,
+          "reviewer_count": 4,
+          "defect_density": 0.43,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 42,
+          "loc_churn": 1144.0,
+          "test_coverage_pct": 59.1,
+          "cyclomatic_delta": 3,
+          "dependency_fanout": 6,
+          "reviewer_count": 1,
+          "defect_density": 2.9,
+          "rollback_risk": 0
+        }
+      ],
+      "created_at": "2026-12-14T13:43:53.900023+00:00"
+    },
+    {
+      "id": "DS-CE347734",
+      "name": "CI/CD Pull Request Blast-Radius & DORA (210 PRs)",
+      "source": "benchmark:releaseguard_dora_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "files_changed",
+        "loc_churn",
+        "test_coverage_pct",
+        "cyclomatic_delta",
+        "dependency_fanout",
+        "reviewer_count",
+        "defect_density",
+        "rollback_risk"
+      ],
+      "all_columns": [
+        "files_changed",
+        "loc_churn",
+        "test_coverage_pct",
+        "cyclomatic_delta",
+        "dependency_fanout",
+        "reviewer_count",
+        "defect_density",
+        "rollback_risk"
+      ],
+      "recommended_target": "rollback_risk",
+      "column_profiles": [
+        {
+          "name": "files_changed",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 47,
+          "min": 1.0,
+          "q25": 12.25,
+          "median": 28.0,
+          "mean": 25.786,
+          "q75": 39.0,
+          "max": 47.0,
+          "std": 14.521,
+          "skew": -0.202,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-6.8",
+              "count": 30
+            },
+            {
+              "bin": "6.8-12.5",
+              "count": 23
+            },
+            {
+              "bin": "12.5-18.2",
+              "count": 23
+            },
+            {
+              "bin": "18.2-24.0",
+              "count": 16
+            },
+            {
+              "bin": "24.0-29.8",
+              "count": 19
+            },
+            {
+              "bin": "29.8-35.5",
+              "count": 28
+            },
+            {
+              "bin": "35.5-41.2",
+              "count": 33
+            },
+            {
+              "bin": "41.2-47.0",
+              "count": 38
+            }
+          ]
+        },
+        {
+          "name": "loc_churn",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 203,
+          "min": 19.0,
+          "q25": 383.0,
+          "median": 742.5,
+          "mean": 838.276,
+          "q75": 1229.0,
+          "max": 2213.0,
+          "std": 563.774,
+          "skew": 0.495,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "19.0-293.2",
+              "count": 45
+            },
+            {
+              "bin": "293.2-567.5",
+              "count": 31
+            },
+            {
+              "bin": "567.5-841.8",
+              "count": 42
+            },
+            {
+              "bin": "841.8-1116.0",
+              "count": 27
+            },
+            {
+              "bin": "1116.0-1390.2",
+              "count": 28
+            },
+            {
+              "bin": "1390.2-1664.5",
+              "count": 11
+            },
+            {
+              "bin": "1664.5-1938.8",
+              "count": 19
+            },
+            {
+              "bin": "1938.8-2213.0",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "name": "test_coverage_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 46.2,
+          "q25": 63.55,
+          "median": 71.9,
+          "mean": 72.334,
+          "q75": 80.85,
+          "max": 98.6,
+          "std": 11.491,
+          "skew": 0.203,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "46.2-52.8",
+              "count": 4
+            },
+            {
+              "bin": "52.8-59.3",
+              "count": 24
+            },
+            {
+              "bin": "59.3-65.8",
+              "count": 45
+            },
+            {
+              "bin": "65.8-72.4",
+              "count": 34
+            },
+            {
+              "bin": "72.4-78.9",
+              "count": 43
+            },
+            {
+              "bin": "78.9-85.5",
+              "count": 29
+            },
+            {
+              "bin": "85.5-92.0",
+              "count": 19
+            },
+            {
+              "bin": "92.0-98.6",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "name": "cyclomatic_delta",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 33,
+          "min": 1.0,
+          "q25": 10.25,
+          "median": 17.0,
+          "mean": 17.376,
+          "q75": 26.0,
+          "max": 33.0,
+          "std": 9.139,
+          "skew": 0.035,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-5.0",
+              "count": 20
+            },
+            {
+              "bin": "5.0-9.0",
+              "count": 24
+            },
+            {
+              "bin": "9.0-13.0",
+              "count": 23
+            },
+            {
+              "bin": "13.0-17.0",
+              "count": 33
+            },
+            {
+              "bin": "17.0-21.0",
+              "count": 35
+            },
+            {
+              "bin": "21.0-25.0",
+              "count": 17
+            },
+            {
+              "bin": "25.0-29.0",
+              "count": 16
+            },
+            {
+              "bin": "29.0-33.0",
+              "count": 42
+            }
+          ]
+        },
+        {
+          "name": "dependency_fanout",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 17,
+          "min": 1.0,
+          "q25": 5.0,
+          "median": 8.5,
+          "mean": 8.895,
+          "q75": 13.0,
+          "max": 17.0,
+          "std": 4.872,
+          "skew": 0.038,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-3.0",
+              "count": 25
+            },
+            {
+              "bin": "3.0-5.0",
+              "count": 24
+            },
+            {
+              "bin": "5.0-7.0",
+              "count": 24
+            },
+            {
+              "bin": "7.0-9.0",
+              "count": 32
+            },
+            {
+              "bin": "9.0-11.0",
+              "count": 22
+            },
+            {
+              "bin": "11.0-13.0",
+              "count": 23
+            },
+            {
+              "bin": "13.0-15.0",
+              "count": 24
+            },
+            {
+              "bin": "15.0-17.0",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "reviewer_count",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 4,
+          "min": 1.0,
+          "q25": 2.0,
+          "median": 3.0,
+          "mean": 2.557,
+          "q75": 4.0,
+          "max": 4.0,
+          "std": 1.112,
+          "skew": -0.082,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.0-1.4",
+              "count": 49
+            },
+            {
+              "bin": "1.4-1.8",
+              "count": 0
+            },
+            {
+              "bin": "1.8-2.1",
+              "count": 50
+            },
+            {
+              "bin": "2.1-2.5",
+              "count": 0
+            },
+            {
+              "bin": "2.5-2.9",
+              "count": 0
+            },
+            {
+              "bin": "2.9-3.2",
+              "count": 56
+            },
+            {
+              "bin": "3.2-3.6",
+              "count": 0
+            },
+            {
+              "bin": "3.6-4.0",
+              "count": 55
+            }
+          ]
+        },
+        {
+          "name": "defect_density",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 152,
+          "min": 0.1,
+          "q25": 0.448,
+          "median": 1.94,
+          "mean": 2.134,
+          "q75": 3.395,
+          "max": 7.38,
+          "std": 1.766,
+          "skew": 0.633,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.1-1.0",
+              "count": 70
+            },
+            {
+              "bin": "1.0-1.9",
+              "count": 35
+            },
+            {
+              "bin": "1.9-2.8",
+              "count": 39
+            },
+            {
+              "bin": "2.8-3.7",
+              "count": 21
+            },
+            {
+              "bin": "3.7-4.6",
+              "count": 26
+            },
+            {
+              "bin": "4.6-5.6",
+              "count": 10
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 6
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "rollback_risk",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "mean": 0.157,
+          "q75": 0.0,
+          "max": 1.0,
+          "std": 0.364,
+          "skew": 1.898,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 177
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 33
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "files_changed",
+          "loc_churn",
+          "test_coverage_pct",
+          "cyclomatic_delta",
+          "dependency_fanout",
+          "reviewer_count",
+          "defect_density",
+          "rollback_risk"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.814,
+            -0.859,
+            -0.076,
+            0.054,
+            -0.051,
+            0.754,
+            0.212
+          ],
+          [
+            0.814,
+            1.0,
+            -0.679,
+            -0.047,
+            0.075,
+            -0.021,
+            0.914,
+            0.186
+          ],
+          [
+            -0.859,
+            -0.679,
+            1.0,
+            0.073,
+            -0.024,
+            0.041,
+            -0.66,
+            -0.338
+          ],
+          [
+            -0.076,
+            -0.047,
+            0.073,
+            1.0,
+            -0.058,
+            -0.11,
+            0.29,
+            0.164
+          ],
+          [
+            0.054,
+            0.075,
+            -0.024,
+            -0.058,
+            1.0,
+            0.088,
+            0.044,
+            0.028
+          ],
+          [
+            -0.051,
+            -0.021,
+            0.041,
+            -0.11,
+            0.088,
+            1.0,
+            -0.069,
+            -0.31
+          ],
+          [
+            0.754,
+            0.914,
+            -0.66,
+            0.29,
+            0.044,
+            -0.069,
+            1.0,
+            0.239
+          ],
+          [
+            0.212,
+            0.186,
+            -0.338,
+            0.164,
+            0.028,
+            -0.31,
+            0.239,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "files_changed": 21,
+          "loc_churn": 466.0,
+          "test_coverage_pct": 61.8,
+          "cyclomatic_delta": 2,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 34,
+          "loc_churn": 575.0,
+          "test_coverage_pct": 67.2,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 17,
+          "reviewer_count": 1,
+          "defect_density": 2.62,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 43,
+          "loc_churn": 1168.0,
+          "test_coverage_pct": 56.3,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 13,
+          "reviewer_count": 3,
+          "defect_density": 2.99,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 37,
+          "loc_churn": 1582.0,
+          "test_coverage_pct": 64.0,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 8,
+          "reviewer_count": 3,
+          "defect_density": 4.7,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 45,
+          "loc_churn": 2188.0,
+          "test_coverage_pct": 61.8,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 2,
+          "reviewer_count": 4,
+          "defect_density": 5.82,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 45,
+          "loc_churn": 1707.0,
+          "test_coverage_pct": 61.5,
+          "cyclomatic_delta": 17,
+          "dependency_fanout": 7,
+          "reviewer_count": 1,
+          "defect_density": 4.77,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 5,
+          "loc_churn": 118.0,
+          "test_coverage_pct": 98.6,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 12,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 2,
+          "loc_churn": 60.0,
+          "test_coverage_pct": 97.5,
+          "cyclomatic_delta": 2,
+          "dependency_fanout": 3,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 41,
+          "loc_churn": 1567.0,
+          "test_coverage_pct": 61.0,
+          "cyclomatic_delta": 13,
+          "dependency_fanout": 8,
+          "reviewer_count": 4,
+          "defect_density": 3.72,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 24,
+          "loc_churn": 1209.0,
+          "test_coverage_pct": 76.9,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 5,
+          "reviewer_count": 4,
+          "defect_density": 3.56,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 13,
+          "loc_churn": 420.0,
+          "test_coverage_pct": 76.6,
+          "cyclomatic_delta": 31,
+          "dependency_fanout": 4,
+          "reviewer_count": 1,
+          "defect_density": 1.67,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 44,
+          "loc_churn": 991.0,
+          "test_coverage_pct": 64.1,
+          "cyclomatic_delta": 22,
+          "dependency_fanout": 16,
+          "reviewer_count": 2,
+          "defect_density": 2.8,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 4,
+          "loc_churn": 88.0,
+          "test_coverage_pct": 93.4,
+          "cyclomatic_delta": 4,
+          "dependency_fanout": 2,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 11,
+          "loc_churn": 251.0,
+          "test_coverage_pct": 79.8,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 2,
+          "reviewer_count": 2,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 47,
+          "loc_churn": 2156.0,
+          "test_coverage_pct": 48.0,
+          "cyclomatic_delta": 17,
+          "dependency_fanout": 4,
+          "reviewer_count": 1,
+          "defect_density": 6.61,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 30,
+          "loc_churn": 472.0,
+          "test_coverage_pct": 65.2,
+          "cyclomatic_delta": 27,
+          "dependency_fanout": 1,
+          "reviewer_count": 1,
+          "defect_density": 1.97,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 909.0,
+          "test_coverage_pct": 73.4,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 5,
+          "reviewer_count": 3,
+          "defect_density": 3.43,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 44,
+          "loc_churn": 638.0,
+          "test_coverage_pct": 55.9,
+          "cyclomatic_delta": 1,
+          "dependency_fanout": 15,
+          "reviewer_count": 1,
+          "defect_density": 0.1,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 11,
+          "loc_churn": 560.0,
+          "test_coverage_pct": 90.4,
+          "cyclomatic_delta": 14,
+          "dependency_fanout": 7,
+          "reviewer_count": 3,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 34,
+          "loc_churn": 1235.0,
+          "test_coverage_pct": 60.3,
+          "cyclomatic_delta": 23,
+          "dependency_fanout": 12,
+          "reviewer_count": 2,
+          "defect_density": 4.31,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 20,
+          "loc_churn": 322.0,
+          "test_coverage_pct": 73.9,
+          "cyclomatic_delta": 12,
+          "dependency_fanout": 13,
+          "reviewer_count": 2,
+          "defect_density": 0.32,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 8,
+          "loc_churn": 371.0,
+          "test_coverage_pct": 96.0,
+          "cyclomatic_delta": 10,
+          "dependency_fanout": 12,
+          "reviewer_count": 4,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 866.0,
+          "test_coverage_pct": 64.4,
+          "cyclomatic_delta": 32,
+          "dependency_fanout": 7,
+          "reviewer_count": 2,
+          "defect_density": 3.77,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 38,
+          "loc_churn": 567.0,
+          "test_coverage_pct": 62.6,
+          "cyclomatic_delta": 18,
+          "dependency_fanout": 15,
+          "reviewer_count": 2,
+          "defect_density": 2.2,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 32,
+          "loc_churn": 1183.0,
+          "test_coverage_pct": 56.1,
+          "cyclomatic_delta": 33,
+          "dependency_fanout": 13,
+          "reviewer_count": 1,
+          "defect_density": 4.93,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 37,
+          "loc_churn": 1684.0,
+          "test_coverage_pct": 67.6,
+          "cyclomatic_delta": 18,
+          "dependency_fanout": 4,
+          "reviewer_count": 2,
+          "defect_density": 4.79,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 33,
+          "loc_churn": 611.0,
+          "test_coverage_pct": 64.2,
+          "cyclomatic_delta": 7,
+          "dependency_fanout": 9,
+          "reviewer_count": 2,
+          "defect_density": 0.42,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 12,
+          "loc_churn": 580.0,
+          "test_coverage_pct": 81.9,
+          "cyclomatic_delta": 20,
+          "dependency_fanout": 8,
+          "reviewer_count": 4,
+          "defect_density": 1.42,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 38,
+          "loc_churn": 1683.0,
+          "test_coverage_pct": 58.0,
+          "cyclomatic_delta": 3,
+          "dependency_fanout": 11,
+          "reviewer_count": 4,
+          "defect_density": 3.86,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 41,
+          "loc_churn": 1770.0,
+          "test_coverage_pct": 61.9,
+          "cyclomatic_delta": 29,
+          "dependency_fanout": 3,
+          "reviewer_count": 3,
+          "defect_density": 6.11,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 32,
+          "loc_churn": 634.0,
+          "test_coverage_pct": 71.6,
+          "cyclomatic_delta": 15,
+          "dependency_fanout": 7,
+          "reviewer_count": 4,
+          "defect_density": 1.69,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 28,
+          "loc_churn": 698.0,
+          "test_coverage_pct": 64.6,
+          "cyclomatic_delta": 16,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 1.83,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 27,
+          "loc_churn": 473.0,
+          "test_coverage_pct": 74.7,
+          "cyclomatic_delta": 30,
+          "dependency_fanout": 4,
+          "reviewer_count": 3,
+          "defect_density": 1.32,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 17,
+          "loc_churn": 546.0,
+          "test_coverage_pct": 68.4,
+          "cyclomatic_delta": 6,
+          "dependency_fanout": 2,
+          "reviewer_count": 2,
+          "defect_density": 0.31,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 7,
+          "loc_churn": 235.0,
+          "test_coverage_pct": 78.1,
+          "cyclomatic_delta": 31,
+          "dependency_fanout": 15,
+          "reviewer_count": 1,
+          "defect_density": 1.2,
+          "rollback_risk": 1
+        },
+        {
+          "files_changed": 47,
+          "loc_churn": 1453.0,
+          "test_coverage_pct": 71.1,
+          "cyclomatic_delta": 5,
+          "dependency_fanout": 14,
+          "reviewer_count": 1,
+          "defect_density": 2.8,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 18,
+          "loc_churn": 655.0,
+          "test_coverage_pct": 62.5,
+          "cyclomatic_delta": 14,
+          "dependency_fanout": 17,
+          "reviewer_count": 4,
+          "defect_density": 1.33,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 1,
+          "loc_churn": 25.0,
+          "test_coverage_pct": 90.9,
+          "cyclomatic_delta": 10,
+          "dependency_fanout": 8,
+          "reviewer_count": 1,
+          "defect_density": 0.1,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 35,
+          "loc_churn": 554.0,
+          "test_coverage_pct": 58.5,
+          "cyclomatic_delta": 8,
+          "dependency_fanout": 5,
+          "reviewer_count": 4,
+          "defect_density": 0.43,
+          "rollback_risk": 0
+        },
+        {
+          "files_changed": 42,
+          "loc_churn": 1144.0,
+          "test_coverage_pct": 59.1,
+          "cyclomatic_delta": 3,
+          "dependency_fanout": 6,
+          "reviewer_count": 1,
+          "defect_density": 2.9,
+          "rollback_risk": 0
+        }
+      ],
+      "created_at": "2026-12-14T13:43:53.868611+00:00"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "MLRUN-1F840C2",
+      "dataset_id": "DS-1A68953C",
+      "target_column": "rollback_risk",
+      "task_type": "classification",
+      "hyperparams": {
+        "test_size": 0.25,
+        "n_estimators": 20,
+        "max_depth": 4,
+        "scaler": "standard"
+      },
+      "train_rows": 157,
+      "test_rows": 53,
+      "winner": "GradientBoosting",
+      "leaderboard": [
+        {
+          "model": "GradientBoosting",
+          "accuracy_pct": 96.23,
+          "f1_macro_pct": 92.64,
+          "train_ms": 17.07
+        },
+        {
+          "model": "RandomForest",
+          "accuracy_pct": 90.57,
+          "f1_macro_pct": 78.08,
+          "train_ms": 24.24
+        },
+        {
+          "model": "ExtraTrees",
+          "accuracy_pct": 84.91,
+          "f1_macro_pct": 45.92,
+          "train_ms": 17.88
+        },
+        {
+          "model": "LogisticRegression",
+          "accuracy_pct": 84.91,
+          "f1_macro_pct": 67.08,
+          "train_ms": 5.6
+        }
+      ],
+      "feature_importances": [
+        {
+          "feature": "test_coverage_pct",
+          "importance_pct": 55.38
+        },
+        {
+          "feature": "cyclomatic_delta",
+          "importance_pct": 24.96
+        },
+        {
+          "feature": "reviewer_count",
+          "importance_pct": 13.66
+        },
+        {
+          "feature": "loc_churn",
+          "importance_pct": 2.52
+        },
+        {
+          "feature": "dependency_fanout",
+          "importance_pct": 2.02
+        },
+        {
+          "feature": "defect_density",
+          "importance_pct": 1.45
+        },
+        {
+          "feature": "files_changed",
+          "importance_pct": 0.0
+        }
+      ],
+      "calibration": [
+        {
+          "idx": 1,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 2,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 3,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 4,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 5,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 6,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 7,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 8,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 9,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 10,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 11,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 12,
+          "actual": "1",
+          "predicted": "0"
+        },
+        {
+          "idx": 13,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 14,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 15,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 16,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 17,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 18,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 19,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 20,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 21,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 22,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 23,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 24,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 25,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 26,
+          "actual": "0",
+          "predicted": "1"
+        },
+        {
+          "idx": 27,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 28,
+          "actual": "0",
+          "predicted": "0"
+        },
+        {
+          "idx": 29,
+          "actual": "1",
+          "predicted": "1"
+        },
+        {
+          "idx": 30,
+          "actual": "0",
+          "predicted": "0"
+        }
+      ],
+      "created_at": "2026-12-14T13:43:54.017160+00:00"
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUD-C7092E",
+      "action": "MODEL_ARENA_TRAINED",
+      "detail": "Trained 4 algorithms on rollback_risk; winner=GradientBoosting",
+      "timestamp": "2026-12-14T13:43:54.017160+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-89562F",
+      "dataset_id": "DS-1A68953C",
+      "rows_scored": 15,
+      "anomaly_count": 8,
+      "created_at": "2026-12-14T13:43:54.042046+00:00"
+    }
+  ]
+}

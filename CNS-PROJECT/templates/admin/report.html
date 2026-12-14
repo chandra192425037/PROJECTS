@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Official Certified Election Audit Report #{{ report.election_id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+        <!-- Top Actions Bar -->
+        <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Return to Console
+            </a>
+            <button onclick="window.print()" class="btn btn-sm btn-cyber-cyan">
+                <i class="bi bi-printer me-1"></i> Print / Export Certified PDF Report
+            </button>
+        </div>
+
+        <!-- Official Report Sheet -->
+        <div class="card card-cyber p-4 p-md-5 mb-5" style="border: 1px solid #334155;">
+            
+            <!-- Official Header -->
+            <div class="text-center pb-4 mb-4 border-bottom border-secondary border-opacity-50">
+                <div class="d-inline-flex p-3 rounded-circle mb-3 bg-dark border border-secondary">
+                    <i class="bi bi-award text-cyan fs-1"></i>
+                </div>
+                <h1 class="h2 fw-bold text-light mb-1">OFFICIAL ELECTION AUDIT & CERTIFICATION REPORT</h1>
+                <p class="text-secondary small mb-0">Cryptographic Verification & Integrity Attestation</p>
+                <div class="mt-2 font-mono small text-muted">
+                    Report Generated: {{ report.election_audit_events[-1].timestamp if report.election_audit_events else 'Current Session' }}
+                </div>
+            </div>
+
+            <!-- Election Identification -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="text-muted small d-block">Election Title</label>
+                    <span class="fs-5 fw-bold text-light">{{ report.election_title }}</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted small d-block">Official Election ID</label>
+                    <span class="font-mono text-cyan fs-5 fw-bold">#{{ report.election_id }}</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted small d-block">Voting Commenced (UTC)</label>
+                    <span class="text-secondary small">{{ report.start_date }}</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted small d-block">Voting Concluded (UTC)</label>
+                    <span class="text-secondary small">{{ report.end_date }}</span>
+                </div>
+            </div>
+
+            <!-- Certified Results Table -->
+            <h5 class="text-light mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                <i class="bi bi-trophy text-warning me-2"></i> Certified Candidate Vote Tally
+            </h5>
+
+            <div class="table-responsive mb-4">
+                <table class="table table-cyber align-middle">
+                    <thead>
+                        <tr>
+                            <th>Candidate Name</th>
+                            <th>Party Affiliation</th>
+                            <th>Valid Votes</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cand in report.candidates %}
+                            <tr>
+                                <td class="fw-bold text-light">{{ cand.candidate_name }}</td>
+                                <td>{{ cand.party }}</td>
+                                <td class="font-mono fs-5 text-cyan fw-bold">{{ cand.votes }}</td>
+                                <td>
+                                    {% if cand.is_winner %}
+                                        <span class="badge bg-warning-subtle text-warning border border-warning"><i class="bi bi-award me-1"></i> WINNER (+{{ cand.winning_margin }} margin)</span>
+                                    {% else %}
+                                        <span class="text-muted small">Contender</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Voter Participation Statistics -->
+            <div class="row g-3 mb-4 p-3 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                <div class="col-md-4 text-center">
+                    <label class="text-muted small d-block">Total Registered Voters</label>
+                    <div class="fs-4 fw-bold text-light">{{ report.total_registered_voters }}</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <label class="text-muted small d-block">Total Valid Ballots Cast</label>
+                    <div class="fs-4 fw-bold text-cyan">{{ report.total_votes_cast }}</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <label class="text-muted small d-block">Turnout Percentage</label>
+                    <div class="fs-4 fw-bold text-success">{{ report.turnout_percentage }}%</div>
+                </div>
+            </div>
+
+            <!-- Cryptographic Attestations -->
+            <h5 class="text-light mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                <i class="bi bi-shield-check text-cyan me-2"></i> Cryptographic Proof & Integrity Attestations
+            </h5>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    {% if report.tally_signature_verified %}
+                        <i class="bi bi-check-circle-fill text-success fs-5 me-2"></i>
+                        <span class="fw-bold text-light">Election Authority Digital Signature:</span>
+                        <span class="badge bg-success-subtle text-success border border-success ms-2 font-mono">RSA-PSS-SHA256 VERIFIED</span>
+                    {% else %}
+                        <i class="bi bi-x-circle-fill text-danger fs-5 me-2"></i>
+                        <span class="fw-bold text-danger">Digital Signature Verification Failed</span>
+                    {% endif %}
+                </div>
+                <div class="font-mono small text-secondary ps-4">
+                    {{ report.tally_signature_message }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    {% if report.audit_chain_verified %}
+                        <i class="bi bi-check-circle-fill text-success fs-5 me-2"></i>
+                        <span class="fw-bold text-light">SHA-256 Hash Chain Integrity:</span>
+                        <span class="badge bg-success-subtle text-success border border-success ms-2 font-mono">100% UNTAMPERED</span>
+                    {% else %}
+                        <i class="bi bi-x-circle-fill text-danger fs-5 me-2"></i>
+                        <span class="fw-bold text-danger">Audit Hash Chain Compromised</span>
+                    {% endif %}
+                </div>
+                <div class="font-mono small text-secondary ps-4">
+                    {{ report.audit_chain_message }} (Total blocks verified: {{ report.total_audit_blocks }})
+                </div>
+            </div>
+
+            <!-- Attestation Seal / Signoff -->
+            <div class="mt-5 pt-4 border-top border-secondary border-opacity-50">
+                <div class="row align-items-center">
+                    <div class="col-6">
+                        <div class="font-mono small text-muted">
+                            <div>CHIEF ELECTION AUTHORITY</div>
+                            <div>CRYPTOGRAPHIC VERIFICATION BOARD</div>
+                            <div>COLLEGE CAPSTONE EVALUATION</div>
+                        </div>
+                    </div>
+                    <div class="col-6 text-end">
+                        <span class="badge bg-dark border border-secondary text-cyan px-3 py-2 font-mono">
+                            <i class="bi bi-patch-check-fill me-1"></i> CERTIFIED LEGITIMATE
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

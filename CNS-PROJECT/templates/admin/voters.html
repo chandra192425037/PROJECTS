@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+{% block title %}Voter Eligibility & Electoral Roll Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Academic Prototype Disclaimer -->
+        <div class="alert alert-cyber-info d-flex align-items-center mb-4 p-3" role="alert">
+            <i class="bi bi-shield-exclamation text-cyan fs-4 me-3 flex-shrink-0"></i>
+            <div>
+                <strong class="text-cyan">Academic Prototype Notice:</strong>
+                <span class="text-secondary small">
+                    This system operates with fictional demonstration records. It does not connect to or simulate government electoral databases.
+                    The admin-managed pre-approved electoral roll serves as the authoritative source of voter eligibility for this academic capstone implementation.
+                </span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 32px; height: 32px;">
+                <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1">MODULE 1: VOTER GOVERNANCE & ELIGIBILITY</span>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Voter Eligibility & Electoral Roll Management</h1>
+                    <p class="text-secondary small mb-0">Pre-approve authorized citizens, import batch CSV rosters, activate/deactivate eligibility, and audit registration status</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('admin.download_csv_template') }}" class="btn btn-outline-cyber-cyan btn-sm">
+                        <i class="bi bi-file-earmark-arrow-down me-1"></i> Sample CSV Template
+                    </a>
+                    <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
+                        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Upload CSV / Excel Roll
+                    </button>
+                    <button type="button" class="btn btn-cyber-cyan btn-sm" data-bs-toggle="modal" data-bs-target="#addEligibleModal">
+                        <i class="bi bi-person-plus-fill me-1"></i> Add Eligible Voter Manually
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CSV Batch Import Results Banner (if present) -->
+        {% if csv_import_report %}
+        <div class="card card-cyber mb-4 border-info">
+            <div class="card-header bg-dark border-bottom border-secondary d-flex justify-content-between align-items-center py-3">
+                <span class="fw-bold text-cyan"><i class="bi bi-file-earmark-check me-2"></i> CSV Batch Import Processing Report</span>
+                <div>
+                    <span class="badge bg-success-subtle text-success border border-success me-2">Imported: {{ csv_import_report.imported_count }}</span>
+                    <span class="badge bg-danger-subtle text-danger border border-danger">Errors: {{ csv_import_report.error_count }}</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-dark rounded border border-secondary text-center">
+                            <div class="small text-muted">Total Rows Processed</div>
+                            <div class="h4 font-mono fw-bold text-light mb-0">{{ csv_import_report.total_rows }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-dark rounded border border-secondary text-center">
+                            <div class="small text-muted">Successfully Enrolled</div>
+                            <div class="h4 font-mono fw-bold text-success mb-0">{{ csv_import_report.imported_count }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-dark rounded border border-secondary text-center">
+                            <div class="small text-muted">Rejected / Format Errors</div>
+                            <div class="h4 font-mono fw-bold text-danger mb-0">{{ csv_import_report.error_count }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if csv_import_report.errors %}
+                <h6 class="text-danger fw-bold small text-uppercase mb-2"><i class="bi bi-exclamation-triangle me-1"></i> Validation Errors Details:</h6>
+                <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                    <table class="table table-sm table-cyber font-mono small">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">Row #</th>
+                                <th style="width: 140px;">Voter ID</th>
+                                <th>Reason for Rejection</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for err in csv_import_report.errors %}
+                            <tr>
+                                <td class="text-warning">Line {{ err.row }}</td>
+                                <td class="text-cyan">{{ err.voter_id }}</td>
+                                <td class="text-danger">{{ err.error }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation Tabs between Official Eligibility Roll and Registered Accounts -->
+        <ul class="nav nav-tabs nav-tabs-cyber mb-4" id="voterTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="roster-tab" data-bs-toggle="tab" data-bs-target="#roster-pane" type="button" role="tab">
+                    <i class="bi bi-card-checklist me-1"></i> Official Eligibility Roll ({{ eligible_roster|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="registered-tab" data-bs-toggle="tab" data-bs-target="#registered-pane" type="button" role="tab">
+                    <i class="bi bi-person-check-fill me-1"></i> Registered Voter Accounts ({{ registered_voters|length }})
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="voterTabsContent">
+
+            <!-- Pre-Approved Official Eligibility Roll Pane -->
+            <div class="tab-pane fade show active" id="roster-pane" role="tabpanel">
+                
+                <!-- Search & Filter Controls -->
+                <div class="card card-cyber p-3 mb-3">
+                    <form method="GET" action="{{ url_for('admin.voters') }}" class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-dark border-secondary text-cyan"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control form-control-cyber" name="q" value="{{ search_query }}" placeholder="Search by Voter ID, Legal Name, or Email...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select form-select-sm form-select-cyber" name="status">
+                                <option value="ALL" {% if status_filter == 'ALL' or not status_filter %}selected{% endif %}>All Statuses</option>
+                                <option value="NOT REGISTERED" {% if status_filter == 'NOT REGISTERED' %}selected{% endif %}>NOT REGISTERED</option>
+                                <option value="PENDING VERIFICATION" {% if status_filter == 'PENDING VERIFICATION' %}selected{% endif %}>PENDING VERIFICATION</option>
+                                <option value="VERIFIED" {% if status_filter == 'VERIFIED' %}selected{% endif %}>VERIFIED</option>
+                                <option value="REJECTED" {% if status_filter == 'REJECTED' %}selected{% endif %}>REJECTED</option>
+                                <option value="DEACTIVATED" {% if status_filter == 'DEACTIVATED' %}selected{% endif %}>DEACTIVATED</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm form-select-cyber" name="active">
+                                <option value="" {% if not active_filter %}selected{% endif %}>All Eligibility</option>
+                                <option value="active" {% if active_filter == 'active' %}selected{% endif %}>Active Only</option>
+                                <option value="deactivated" {% if active_filter == 'deactivated' %}selected{% endif %}>Deactivated Only</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex gap-2">
+                            <button type="submit" class="btn btn-cyber-cyan btn-sm flex-grow-1">Filter</button>
+                            <a href="{{ url_for('admin.voters') }}" class="btn btn-outline-secondary btn-sm" title="Clear Filters">Reset</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card card-cyber">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-cyber align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Voter ID</th>
+                                        <th>Full Legal Name</th>
+                                        <th>Date of Birth</th>
+                                        <th>Pre-Authorized Email / Phone</th>
+                                        <th>Registration Status</th>
+                                        <th>Eligibility State</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ev in eligible_roster %}
+                                        <tr>
+                                            <td class="font-mono text-cyan fw-bold">{{ ev.voter_id }}</td>
+                                            <td class="text-light fw-bold">{{ ev.full_name }}</td>
+                                            <td class="font-mono small text-secondary">{{ ev.dob.strftime('%Y-%m-%d') }}</td>
+                                            <td class="small">
+                                                <div>{{ ev.email }}</div>
+                                                <div class="text-muted">{{ ev.phone }}</div>
+                                            </td>
+                                            <td>
+                                                {% if ev.status == 'VERIFIED' %}
+                                                    <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-shield-check"></i> VERIFIED</span>
+                                                {% elif ev.status == 'PENDING VERIFICATION' %}
+                                                    <span class="badge bg-warning-subtle text-warning border border-warning"><i class="bi bi-hourglass-split"></i> PENDING VERIFICATION</span>
+                                                {% elif ev.status == 'NOT REGISTERED' %}
+                                                    <span class="badge bg-secondary-subtle text-light border border-secondary"><i class="bi bi-circle"></i> NOT REGISTERED</span>
+                                                {% elif ev.status == 'DEACTIVATED' %}
+                                                    <span class="badge bg-danger-subtle text-danger border border-danger"><i class="bi bi-slash-circle"></i> DEACTIVATED</span>
+                                                {% elif ev.status == 'REJECTED' %}
+                                                    <span class="badge bg-danger-subtle text-danger border border-danger"><i class="bi bi-x-circle"></i> REJECTED</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{{ ev.status }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if ev.is_active %}
+                                                    <span class="badge bg-success text-dark"><i class="bi bi-check-lg"></i> ACTIVE</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger text-light" title="{{ ev.deactivation_reason }}"><i class="bi bi-x-octagon"></i> SUSPENDED</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end">
+                                                {% if ev.is_active %}
+                                                    <form method="POST" action="{{ url_for('admin.toggle_voter_status', eligible_id=ev.id) }}" class="d-inline" onsubmit="return confirm('Are you sure you want to DEACTIVATE voter eligibility for {{ ev.voter_id }}?');">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <input type="hidden" name="target_state" value="deactivate">
+                                                        <input type="hidden" name="reason" value="Suspended by Election Authority">
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2" title="Deactivate voter eligibility">
+                                                            <i class="bi bi-person-x"></i> Deactivate
+                                                        </button>
+                                                    </form>
+                                                {% else %}
+                                                    <form method="POST" action="{{ url_for('admin.toggle_voter_status', eligible_id=ev.id) }}" class="d-inline">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <input type="hidden" name="target_state" value="activate">
+                                                        <button type="submit" class="btn btn-outline-success btn-sm py-0 px-2" title="Reactivate voter eligibility">
+                                                            <i class="bi bi-person-check"></i> Activate
+                                                        </button>
+                                                    </form>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">
+                                                No eligible voter records match your search criteria.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Voter Accounts Pane -->
+            <div class="tab-pane fade" id="registered-pane" role="tabpanel">
+                <div class="card card-cyber">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-cyber align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Voter ID</th>
+                                        <th>Full Name</th>
+                                        <th>Email / Phone</th>
+                                        <th>RSA-2048 Key Fingerprint</th>
+                                        <th>Registration Status</th>
+                                        <th>2FA Verified</th>
+                                        <th>Registered At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for v in registered_voters %}
+                                        <tr>
+                                            <td class="font-mono text-cyan fw-bold">{{ v.voter_id }}</td>
+                                            <td class="text-light fw-bold">{{ v.full_name }}</td>
+                                            <td class="small">
+                                                <div>{{ v.email }}</div>
+                                                <div class="text-muted">{{ v.phone }}</div>
+                                            </td>
+                                            <td>
+                                                {% if v.key %}
+                                                    <span class="hash-pill font-mono" title="{{ v.key.key_fingerprint }}">
+                                                        {{ v.key.key_fingerprint[:14] }}...
+                                                    </span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary font-mono">Pending OTP</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if v.registration_status == 'VERIFIED' %}
+                                                    <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-check-circle"></i> VERIFIED</span>
+                                                {% elif v.registration_status == 'PENDING VERIFICATION' %}
+                                                    <span class="badge bg-warning-subtle text-warning border border-warning"><i class="bi bi-hourglass-split"></i> PENDING VERIFICATION</span>
+                                                {% elif v.registration_status == 'DEACTIVATED' %}
+                                                    <span class="badge bg-danger-subtle text-danger border border-danger"><i class="bi bi-slash-circle"></i> DEACTIVATED</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{{ v.registration_status }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if v.is_verified %}
+                                                    <span class="badge bg-info-subtle text-info border border-info"><i class="bi bi-shield-check"></i> Verified</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">Pending OTP</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="small text-muted">{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">No voters registered yet.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Add Eligible Voter Modal (Manual) -->
+        <div class="modal fade" id="addEligibleModal" tabindex="-1" aria-labelledby="addEligibleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    <form method="POST" action="{{ url_for('admin.voters') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="add_eligible">
+
+                        <div class="modal-header border-bottom border-secondary">
+                            <h5 class="modal-title" id="addEligibleModalLabel"><i class="bi bi-person-plus text-cyan me-2"></i> Add Voter to Official Eligibility Roll</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label" for="ev_voter_id">Official Voter ID *</label>
+                                <input type="text" class="form-control form-control-cyber font-mono" id="ev_voter_id" name="voter_id" placeholder="e.g. VOTER025" required>
+                                <div class="form-text text-muted">Must be 5-20 alphanumeric characters. Duplicate IDs are prevented.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ev_full_name">Full Legal Name *</label>
+                                <input type="text" class="form-control form-control-cyber" id="ev_full_name" name="full_name" placeholder="e.g. Johnathan Doe" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ev_dob">Date of Birth *</label>
+                                <input type="date" class="form-control form-control-cyber" id="ev_dob" name="dob" required>
+                                <div class="form-text text-muted">Must be at least 18 years old to vote.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ev_email">Authorized Email Address *</label>
+                                <input type="email" class="form-control form-control-cyber" id="ev_email" name="email" placeholder="e.g. john.doe@university.edu" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ev_phone">Authorized Phone Number *</label>
+                                <input type="tel" class="form-control form-control-cyber" id="ev_phone" name="phone" placeholder="e.g. +15551234567" required>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-top border-secondary">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-cyber-cyan"><i class="bi bi-plus-circle me-1"></i> Add to Official Roll</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload CSV / Excel Modal -->
+        <div class="modal fade" id="uploadCsvModal" tabindex="-1" aria-labelledby="uploadCsvModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    <form method="POST" action="{{ url_for('admin.upload_voters_csv') }}" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="modal-header border-bottom border-secondary">
+                            <h5 class="modal-title" id="uploadCsvModalLabel"><i class="bi bi-file-earmark-spreadsheet text-cyan me-2"></i> Upload & Preview Eligible Voter Roll</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label" for="csv_file">Select CSV File (.csv) *</label>
+                                <input type="file" class="form-control form-control-cyber" id="csv_file" name="csv_file" accept=".csv,text/csv" required>
+                                <div class="form-text text-muted">Maximum upload size: 5 MB. All records are validated and previewed prior to database commitment.</div>
+                            </div>
+
+                            <div class="p-3 bg-dark rounded border border-secondary small text-secondary">
+                                <div class="fw-bold text-light mb-1"><i class="bi bi-info-circle text-cyan me-1"></i> Required CSV Format:</div>
+                                <ul class="ps-3 mb-2">
+                                    <li>Header row required: <code class="text-cyan">voter_id,full_name,date_of_birth,email,phone</code></li>
+                                    <li>Date format: <code class="text-cyan">YYYY-MM-DD</code> (Minimum age &ge; 18)</li>
+                                    <li>Every field is required and validated line-by-line</li>
+                                    <li>Duplicate IDs within file or database are prevented</li>
+                                </ul>
+                                <div class="mt-2">
+                                    <a href="{{ url_for('admin.download_csv_template') }}" class="text-cyan text-decoration-none">
+                                        <i class="bi bi-download me-1"></i> Download Pre-Formatted Template CSV
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-top border-secondary">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-cyber-cyan"><i class="bi bi-eye me-1"></i> Upload & Preview Records</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

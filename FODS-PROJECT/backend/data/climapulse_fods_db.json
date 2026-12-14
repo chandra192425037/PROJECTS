@@ -1,0 +1,2353 @@
+{
+  "forecasts": [
+    {
+      "id": "FODS-F4B43746",
+      "dataset": "Synthetic Monsoon 365d",
+      "rows": 365,
+      "best_model": "Ridge Linear Baseline",
+      "results": [
+        {
+          "model": "Ridge Linear Baseline",
+          "rmse": 19.926,
+          "mae": 4.897,
+          "r2": 0.121
+        },
+        {
+          "model": "Random Forest Regressor",
+          "rmse": 20.359,
+          "mae": 5.965,
+          "r2": 0.083
+        },
+        {
+          "model": "Gradient Boosting Forecaster",
+          "rmse": 20.259,
+          "mae": 5.778,
+          "r2": 0.092
+        }
+      ],
+      "created_at": "2026-12-14T13:35:40.738070+00:00"
+    },
+    {
+      "id": "FODS-DD2A42DF",
+      "dataset": "Synthetic Monsoon 365d",
+      "rows": 365,
+      "best_model": "Ridge Linear Baseline",
+      "results": [
+        {
+          "model": "Ridge Linear Baseline",
+          "rmse": 19.926,
+          "mae": 4.897,
+          "r2": 0.121
+        },
+        {
+          "model": "Random Forest Regressor",
+          "rmse": 20.359,
+          "mae": 5.965,
+          "r2": 0.083
+        },
+        {
+          "model": "Gradient Boosting Forecaster",
+          "rmse": 20.259,
+          "mae": 5.778,
+          "r2": 0.092
+        }
+      ],
+      "created_at": "2026-12-14T13:29:20.055670+00:00"
+    },
+    {
+      "id": "FODS-SEED-2025",
+      "dataset": "Chennai Coastal Microclimate 2025",
+      "rows": 365,
+      "best_model": "Ridge Linear Baseline",
+      "results": [
+        {
+          "model": "Ridge Linear Baseline",
+          "rmse": 19.926,
+          "mae": 4.897,
+          "r2": 0.121
+        },
+        {
+          "model": "Random Forest Regressor",
+          "rmse": 20.359,
+          "mae": 5.965,
+          "r2": 0.083
+        },
+        {
+          "model": "Gradient Boosting Forecaster",
+          "rmse": 20.259,
+          "mae": 5.778,
+          "r2": 0.092
+        }
+      ],
+      "created_at": "2026-12-14T13:27:55.614218+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-71C74A1E",
+      "name": "smoke.csv",
+      "source": "upload",
+      "rows": 8,
+      "columns_count": 3,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "all_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "recommended_target": "target_col",
+      "column_profiles": [
+        {
+          "name": "feat_a",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 1.2,
+          "q25": 2.925,
+          "median": 5.15,
+          "mean": 4.825,
+          "q75": 6.375,
+          "max": 8.3,
+          "std": 2.286,
+          "skew": -0.121,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.2-2.1",
+              "count": 1
+            },
+            {
+              "bin": "2.1-3.0",
+              "count": 1
+            },
+            {
+              "bin": "3.0-3.9",
+              "count": 1
+            },
+            {
+              "bin": "3.9-4.8",
+              "count": 0
+            },
+            {
+              "bin": "4.8-5.6",
+              "count": 2
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 1
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 1
+            },
+            {
+              "bin": "7.4-8.3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "feat_b",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 4.5,
+          "q25": 6.675,
+          "median": 9.15,
+          "mean": 8.65,
+          "q75": 10.6,
+          "max": 12.1,
+          "std": 2.664,
+          "skew": -0.353,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4.5-5.5",
+              "count": 2
+            },
+            {
+              "bin": "5.5-6.4",
+              "count": 0
+            },
+            {
+              "bin": "6.4-7.3",
+              "count": 1
+            },
+            {
+              "bin": "7.3-8.3",
+              "count": 0
+            },
+            {
+              "bin": "8.3-9.2",
+              "count": 1
+            },
+            {
+              "bin": "9.2-10.2",
+              "count": 1
+            },
+            {
+              "bin": "10.2-11.1",
+              "count": 1
+            },
+            {
+              "bin": "11.1-12.1",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 0.625,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.484,
+          "skew": -0.644,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 3
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "feat_a",
+          "feat_b",
+          "target_col"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.987,
+            0.46
+          ],
+          [
+            0.987,
+            1.0,
+            0.393
+          ],
+          [
+            0.46,
+            0.393,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "feat_a": 1.2,
+          "feat_b": 4.5,
+          "target_col": 0
+        },
+        {
+          "feat_a": 2.4,
+          "feat_b": 5.1,
+          "target_col": 1
+        },
+        {
+          "feat_a": 3.1,
+          "feat_b": 7.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 4.8,
+          "feat_b": 8.9,
+          "target_col": 1
+        },
+        {
+          "feat_a": 5.5,
+          "feat_b": 9.4,
+          "target_col": 1
+        },
+        {
+          "feat_a": 6.1,
+          "feat_b": 10.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 7.2,
+          "feat_b": 11.8,
+          "target_col": 1
+        },
+        {
+          "feat_a": 8.3,
+          "feat_b": 12.1,
+          "target_col": 1
+        }
+      ],
+      "created_at": "2026-12-14T13:43:34.103408+00:00"
+    },
+    {
+      "id": "DS-B9BFCE91",
+      "name": "Adyar-Cooum Hydro-Climate Basin (220 gauges)",
+      "source": "benchmark:climapulse_catchment_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 46,
+      "numeric_columns": [
+        "precip_mm_24h",
+        "soil_moisture_pct",
+        "urban_impervious_pct",
+        "upstream_runoff_m3s",
+        "river_stage_m",
+        "barometric_hpa",
+        "inundation_prob"
+      ],
+      "all_columns": [
+        "precip_mm_24h",
+        "soil_moisture_pct",
+        "urban_impervious_pct",
+        "upstream_runoff_m3s",
+        "river_stage_m",
+        "barometric_hpa",
+        "inundation_prob",
+        "flood_risk_level"
+      ],
+      "recommended_target": "flood_risk_level",
+      "column_profiles": [
+        {
+          "name": "precip_mm_24h",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 192,
+          "min": 0.5,
+          "q25": 36.575,
+          "median": 61.35,
+          "mean": 71.262,
+          "q75": 90.4,
+          "max": 366.9,
+          "std": 51.139,
+          "skew": 1.856,
+          "outliers": 10,
+          "histogram": [
+            {
+              "bin": "0.5-46.3",
+              "count": 79
+            },
+            {
+              "bin": "46.3-92.1",
+              "count": 79
+            },
+            {
+              "bin": "92.1-137.9",
+              "count": 35
+            },
+            {
+              "bin": "137.9-183.7",
+              "count": 8
+            },
+            {
+              "bin": "183.7-229.5",
+              "count": 6
+            },
+            {
+              "bin": "229.5-275.3",
+              "count": 2
+            },
+            {
+              "bin": "275.3-321.1",
+              "count": 0
+            },
+            {
+              "bin": "321.1-366.9",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "soil_moisture_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 18.0,
+          "q25": 50.85,
+          "median": 61.15,
+          "mean": 63.002,
+          "q75": 73.1,
+          "max": 99.0,
+          "std": 18.394,
+          "skew": 0.389,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "18.0-28.1",
+              "count": 2
+            },
+            {
+              "bin": "28.1-38.2",
+              "count": 13
+            },
+            {
+              "bin": "38.2-48.4",
+              "count": 27
+            },
+            {
+              "bin": "48.4-58.5",
+              "count": 53
+            },
+            {
+              "bin": "58.5-68.6",
+              "count": 46
+            },
+            {
+              "bin": "68.6-78.8",
+              "count": 31
+            },
+            {
+              "bin": "78.8-88.9",
+              "count": 8
+            },
+            {
+              "bin": "88.9-99.0",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "name": "urban_impervious_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 178,
+          "min": 25.7,
+          "q25": 48.3,
+          "median": 62.5,
+          "mean": 61.9,
+          "q75": 79.225,
+          "max": 91.8,
+          "std": 18.883,
+          "skew": -0.174,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "25.7-34.0",
+              "count": 19
+            },
+            {
+              "bin": "34.0-42.2",
+              "count": 18
+            },
+            {
+              "bin": "42.2-50.5",
+              "count": 26
+            },
+            {
+              "bin": "50.5-58.8",
+              "count": 32
+            },
+            {
+              "bin": "58.8-67.0",
+              "count": 24
+            },
+            {
+              "bin": "67.0-75.3",
+              "count": 27
+            },
+            {
+              "bin": "75.3-83.5",
+              "count": 30
+            },
+            {
+              "bin": "83.5-91.8",
+              "count": 34
+            }
+          ]
+        },
+        {
+          "name": "upstream_runoff_m3s",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 172,
+          "min": 4.0,
+          "q25": 22.225,
+          "median": 29.85,
+          "mean": 33.266,
+          "q75": 41.775,
+          "max": 120.5,
+          "std": 17.494,
+          "skew": 1.401,
+          "outliers": 6,
+          "histogram": [
+            {
+              "bin": "4.0-18.6",
+              "count": 35
+            },
+            {
+              "bin": "18.6-33.1",
+              "count": 91
+            },
+            {
+              "bin": "33.1-47.7",
+              "count": 46
+            },
+            {
+              "bin": "47.7-62.2",
+              "count": 25
+            },
+            {
+              "bin": "62.2-76.8",
+              "count": 8
+            },
+            {
+              "bin": "76.8-91.4",
+              "count": 2
+            },
+            {
+              "bin": "91.4-105.9",
+              "count": 2
+            },
+            {
+              "bin": "105.9-120.5",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "river_stage_m",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 136,
+          "min": 0.53,
+          "q25": 1.422,
+          "median": 1.75,
+          "mean": 1.847,
+          "q75": 2.158,
+          "max": 4.57,
+          "std": 0.633,
+          "skew": 0.89,
+          "outliers": 6,
+          "histogram": [
+            {
+              "bin": "0.5-1.0",
+              "count": 15
+            },
+            {
+              "bin": "1.0-1.5",
+              "count": 52
+            },
+            {
+              "bin": "1.5-2.0",
+              "count": 79
+            },
+            {
+              "bin": "2.0-2.5",
+              "count": 36
+            },
+            {
+              "bin": "2.5-3.1",
+              "count": 18
+            },
+            {
+              "bin": "3.1-3.6",
+              "count": 7
+            },
+            {
+              "bin": "3.6-4.1",
+              "count": 2
+            },
+            {
+              "bin": "4.1-4.6",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "barometric_hpa",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 139,
+          "min": 972.0,
+          "q25": 1001.625,
+          "median": 1007.2,
+          "mean": 1005.834,
+          "q75": 1011.4,
+          "max": 1021.8,
+          "std": 8.031,
+          "skew": -1.193,
+          "outliers": 7,
+          "histogram": [
+            {
+              "bin": "972.0-978.2",
+              "count": 2
+            },
+            {
+              "bin": "978.2-984.5",
+              "count": 4
+            },
+            {
+              "bin": "984.5-990.7",
+              "count": 6
+            },
+            {
+              "bin": "990.7-996.9",
+              "count": 8
+            },
+            {
+              "bin": "996.9-1003.1",
+              "count": 40
+            },
+            {
+              "bin": "1003.1-1009.3",
+              "count": 69
+            },
+            {
+              "bin": "1009.3-1015.6",
+              "count": 67
+            },
+            {
+              "bin": "1015.6-1021.8",
+              "count": 14
+            }
+          ]
+        },
+        {
+          "name": "inundation_prob",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 129,
+          "min": 0.014,
+          "q25": 0.059,
+          "median": 0.097,
+          "mean": 0.15,
+          "q75": 0.174,
+          "max": 0.919,
+          "std": 0.146,
+          "skew": 2.366,
+          "outliers": 17,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 124
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 49
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 20
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 5
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 7
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 3
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "flood_risk_level",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "NOMINAL",
+              "count": 195
+            },
+            {
+              "label": "MODERATE",
+              "count": 13
+            },
+            {
+              "label": "SEVERE",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "precip_mm_24h",
+          "soil_moisture_pct",
+          "urban_impervious_pct",
+          "upstream_runoff_m3s",
+          "river_stage_m",
+          "barometric_hpa",
+          "inundation_prob"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.872,
+            0.005,
+            0.902,
+            0.825,
+            -0.895,
+            0.828
+          ],
+          [
+            0.872,
+            1.0,
+            -0.013,
+            0.839,
+            0.802,
+            -0.806,
+            0.736
+          ],
+          [
+            0.005,
+            -0.013,
+            1.0,
+            0.272,
+            0.225,
+            -0.026,
+            0.222
+          ],
+          [
+            0.902,
+            0.839,
+            0.272,
+            1.0,
+            0.921,
+            -0.823,
+            0.905
+          ],
+          [
+            0.825,
+            0.802,
+            0.225,
+            0.921,
+            1.0,
+            -0.756,
+            0.942
+          ],
+          [
+            -0.895,
+            -0.806,
+            -0.026,
+            -0.823,
+            -0.756,
+            1.0,
+            -0.754
+          ],
+          [
+            0.828,
+            0.736,
+            0.222,
+            0.905,
+            0.942,
+            -0.754,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "precip_mm_24h": 38.0,
+          "soil_moisture_pct": 49.5,
+          "urban_impervious_pct": 82.7,
+          "upstream_runoff_m3s": 27.2,
+          "river_stage_m": 1.71,
+          "barometric_hpa": 1009.7,
+          "inundation_prob": 0.092,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 84.3,
+          "soil_moisture_pct": 63.3,
+          "urban_impervious_pct": 81.9,
+          "upstream_runoff_m3s": 41.9,
+          "river_stage_m": 2.51,
+          "barometric_hpa": 1006.8,
+          "inundation_prob": 0.274,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 43.7,
+          "soil_moisture_pct": 52.9,
+          "urban_impervious_pct": 43.4,
+          "upstream_runoff_m3s": 21.2,
+          "river_stage_m": 1.75,
+          "barometric_hpa": 1005.6,
+          "inundation_prob": 0.097,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 5.1,
+          "soil_moisture_pct": 39.7,
+          "urban_impervious_pct": 26.7,
+          "upstream_runoff_m3s": 11.4,
+          "river_stage_m": 1.06,
+          "barometric_hpa": 1010.7,
+          "inundation_prob": 0.033,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 82.9,
+          "soil_moisture_pct": 56.9,
+          "urban_impervious_pct": 89.2,
+          "upstream_runoff_m3s": 45.4,
+          "river_stage_m": 2.46,
+          "barometric_hpa": 1003.4,
+          "inundation_prob": 0.258,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 32.7,
+          "soil_moisture_pct": 55.0,
+          "urban_impervious_pct": 69.0,
+          "upstream_runoff_m3s": 13.5,
+          "river_stage_m": 1.35,
+          "barometric_hpa": 1012.0,
+          "inundation_prob": 0.053,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 25.1,
+          "soil_moisture_pct": 50.8,
+          "urban_impervious_pct": 74.2,
+          "upstream_runoff_m3s": 24.1,
+          "river_stage_m": 1.59,
+          "barometric_hpa": 1016.9,
+          "inundation_prob": 0.076,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 41.5,
+          "soil_moisture_pct": 56.9,
+          "urban_impervious_pct": 58.0,
+          "upstream_runoff_m3s": 18.7,
+          "river_stage_m": 1.34,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.052,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 173.6,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 51.0,
+          "upstream_runoff_m3s": 62.1,
+          "river_stage_m": 2.66,
+          "barometric_hpa": 992.2,
+          "inundation_prob": 0.326,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 43.8,
+          "soil_moisture_pct": 63.2,
+          "urban_impervious_pct": 63.7,
+          "upstream_runoff_m3s": 22.7,
+          "river_stage_m": 1.75,
+          "barometric_hpa": 1005.1,
+          "inundation_prob": 0.097,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 66.1,
+          "soil_moisture_pct": 61.6,
+          "urban_impervious_pct": 81.5,
+          "upstream_runoff_m3s": 32.8,
+          "river_stage_m": 2.03,
+          "barometric_hpa": 1005.3,
+          "inundation_prob": 0.146,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 198.3,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 55.1,
+          "upstream_runoff_m3s": 67.0,
+          "river_stage_m": 3.04,
+          "barometric_hpa": 984.3,
+          "inundation_prob": 0.475,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 32.6,
+          "soil_moisture_pct": 39.3,
+          "urban_impervious_pct": 41.9,
+          "upstream_runoff_m3s": 27.2,
+          "river_stage_m": 1.58,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.075,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 134.4,
+          "soil_moisture_pct": 89.0,
+          "urban_impervious_pct": 46.8,
+          "upstream_runoff_m3s": 46.2,
+          "river_stage_m": 2.06,
+          "barometric_hpa": 997.5,
+          "inundation_prob": 0.152,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 87.6,
+          "soil_moisture_pct": 73.2,
+          "urban_impervious_pct": 88.1,
+          "upstream_runoff_m3s": 49.3,
+          "river_stage_m": 2.49,
+          "barometric_hpa": 1003.9,
+          "inundation_prob": 0.268,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 16.9,
+          "soil_moisture_pct": 42.1,
+          "urban_impervious_pct": 53.9,
+          "upstream_runoff_m3s": 20.0,
+          "river_stage_m": 1.25,
+          "barometric_hpa": 1011.4,
+          "inundation_prob": 0.045,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 10.2,
+          "soil_moisture_pct": 41.1,
+          "urban_impervious_pct": 67.2,
+          "upstream_runoff_m3s": 24.5,
+          "river_stage_m": 1.99,
+          "barometric_hpa": 1010.0,
+          "inundation_prob": 0.138,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 5.5,
+          "soil_moisture_pct": 40.7,
+          "urban_impervious_pct": 83.9,
+          "upstream_runoff_m3s": 4.0,
+          "river_stage_m": 0.72,
+          "barometric_hpa": 1021.8,
+          "inundation_prob": 0.019,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 34.5,
+          "soil_moisture_pct": 51.0,
+          "urban_impervious_pct": 78.8,
+          "upstream_runoff_m3s": 23.1,
+          "river_stage_m": 1.29,
+          "barometric_hpa": 1014.7,
+          "inundation_prob": 0.048,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 88.5,
+          "soil_moisture_pct": 72.7,
+          "urban_impervious_pct": 38.7,
+          "upstream_runoff_m3s": 26.1,
+          "river_stage_m": 1.21,
+          "barometric_hpa": 1006.3,
+          "inundation_prob": 0.042,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 137.1,
+          "soil_moisture_pct": 92.1,
+          "urban_impervious_pct": 52.9,
+          "upstream_runoff_m3s": 51.6,
+          "river_stage_m": 2.52,
+          "barometric_hpa": 987.2,
+          "inundation_prob": 0.277,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 121.0,
+          "soil_moisture_pct": 92.3,
+          "urban_impervious_pct": 44.3,
+          "upstream_runoff_m3s": 53.6,
+          "river_stage_m": 2.38,
+          "barometric_hpa": 997.7,
+          "inundation_prob": 0.234,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 68.0,
+          "soil_moisture_pct": 73.1,
+          "urban_impervious_pct": 55.7,
+          "upstream_runoff_m3s": 35.3,
+          "river_stage_m": 1.94,
+          "barometric_hpa": 1009.9,
+          "inundation_prob": 0.129,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 41.6,
+          "soil_moisture_pct": 58.0,
+          "urban_impervious_pct": 79.9,
+          "upstream_runoff_m3s": 29.7,
+          "river_stage_m": 1.62,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.08,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 26.1,
+          "soil_moisture_pct": 41.7,
+          "urban_impervious_pct": 32.8,
+          "upstream_runoff_m3s": 4.4,
+          "river_stage_m": 0.76,
+          "barometric_hpa": 1017.1,
+          "inundation_prob": 0.021,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 36.2,
+          "soil_moisture_pct": 58.1,
+          "urban_impervious_pct": 49.9,
+          "upstream_runoff_m3s": 27.9,
+          "river_stage_m": 1.34,
+          "barometric_hpa": 1013.4,
+          "inundation_prob": 0.052,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 79.4,
+          "soil_moisture_pct": 85.3,
+          "urban_impervious_pct": 26.7,
+          "upstream_runoff_m3s": 32.3,
+          "river_stage_m": 1.88,
+          "barometric_hpa": 1006.1,
+          "inundation_prob": 0.118,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 35.3,
+          "soil_moisture_pct": 55.2,
+          "urban_impervious_pct": 62.2,
+          "upstream_runoff_m3s": 20.2,
+          "river_stage_m": 1.15,
+          "barometric_hpa": 1011.2,
+          "inundation_prob": 0.039,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 67.0,
+          "soil_moisture_pct": 59.0,
+          "urban_impervious_pct": 90.1,
+          "upstream_runoff_m3s": 31.2,
+          "river_stage_m": 1.66,
+          "barometric_hpa": 1007.7,
+          "inundation_prob": 0.085,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 53.0,
+          "soil_moisture_pct": 56.4,
+          "urban_impervious_pct": 57.1,
+          "upstream_runoff_m3s": 29.4,
+          "river_stage_m": 1.96,
+          "barometric_hpa": 1006.0,
+          "inundation_prob": 0.132,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 70.9,
+          "soil_moisture_pct": 80.7,
+          "urban_impervious_pct": 61.7,
+          "upstream_runoff_m3s": 55.3,
+          "river_stage_m": 3.0,
+          "barometric_hpa": 997.9,
+          "inundation_prob": 0.459,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 33.6,
+          "soil_moisture_pct": 37.1,
+          "urban_impervious_pct": 87.8,
+          "upstream_runoff_m3s": 25.8,
+          "river_stage_m": 1.73,
+          "barometric_hpa": 1012.3,
+          "inundation_prob": 0.094,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 56.4,
+          "soil_moisture_pct": 51.2,
+          "urban_impervious_pct": 34.2,
+          "upstream_runoff_m3s": 20.8,
+          "river_stage_m": 1.46,
+          "barometric_hpa": 1008.5,
+          "inundation_prob": 0.063,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 123.9,
+          "soil_moisture_pct": 79.8,
+          "urban_impervious_pct": 83.2,
+          "upstream_runoff_m3s": 56.8,
+          "river_stage_m": 2.71,
+          "barometric_hpa": 1003.2,
+          "inundation_prob": 0.344,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 27.3,
+          "soil_moisture_pct": 41.7,
+          "urban_impervious_pct": 69.0,
+          "upstream_runoff_m3s": 16.6,
+          "river_stage_m": 0.85,
+          "barometric_hpa": 1004.0,
+          "inundation_prob": 0.024,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 93.2,
+          "soil_moisture_pct": 73.8,
+          "urban_impervious_pct": 87.6,
+          "upstream_runoff_m3s": 46.5,
+          "river_stage_m": 1.96,
+          "barometric_hpa": 999.6,
+          "inundation_prob": 0.132,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 31.9,
+          "soil_moisture_pct": 30.4,
+          "urban_impervious_pct": 35.1,
+          "upstream_runoff_m3s": 5.7,
+          "river_stage_m": 1.21,
+          "barometric_hpa": 1015.1,
+          "inundation_prob": 0.042,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 119.9,
+          "soil_moisture_pct": 91.1,
+          "urban_impervious_pct": 55.5,
+          "upstream_runoff_m3s": 41.0,
+          "river_stage_m": 2.01,
+          "barometric_hpa": 999.7,
+          "inundation_prob": 0.142,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 204.8,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 89.4,
+          "upstream_runoff_m3s": 84.6,
+          "river_stage_m": 3.16,
+          "barometric_hpa": 981.0,
+          "inundation_prob": 0.525,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 73.4,
+          "soil_moisture_pct": 73.4,
+          "urban_impervious_pct": 81.2,
+          "upstream_runoff_m3s": 44.2,
+          "river_stage_m": 2.68,
+          "barometric_hpa": 1005.5,
+          "inundation_prob": 0.333,
+          "flood_risk_level": "NOMINAL"
+        }
+      ],
+      "created_at": "2026-12-14T13:43:34.091038+00:00"
+    },
+    {
+      "id": "DS-1FF0D5CE",
+      "name": "Adyar-Cooum Hydro-Climate Basin (220 gauges)",
+      "source": "benchmark:climapulse_catchment_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 46,
+      "numeric_columns": [
+        "precip_mm_24h",
+        "soil_moisture_pct",
+        "urban_impervious_pct",
+        "upstream_runoff_m3s",
+        "river_stage_m",
+        "barometric_hpa",
+        "inundation_prob"
+      ],
+      "all_columns": [
+        "precip_mm_24h",
+        "soil_moisture_pct",
+        "urban_impervious_pct",
+        "upstream_runoff_m3s",
+        "river_stage_m",
+        "barometric_hpa",
+        "inundation_prob",
+        "flood_risk_level"
+      ],
+      "recommended_target": "flood_risk_level",
+      "column_profiles": [
+        {
+          "name": "precip_mm_24h",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 192,
+          "min": 0.5,
+          "q25": 36.575,
+          "median": 61.35,
+          "mean": 71.262,
+          "q75": 90.4,
+          "max": 366.9,
+          "std": 51.139,
+          "skew": 1.856,
+          "outliers": 10,
+          "histogram": [
+            {
+              "bin": "0.5-46.3",
+              "count": 79
+            },
+            {
+              "bin": "46.3-92.1",
+              "count": 79
+            },
+            {
+              "bin": "92.1-137.9",
+              "count": 35
+            },
+            {
+              "bin": "137.9-183.7",
+              "count": 8
+            },
+            {
+              "bin": "183.7-229.5",
+              "count": 6
+            },
+            {
+              "bin": "229.5-275.3",
+              "count": 2
+            },
+            {
+              "bin": "275.3-321.1",
+              "count": 0
+            },
+            {
+              "bin": "321.1-366.9",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "soil_moisture_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 18.0,
+          "q25": 50.85,
+          "median": 61.15,
+          "mean": 63.002,
+          "q75": 73.1,
+          "max": 99.0,
+          "std": 18.394,
+          "skew": 0.389,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "18.0-28.1",
+              "count": 2
+            },
+            {
+              "bin": "28.1-38.2",
+              "count": 13
+            },
+            {
+              "bin": "38.2-48.4",
+              "count": 27
+            },
+            {
+              "bin": "48.4-58.5",
+              "count": 53
+            },
+            {
+              "bin": "58.5-68.6",
+              "count": 46
+            },
+            {
+              "bin": "68.6-78.8",
+              "count": 31
+            },
+            {
+              "bin": "78.8-88.9",
+              "count": 8
+            },
+            {
+              "bin": "88.9-99.0",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "name": "urban_impervious_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 178,
+          "min": 25.7,
+          "q25": 48.3,
+          "median": 62.5,
+          "mean": 61.9,
+          "q75": 79.225,
+          "max": 91.8,
+          "std": 18.883,
+          "skew": -0.174,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "25.7-34.0",
+              "count": 19
+            },
+            {
+              "bin": "34.0-42.2",
+              "count": 18
+            },
+            {
+              "bin": "42.2-50.5",
+              "count": 26
+            },
+            {
+              "bin": "50.5-58.8",
+              "count": 32
+            },
+            {
+              "bin": "58.8-67.0",
+              "count": 24
+            },
+            {
+              "bin": "67.0-75.3",
+              "count": 27
+            },
+            {
+              "bin": "75.3-83.5",
+              "count": 30
+            },
+            {
+              "bin": "83.5-91.8",
+              "count": 34
+            }
+          ]
+        },
+        {
+          "name": "upstream_runoff_m3s",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 172,
+          "min": 4.0,
+          "q25": 22.225,
+          "median": 29.85,
+          "mean": 33.266,
+          "q75": 41.775,
+          "max": 120.5,
+          "std": 17.494,
+          "skew": 1.401,
+          "outliers": 6,
+          "histogram": [
+            {
+              "bin": "4.0-18.6",
+              "count": 35
+            },
+            {
+              "bin": "18.6-33.1",
+              "count": 91
+            },
+            {
+              "bin": "33.1-47.7",
+              "count": 46
+            },
+            {
+              "bin": "47.7-62.2",
+              "count": 25
+            },
+            {
+              "bin": "62.2-76.8",
+              "count": 8
+            },
+            {
+              "bin": "76.8-91.4",
+              "count": 2
+            },
+            {
+              "bin": "91.4-105.9",
+              "count": 2
+            },
+            {
+              "bin": "105.9-120.5",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "river_stage_m",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 136,
+          "min": 0.53,
+          "q25": 1.422,
+          "median": 1.75,
+          "mean": 1.847,
+          "q75": 2.158,
+          "max": 4.57,
+          "std": 0.633,
+          "skew": 0.89,
+          "outliers": 6,
+          "histogram": [
+            {
+              "bin": "0.5-1.0",
+              "count": 15
+            },
+            {
+              "bin": "1.0-1.5",
+              "count": 52
+            },
+            {
+              "bin": "1.5-2.0",
+              "count": 79
+            },
+            {
+              "bin": "2.0-2.5",
+              "count": 36
+            },
+            {
+              "bin": "2.5-3.1",
+              "count": 18
+            },
+            {
+              "bin": "3.1-3.6",
+              "count": 7
+            },
+            {
+              "bin": "3.6-4.1",
+              "count": 2
+            },
+            {
+              "bin": "4.1-4.6",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "barometric_hpa",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 139,
+          "min": 972.0,
+          "q25": 1001.625,
+          "median": 1007.2,
+          "mean": 1005.834,
+          "q75": 1011.4,
+          "max": 1021.8,
+          "std": 8.031,
+          "skew": -1.193,
+          "outliers": 7,
+          "histogram": [
+            {
+              "bin": "972.0-978.2",
+              "count": 2
+            },
+            {
+              "bin": "978.2-984.5",
+              "count": 4
+            },
+            {
+              "bin": "984.5-990.7",
+              "count": 6
+            },
+            {
+              "bin": "990.7-996.9",
+              "count": 8
+            },
+            {
+              "bin": "996.9-1003.1",
+              "count": 40
+            },
+            {
+              "bin": "1003.1-1009.3",
+              "count": 69
+            },
+            {
+              "bin": "1009.3-1015.6",
+              "count": 67
+            },
+            {
+              "bin": "1015.6-1021.8",
+              "count": 14
+            }
+          ]
+        },
+        {
+          "name": "inundation_prob",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 129,
+          "min": 0.014,
+          "q25": 0.059,
+          "median": 0.097,
+          "mean": 0.15,
+          "q75": 0.174,
+          "max": 0.919,
+          "std": 0.146,
+          "skew": 2.366,
+          "outliers": 17,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 124
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 49
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 20
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 5
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 7
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 3
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "flood_risk_level",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "NOMINAL",
+              "count": 195
+            },
+            {
+              "label": "MODERATE",
+              "count": 13
+            },
+            {
+              "label": "SEVERE",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "precip_mm_24h",
+          "soil_moisture_pct",
+          "urban_impervious_pct",
+          "upstream_runoff_m3s",
+          "river_stage_m",
+          "barometric_hpa",
+          "inundation_prob"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.872,
+            0.005,
+            0.902,
+            0.825,
+            -0.895,
+            0.828
+          ],
+          [
+            0.872,
+            1.0,
+            -0.013,
+            0.839,
+            0.802,
+            -0.806,
+            0.736
+          ],
+          [
+            0.005,
+            -0.013,
+            1.0,
+            0.272,
+            0.225,
+            -0.026,
+            0.222
+          ],
+          [
+            0.902,
+            0.839,
+            0.272,
+            1.0,
+            0.921,
+            -0.823,
+            0.905
+          ],
+          [
+            0.825,
+            0.802,
+            0.225,
+            0.921,
+            1.0,
+            -0.756,
+            0.942
+          ],
+          [
+            -0.895,
+            -0.806,
+            -0.026,
+            -0.823,
+            -0.756,
+            1.0,
+            -0.754
+          ],
+          [
+            0.828,
+            0.736,
+            0.222,
+            0.905,
+            0.942,
+            -0.754,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "precip_mm_24h": 38.0,
+          "soil_moisture_pct": 49.5,
+          "urban_impervious_pct": 82.7,
+          "upstream_runoff_m3s": 27.2,
+          "river_stage_m": 1.71,
+          "barometric_hpa": 1009.7,
+          "inundation_prob": 0.092,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 84.3,
+          "soil_moisture_pct": 63.3,
+          "urban_impervious_pct": 81.9,
+          "upstream_runoff_m3s": 41.9,
+          "river_stage_m": 2.51,
+          "barometric_hpa": 1006.8,
+          "inundation_prob": 0.274,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 43.7,
+          "soil_moisture_pct": 52.9,
+          "urban_impervious_pct": 43.4,
+          "upstream_runoff_m3s": 21.2,
+          "river_stage_m": 1.75,
+          "barometric_hpa": 1005.6,
+          "inundation_prob": 0.097,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 5.1,
+          "soil_moisture_pct": 39.7,
+          "urban_impervious_pct": 26.7,
+          "upstream_runoff_m3s": 11.4,
+          "river_stage_m": 1.06,
+          "barometric_hpa": 1010.7,
+          "inundation_prob": 0.033,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 82.9,
+          "soil_moisture_pct": 56.9,
+          "urban_impervious_pct": 89.2,
+          "upstream_runoff_m3s": 45.4,
+          "river_stage_m": 2.46,
+          "barometric_hpa": 1003.4,
+          "inundation_prob": 0.258,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 32.7,
+          "soil_moisture_pct": 55.0,
+          "urban_impervious_pct": 69.0,
+          "upstream_runoff_m3s": 13.5,
+          "river_stage_m": 1.35,
+          "barometric_hpa": 1012.0,
+          "inundation_prob": 0.053,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 25.1,
+          "soil_moisture_pct": 50.8,
+          "urban_impervious_pct": 74.2,
+          "upstream_runoff_m3s": 24.1,
+          "river_stage_m": 1.59,
+          "barometric_hpa": 1016.9,
+          "inundation_prob": 0.076,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 41.5,
+          "soil_moisture_pct": 56.9,
+          "urban_impervious_pct": 58.0,
+          "upstream_runoff_m3s": 18.7,
+          "river_stage_m": 1.34,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.052,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 173.6,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 51.0,
+          "upstream_runoff_m3s": 62.1,
+          "river_stage_m": 2.66,
+          "barometric_hpa": 992.2,
+          "inundation_prob": 0.326,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 43.8,
+          "soil_moisture_pct": 63.2,
+          "urban_impervious_pct": 63.7,
+          "upstream_runoff_m3s": 22.7,
+          "river_stage_m": 1.75,
+          "barometric_hpa": 1005.1,
+          "inundation_prob": 0.097,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 66.1,
+          "soil_moisture_pct": 61.6,
+          "urban_impervious_pct": 81.5,
+          "upstream_runoff_m3s": 32.8,
+          "river_stage_m": 2.03,
+          "barometric_hpa": 1005.3,
+          "inundation_prob": 0.146,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 198.3,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 55.1,
+          "upstream_runoff_m3s": 67.0,
+          "river_stage_m": 3.04,
+          "barometric_hpa": 984.3,
+          "inundation_prob": 0.475,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 32.6,
+          "soil_moisture_pct": 39.3,
+          "urban_impervious_pct": 41.9,
+          "upstream_runoff_m3s": 27.2,
+          "river_stage_m": 1.58,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.075,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 134.4,
+          "soil_moisture_pct": 89.0,
+          "urban_impervious_pct": 46.8,
+          "upstream_runoff_m3s": 46.2,
+          "river_stage_m": 2.06,
+          "barometric_hpa": 997.5,
+          "inundation_prob": 0.152,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 87.6,
+          "soil_moisture_pct": 73.2,
+          "urban_impervious_pct": 88.1,
+          "upstream_runoff_m3s": 49.3,
+          "river_stage_m": 2.49,
+          "barometric_hpa": 1003.9,
+          "inundation_prob": 0.268,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 16.9,
+          "soil_moisture_pct": 42.1,
+          "urban_impervious_pct": 53.9,
+          "upstream_runoff_m3s": 20.0,
+          "river_stage_m": 1.25,
+          "barometric_hpa": 1011.4,
+          "inundation_prob": 0.045,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 10.2,
+          "soil_moisture_pct": 41.1,
+          "urban_impervious_pct": 67.2,
+          "upstream_runoff_m3s": 24.5,
+          "river_stage_m": 1.99,
+          "barometric_hpa": 1010.0,
+          "inundation_prob": 0.138,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 5.5,
+          "soil_moisture_pct": 40.7,
+          "urban_impervious_pct": 83.9,
+          "upstream_runoff_m3s": 4.0,
+          "river_stage_m": 0.72,
+          "barometric_hpa": 1021.8,
+          "inundation_prob": 0.019,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 34.5,
+          "soil_moisture_pct": 51.0,
+          "urban_impervious_pct": 78.8,
+          "upstream_runoff_m3s": 23.1,
+          "river_stage_m": 1.29,
+          "barometric_hpa": 1014.7,
+          "inundation_prob": 0.048,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 88.5,
+          "soil_moisture_pct": 72.7,
+          "urban_impervious_pct": 38.7,
+          "upstream_runoff_m3s": 26.1,
+          "river_stage_m": 1.21,
+          "barometric_hpa": 1006.3,
+          "inundation_prob": 0.042,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 137.1,
+          "soil_moisture_pct": 92.1,
+          "urban_impervious_pct": 52.9,
+          "upstream_runoff_m3s": 51.6,
+          "river_stage_m": 2.52,
+          "barometric_hpa": 987.2,
+          "inundation_prob": 0.277,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 121.0,
+          "soil_moisture_pct": 92.3,
+          "urban_impervious_pct": 44.3,
+          "upstream_runoff_m3s": 53.6,
+          "river_stage_m": 2.38,
+          "barometric_hpa": 997.7,
+          "inundation_prob": 0.234,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 68.0,
+          "soil_moisture_pct": 73.1,
+          "urban_impervious_pct": 55.7,
+          "upstream_runoff_m3s": 35.3,
+          "river_stage_m": 1.94,
+          "barometric_hpa": 1009.9,
+          "inundation_prob": 0.129,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 41.6,
+          "soil_moisture_pct": 58.0,
+          "urban_impervious_pct": 79.9,
+          "upstream_runoff_m3s": 29.7,
+          "river_stage_m": 1.62,
+          "barometric_hpa": 1012.2,
+          "inundation_prob": 0.08,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 26.1,
+          "soil_moisture_pct": 41.7,
+          "urban_impervious_pct": 32.8,
+          "upstream_runoff_m3s": 4.4,
+          "river_stage_m": 0.76,
+          "barometric_hpa": 1017.1,
+          "inundation_prob": 0.021,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 36.2,
+          "soil_moisture_pct": 58.1,
+          "urban_impervious_pct": 49.9,
+          "upstream_runoff_m3s": 27.9,
+          "river_stage_m": 1.34,
+          "barometric_hpa": 1013.4,
+          "inundation_prob": 0.052,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 79.4,
+          "soil_moisture_pct": 85.3,
+          "urban_impervious_pct": 26.7,
+          "upstream_runoff_m3s": 32.3,
+          "river_stage_m": 1.88,
+          "barometric_hpa": 1006.1,
+          "inundation_prob": 0.118,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 35.3,
+          "soil_moisture_pct": 55.2,
+          "urban_impervious_pct": 62.2,
+          "upstream_runoff_m3s": 20.2,
+          "river_stage_m": 1.15,
+          "barometric_hpa": 1011.2,
+          "inundation_prob": 0.039,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 67.0,
+          "soil_moisture_pct": 59.0,
+          "urban_impervious_pct": 90.1,
+          "upstream_runoff_m3s": 31.2,
+          "river_stage_m": 1.66,
+          "barometric_hpa": 1007.7,
+          "inundation_prob": 0.085,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 53.0,
+          "soil_moisture_pct": 56.4,
+          "urban_impervious_pct": 57.1,
+          "upstream_runoff_m3s": 29.4,
+          "river_stage_m": 1.96,
+          "barometric_hpa": 1006.0,
+          "inundation_prob": 0.132,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 70.9,
+          "soil_moisture_pct": 80.7,
+          "urban_impervious_pct": 61.7,
+          "upstream_runoff_m3s": 55.3,
+          "river_stage_m": 3.0,
+          "barometric_hpa": 997.9,
+          "inundation_prob": 0.459,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 33.6,
+          "soil_moisture_pct": 37.1,
+          "urban_impervious_pct": 87.8,
+          "upstream_runoff_m3s": 25.8,
+          "river_stage_m": 1.73,
+          "barometric_hpa": 1012.3,
+          "inundation_prob": 0.094,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 56.4,
+          "soil_moisture_pct": 51.2,
+          "urban_impervious_pct": 34.2,
+          "upstream_runoff_m3s": 20.8,
+          "river_stage_m": 1.46,
+          "barometric_hpa": 1008.5,
+          "inundation_prob": 0.063,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 123.9,
+          "soil_moisture_pct": 79.8,
+          "urban_impervious_pct": 83.2,
+          "upstream_runoff_m3s": 56.8,
+          "river_stage_m": 2.71,
+          "barometric_hpa": 1003.2,
+          "inundation_prob": 0.344,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 27.3,
+          "soil_moisture_pct": 41.7,
+          "urban_impervious_pct": 69.0,
+          "upstream_runoff_m3s": 16.6,
+          "river_stage_m": 0.85,
+          "barometric_hpa": 1004.0,
+          "inundation_prob": 0.024,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 93.2,
+          "soil_moisture_pct": 73.8,
+          "urban_impervious_pct": 87.6,
+          "upstream_runoff_m3s": 46.5,
+          "river_stage_m": 1.96,
+          "barometric_hpa": 999.6,
+          "inundation_prob": 0.132,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 31.9,
+          "soil_moisture_pct": 30.4,
+          "urban_impervious_pct": 35.1,
+          "upstream_runoff_m3s": 5.7,
+          "river_stage_m": 1.21,
+          "barometric_hpa": 1015.1,
+          "inundation_prob": 0.042,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 119.9,
+          "soil_moisture_pct": 91.1,
+          "urban_impervious_pct": 55.5,
+          "upstream_runoff_m3s": 41.0,
+          "river_stage_m": 2.01,
+          "barometric_hpa": 999.7,
+          "inundation_prob": 0.142,
+          "flood_risk_level": "NOMINAL"
+        },
+        {
+          "precip_mm_24h": 204.8,
+          "soil_moisture_pct": 99.0,
+          "urban_impervious_pct": 89.4,
+          "upstream_runoff_m3s": 84.6,
+          "river_stage_m": 3.16,
+          "barometric_hpa": 981.0,
+          "inundation_prob": 0.525,
+          "flood_risk_level": "MODERATE"
+        },
+        {
+          "precip_mm_24h": 73.4,
+          "soil_moisture_pct": 73.4,
+          "urban_impervious_pct": 81.2,
+          "upstream_runoff_m3s": 44.2,
+          "river_stage_m": 2.68,
+          "barometric_hpa": 1005.5,
+          "inundation_prob": 0.333,
+          "flood_risk_level": "NOMINAL"
+        }
+      ],
+      "created_at": "2026-12-14T13:43:34.060911+00:00"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "MLRUN-7ECC6E8",
+      "dataset_id": "DS-B9BFCE91",
+      "target_column": "flood_risk_level",
+      "task_type": "classification",
+      "hyperparams": {
+        "test_size": 0.25,
+        "n_estimators": 20,
+        "max_depth": 4,
+        "scaler": "standard"
+      },
+      "train_rows": 157,
+      "test_rows": 53,
+      "winner": "GradientBoosting",
+      "leaderboard": [
+        {
+          "model": "GradientBoosting",
+          "accuracy_pct": 100.0,
+          "f1_macro_pct": 100.0,
+          "train_ms": 42.59
+        },
+        {
+          "model": "ExtraTrees",
+          "accuracy_pct": 98.11,
+          "f1_macro_pct": 93.0,
+          "train_ms": 19.87
+        },
+        {
+          "model": "LogisticRegression",
+          "accuracy_pct": 98.11,
+          "f1_macro_pct": 93.0,
+          "train_ms": 13.34
+        },
+        {
+          "model": "RandomForest",
+          "accuracy_pct": 96.23,
+          "f1_macro_pct": 55.22,
+          "train_ms": 25.9
+        }
+      ],
+      "feature_importances": [
+        {
+          "feature": "river_stage_m",
+          "importance_pct": 60.04
+        },
+        {
+          "feature": "inundation_prob",
+          "importance_pct": 33.82
+        },
+        {
+          "feature": "upstream_runoff_m3s",
+          "importance_pct": 3.37
+        },
+        {
+          "feature": "precip_mm_24h",
+          "importance_pct": 2.77
+        },
+        {
+          "feature": "soil_moisture_pct",
+          "importance_pct": 0.0
+        },
+        {
+          "feature": "urban_impervious_pct",
+          "importance_pct": 0.0
+        },
+        {
+          "feature": "barometric_hpa",
+          "importance_pct": 0.0
+        }
+      ],
+      "calibration": [
+        {
+          "idx": 1,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 2,
+          "actual": "SEVERE",
+          "predicted": "SEVERE"
+        },
+        {
+          "idx": 3,
+          "actual": "MODERATE",
+          "predicted": "MODERATE"
+        },
+        {
+          "idx": 4,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 5,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 6,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 7,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 8,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 9,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 10,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 11,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 12,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 13,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 14,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 15,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 16,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 17,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 18,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 19,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 20,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 21,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 22,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 23,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 24,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 25,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 26,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 27,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 28,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        },
+        {
+          "idx": 29,
+          "actual": "MODERATE",
+          "predicted": "MODERATE"
+        },
+        {
+          "idx": 30,
+          "actual": "NOMINAL",
+          "predicted": "NOMINAL"
+        }
+      ],
+      "created_at": "2026-12-14T13:43:34.253228+00:00"
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUD-EBFCB8",
+      "action": "MODEL_ARENA_TRAINED",
+      "detail": "Trained 4 algorithms on flood_risk_level; winner=GradientBoosting",
+      "timestamp": "2026-12-14T13:43:34.253228+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-781E88",
+      "dataset_id": "DS-B9BFCE91",
+      "rows_scored": 15,
+      "anomaly_count": 2,
+      "created_at": "2026-12-14T13:43:34.277371+00:00"
+    }
+  ]
+}

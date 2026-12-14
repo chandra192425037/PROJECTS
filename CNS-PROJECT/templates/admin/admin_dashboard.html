@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Election Authority Command Center{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Authority Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-2">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 44px; height: 44px;">
+                <div>
+                    <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1">CHIEF ELECTION AUTHORITY CONSOLE</span>
+                    <span class="badge bg-success-subtle text-success border border-success ms-2 font-mono"><i class="bi bi-shield-check me-1"></i> RSA-2048 AUDIT ACTIVE</span>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Election Operations Command Center</h1>
+                    <p class="text-secondary small mb-0">Cryptographic ballot monitoring, RSA key governance, voter roll eligibility, and tamper-evident audit ledger</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('admin.elections') }}" class="btn btn-sm btn-cyber-cyan">
+                        <i class="bi bi-plus-circle me-1"></i> New Election
+                    </a>
+                    <a href="{{ url_for('admin.voters') }}" class="btn btn-sm btn-cyber-outline">
+                        <i class="bi bi-person-plus me-1"></i> Voter Roll Management
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 Core Metrics -->
+        <div class="row g-3 mb-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-people stat-icon text-blue"></i>
+                    <div class="stat-number text-blue">{{ total_voters }}</div>
+                    <div class="stat-label">Total Registered Voters</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-patch-check stat-icon text-cyan"></i>
+                    <div class="stat-number text-cyan">{{ verified_voters }}</div>
+                    <div class="stat-label">Verified (2FA / RSA Key)</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-check2-circle stat-icon text-success"></i>
+                    <div class="stat-number text-success">{{ accepted_ballots }}</div>
+                    <div class="stat-label">Accepted Encrypted Ballots</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-x-octagon stat-icon text-danger"></i>
+                    <div class="stat-number text-danger">{{ rejected_ballots }}</div>
+                    <div class="stat-label">Rejected Ballots</div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-collection stat-icon text-warning"></i>
+                    <div class="stat-number text-warning">{{ active_elections }} / {{ total_elections }}</div>
+                    <div class="stat-label">Active / Total Elections</div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-box">
+                    <i class="bi bi-percent stat-icon text-info"></i>
+                    <div class="stat-number text-info">{{ overall_turnout }}%</div>
+                    <div class="stat-label">System Voter Participation</div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-12">
+                <div class="stat-box">
+                    <i class="bi bi-boxes stat-icon text-light"></i>
+                    <div class="stat-number text-light">{{ audit_blocks }}</div>
+                    <div class="stat-label">Audit Hash Chain Blocks</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Elections & Actions -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="card card-cyber h-100">
+                    <div class="card-header card-header-cyber d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-light"><i class="bi bi-collection-play text-cyan me-2"></i> Managed Elections</h5>
+                        <a href="{{ url_for('admin.elections') }}" class="btn btn-sm btn-cyber-outline">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-cyber align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Ballots</th>
+                                        <th>Candidates</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for el in recent_elections %}
+                                        <tr>
+                                            <td class="fw-bold text-light">{{ el.title }}</td>
+                                            <td>
+                                                {% if el.status == 'OPEN' %}
+                                                    <span class="badge badge-cyber badge-open">OPEN</span>
+                                                {% elif el.status == 'CLOSED' %}
+                                                    <span class="badge badge-cyber badge-closed">CLOSED</span>
+                                                {% elif el.status == 'PUBLISHED' %}
+                                                    <span class="badge badge-cyber badge-published">PUBLISHED</span>
+                                                {% else %}
+                                                    <span class="badge badge-cyber badge-draft">{{ el.status }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="font-mono">{{ el.ballots.count() }}</td>
+                                            <td>{{ el.candidates|length }}</td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm">
+                                                    <a href="{{ url_for('admin.election_detail', election_id=el.id) }}" class="btn btn-outline-secondary" title="Manage Election">
+                                                        <i class="bi bi-gear"></i>
+                                                    </a>
+                                                    <a href="{{ url_for('admin.counting', election_id=el.id) }}" class="btn btn-outline-info" title="Vote Counting Cockpit">
+                                                        <i class="bi bi-calculator"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="5" class="text-center py-4 text-muted">No elections created yet.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Hub -->
+            <div class="col-lg-4">
+                <div class="card card-cyber h-100 p-4">
+                    <h5 class="text-light mb-3"><i class="bi bi-lightning-charge text-warning me-2"></i> Authority Controls</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('admin.ballots') }}" class="btn btn-cyber-outline text-start">
+                            <i class="bi bi-archive me-2"></i> Inspect Encrypted Ballots
+                        </a>
+                        <a href="{{ url_for('admin.voters') }}" class="btn btn-cyber-outline text-start">
+                            <i class="bi bi-person-lines-fill me-2"></i> Manage Electoral Roll
+                        </a>
+                        <a href="{{ url_for('admin.audit') }}" class="btn btn-cyber-outline text-start">
+                            <i class="bi bi-journal-code me-2"></i> Verify Hash Chain Audit
+                        </a>
+                        <a href="{{ url_for('public.results') }}" class="btn btn-cyber-outline text-start">
+                            <i class="bi bi-bar-chart me-2"></i> View Certified Public Results
+                        </a>
+                    </div>
+
+                    <hr class="border-secondary my-3 opacity-25">
+
+                    <h6 class="text-secondary small fw-bold mb-2">CRYPTOGRAPHIC AUTHORITY STATUS</h6>
+                    <div class="p-2 rounded font-mono small" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="text-success"><i class="bi bi-check-circle-fill me-1"></i> RSA-2048 Master Key Loaded</div>
+                        <div class="text-cyan mt-1"><i class="bi bi-link-45deg me-1"></i> Genesis Block Linked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

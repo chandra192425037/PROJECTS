@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Election #{{ election.id }} - {{ election.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+        <!-- Election Detail Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                    <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">ELECTION CONTROL</span>
+                    <h1 class="h3 fw-bold mb-1 text-dark">{{ election.title }}</h1>
+                    <p class="text-secondary small mb-0">{{ election.description or 'No official description.' }}</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Status Badge -->
+                    {% if election.status == 'OPEN' %}
+                        <span class="badge badge-cyber badge-open fs-6"><i class="bi bi-record-circle me-1"></i> OPEN</span>
+                    {% elif election.status == 'CLOSED' %}
+                        <span class="badge badge-cyber badge-closed fs-6"><i class="bi bi-lock me-1"></i> CLOSED</span>
+                    {% elif election.status == 'PUBLISHED' %}
+                        <span class="badge badge-cyber badge-published fs-6"><i class="bi bi-trophy me-1"></i> PUBLISHED</span>
+                    {% else %}
+                        <span class="badge badge-cyber badge-draft fs-6">{{ election.status }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <hr class="border-secondary my-3 opacity-25">
+
+            <!-- Status Transition Controls -->
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <form method="POST" action="{{ url_for('admin.election_detail', election_id=election.id) }}" class="d-flex align-items-center gap-2">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="set_status">
+
+                    <span class="text-muted small fw-bold">Change Lifecycle State:</span>
+                    <select name="status" class="form-select form-select-sm form-select-cyber w-auto" onchange="this.form.submit()">
+                        <option value="DRAFT" {% if election.status == 'DRAFT' %}selected{% endif %}>DRAFT</option>
+                        <option value="OPEN" {% if election.status == 'OPEN' %}selected{% endif %}>OPEN (Allow Voting)</option>
+                        <option value="CLOSED" {% if election.status == 'CLOSED' %}selected{% endif %}>CLOSED (Halt Voting & Ready to Tally)</option>
+                    </select>
+                </form>
+
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('admin.counting', election_id=election.id) }}" class="btn btn-sm btn-outline-info">
+                        <i class="bi bi-calculator me-1"></i> Decrypt & Tally Cockpit
+                    </a>
+                    <button type="button" class="btn btn-sm btn-cyber-cyan" data-bs-toggle="modal" data-bs-target="#addCandidateModal">
+                        <i class="bi bi-person-plus me-1"></i> Add Candidate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-sm-4">
+                <div class="stat-box">
+                    <i class="bi bi-people stat-icon text-cyan"></i>
+                    <div class="stat-number text-cyan">{{ candidates|length }}</div>
+                    <div class="stat-label">Registered Candidates</div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="stat-box">
+                    <i class="bi bi-envelope-check stat-icon text-success"></i>
+                    <div class="stat-number text-success">{{ ballot_count }}</div>
+                    <div class="stat-label">Accepted Encrypted Ballots</div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="stat-box">
+                    <i class="bi bi-clock stat-icon text-blue"></i>
+                    <div class="stat-number fs-5 text-light pt-2">
+                        {{ election.end_date.strftime('%Y-%m-%d %H:%M') }}
+                    </div>
+                    <div class="stat-label">Scheduled Closure (UTC)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Candidates Management -->
+        <div class="card card-cyber mb-4">
+            <div class="card-header card-header-cyber d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-light"><i class="bi bi-person-lines-fill text-cyan me-2"></i> Official Election Candidates</h5>
+                <button type="button" class="btn btn-sm btn-cyber-outline" data-bs-toggle="modal" data-bs-target="#addCandidateModal">
+                    <i class="bi bi-plus"></i> Add Candidate
+                </button>
+            </div>
+            <div class="card-body p-4">
+                {% if candidates %}
+                    <div class="row g-3">
+                        {% for cand in candidates %}
+                            <div class="col-md-6">
+                                <div class="card p-3 h-100" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-dark border border-secondary d-flex align-items-center justify-content-center text-cyan fw-bold" style="width: 44px; height: 44px;">
+                                            {{ cand.name[:1] }}
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0 text-light">{{ cand.name }}</h5>
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary">{{ cand.party }}</span>
+                                        </div>
+                                    </div>
+                                    <p class="small text-secondary mb-0 mt-2">
+                                        {{ cand.manifesto or 'No manifesto on file.' }}
+                                    </p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        No candidates added yet. Please add at least 2 candidates before opening election.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Add Candidate Modal -->
+        <div class="modal fade" id="addCandidateModal" tabindex="-1" aria-labelledby="addCandidateModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    <form method="POST" action="{{ url_for('admin.election_detail', election_id=election.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="add_candidate">
+
+                        <div class="modal-header border-bottom border-secondary">
+                            <h5 class="modal-title" id="addCandidateModalLabel"><i class="bi bi-person-plus text-cyan me-2"></i> Add Candidate to Election</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label" for="cand_name">Candidate Full Name *</label>
+                                <input type="text" class="form-control form-control-cyber" id="cand_name" name="name" placeholder="e.g. Candidate A" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="cand_party">Political Party / Affiliation *</label>
+                                <input type="text" class="form-control form-control-cyber" id="cand_party" name="party" placeholder="e.g. Independent Alliance" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="cand_manifesto">Campaign Manifesto / Platform</label>
+                                <textarea class="form-control form-control-cyber" id="cand_manifesto" name="manifesto" rows="3" placeholder="Candidate platform statement..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-top border-secondary">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-cyber-cyan"><i class="bi bi-plus-circle me-1"></i> Add Candidate</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

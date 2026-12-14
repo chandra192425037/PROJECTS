@@ -1,0 +1,667 @@
+/* ==============================================================================
+   LIGHT THEME: SECURE ONLINE VOTING SYSTEM
+   Palette: Clean Crisp White, Slate-50/100, Democratic Royal Blue, Ocean Cyan, Emerald Verified
+   ============================================================================== */
+
+:root {
+    --bg-dark: #f8fafc;
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f1f5f9;
+    --bg-input: #ffffff;
+    
+    --border-color: #e2e8f0;
+    --border-accent: #0284c7;
+    --border-focus: #2563eb;
+    
+    --accent-cyan: #0284c7;       /* Ocean Cyan / Sky Blue with high WCAG contrast */
+    --accent-blue: #1d4ed8;       /* Royal Blue */
+    --accent-purple: #6d28d9;
+    
+    --text-primary: #0f172a;      /* Deep Slate Navy for crisp readability */
+    --text-secondary: #475569;    /* Medium-Dark Slate */
+    --text-muted: #64748b;        /* Muted Slate */
+    
+    --color-success: #059669;     /* Emerald Green */
+    --color-warning: #d97706;     /* Amber */
+    --color-danger: #dc2626;      /* Crimson Red */
+    --color-info: #0284c7;        /* Ocean Blue */
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+}
+
+body {
+    background-color: #f8fafc;
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(29, 78, 216, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(109, 40, 217, 0.03) 0%, transparent 50%),
+        url('/static/images/voting_pattern.svg');
+    background-repeat: repeat;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography & Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.text-cyan {
+    color: var(--accent-cyan) !important;
+}
+
+.text-blue {
+    color: var(--accent-blue) !important;
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+}
+
+/* Global Light Theme Utility Overrides for text-light and bg-dark */
+body .text-light,
+.card-cyber .text-light,
+.stat-box .text-light,
+.table-cyber .text-light,
+.modal-content .text-light {
+    color: #0f172a !important;
+}
+
+body .badge.bg-dark,
+body .badge-dark,
+body .bg-dark {
+    background-color: #f1f5f9 !important;
+    color: #1e40af !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body .border-secondary {
+    border-color: #cbd5e1 !important;
+}
+
+/* Navbar */
+.navbar-cyber {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: #0f172a !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand .shield-icon {
+    color: var(--accent-cyan);
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    color: #475569 !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #1d4ed8 !important;
+    background: #eff6ff;
+}
+
+/* Cards */
+.card-cyber {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-cyber:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.card-cyber-glow {
+    border: 1px solid #93c5fd;
+    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.12);
+}
+
+.card-header-cyber {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* Official Authority Header Cards */
+.authority-header-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%) !important;
+    border: 1px solid #bfdbfe !important;
+    border-left: 4px solid #0284c7 !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Buttons */
+.btn-cyber-primary {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.btn-cyber-primary:hover {
+    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    color: #ffffff;
+}
+
+.btn-cyber-cyan {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.btn-cyber-cyan:hover {
+    background: #0369a1;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.btn-cyber-outline {
+    background: #ffffff;
+    color: #0284c7;
+    border: 1px solid #0284c7;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.55rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-cyber-outline:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* Form Controls */
+.form-control-cyber, .form-select-cyber {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+}
+
+.form-control-cyber:focus, .form-select-cyber:focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+    color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-control-cyber::placeholder {
+    color: #94a3b8;
+}
+
+.form-label {
+    color: #334155;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+/* Badges */
+.badge-cyber {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+}
+
+.badge-open {
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+    border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.badge-closed {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.badge-published {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.badge-draft {
+    background: rgba(217, 119, 6, 0.12);
+    color: #d97706;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.badge-verified {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+/* Cryptographic Hash Displays */
+.hash-pill {
+    background: #f1f5f9;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: #0369a1;
+    border: 1px solid #cbd5e1;
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.hash-pill-clickable {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.hash-pill-clickable:hover {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #0284c7;
+}
+
+/* Tables */
+.table-cyber {
+    color: #0f172a;
+    margin-bottom: 0;
+}
+
+.table-cyber thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 0.85rem 1rem;
+}
+
+.table-cyber tbody td {
+    background: #ffffff;
+    color: #0f172a;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+.table-cyber tbody tr:hover td {
+    background: #f8fafc;
+}
+
+/* Metric / Stat Boxes */
+.stat-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.stat-box .stat-icon {
+    font-size: 2.2rem;
+    opacity: 0.18;
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+}
+
+.stat-box .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.stat-box .stat-label {
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Candidate Selection Cards */
+.candidate-card {
+    cursor: pointer;
+    border: 2px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.candidate-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.candidate-card.selected {
+    border-color: #0284c7;
+    background: #f0fdfa;
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.15);
+}
+
+.candidate-card input[type="radio"] {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: #0284c7;
+}
+
+/* Dev Mode OTP Banner */
+.dev-otp-banner {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px dashed #d97706;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: #b45309;
+    font-size: 0.9rem;
+}
+
+/* Hash Chain Visualizer */
+.chain-node {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.chain-connector {
+    width: 2px;
+    height: 20px;
+    background: #cbd5e1;
+    margin-left: 20px;
+}
+
+/* Dropdown Menus */
+.dropdown-menu-dark,
+.dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1) !important;
+    border-radius: 8px;
+}
+
+.dropdown-menu-dark .dropdown-item,
+.dropdown-menu .dropdown-item {
+    color: #334155 !important;
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-menu-dark .dropdown-item:hover,
+.dropdown-menu .dropdown-item:hover {
+    background-color: #f1f5f9 !important;
+    color: #1d4ed8 !important;
+}
+
+.dropdown-menu-dark .dropdown-divider,
+.dropdown-menu .dropdown-divider {
+    border-color: #e2e8f0 !important;
+}
+
+/* Modals */
+.modal-content {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.15) !important;
+    border-radius: 14px;
+}
+
+.modal-header, .modal-footer {
+    border-color: #e2e8f0 !important;
+}
+
+.btn-close {
+    filter: none !important;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.85rem;
+    padding: 1.75rem 0;
+}
+
+/* ==============================================================================
+   LIGHT THEME VOTING SYSTEM VISUAL ENHANCEMENTS
+   High-Resolution Voting Imagery on Crisp White Surfaces
+   ============================================================================== */
+
+/* Hero Banner with High-Resolution Voting Center Imagery */
+.voting-hero-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.92) 50%, rgba(224, 242, 254, 0.88) 100%), 
+                url('/static/images/voting_hero_bg.jpg') center/cover no-repeat;
+    border: 1px solid #bfdbfe;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 0 20px rgba(2, 132, 199, 0.08);
+    overflow: hidden;
+}
+
+.voting-hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #0284c7, #1d4ed8, #059669);
+}
+
+/* Modern Floating 3D Ballot Box Animation */
+@keyframes floatBallot {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        filter: drop-shadow(0 15px 25px rgba(2, 132, 199, 0.2));
+    }
+    50% {
+        transform: translateY(-12px) rotate(0.5deg);
+        filter: drop-shadow(0 25px 35px rgba(2, 132, 199, 0.3));
+    }
+}
+
+.ballot-floating-box {
+    animation: floatBallot 4.5s ease-in-out infinite;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* Split-Panel Auth Card (Login & Register Portals) */
+.voting-auth-split-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.voting-auth-visual-side {
+    position: relative;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.94) 100%),
+                url('/static/images/voting_auth_bg.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem;
+    min-height: 480px;
+    border-right: 1px solid #cbd5e1;
+    color: #ffffff !important;
+}
+
+.voting-auth-visual-side * {
+    color: #ffffff;
+}
+
+.voting-auth-visual-side .text-secondary {
+    color: #cbd5e1 !important;
+}
+
+.voting-auth-visual-side::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(2, 132, 199, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Watermark Seal for Official Documents & Receipts */
+.watermark-seal {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 140px;
+    height: 140px;
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+/* EVM Candidate Radio Cards (Electronic Voting Machine tactile feel) */
+.candidate-evm-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.candidate-evm-card:hover {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.candidate-evm-card.selected,
+.candidate-evm-card:has(input[type="radio"]:checked) {
+    border-color: #0284c7 !important;
+    background: #f0fdfa !important;
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.18), inset 0 0 10px rgba(2, 132, 199, 0.04);
+    transform: translateY(-2px);
+}
+
+.evm-vote-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid #cbd5e1;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.candidate-evm-card:has(input[type="radio"]:checked) .evm-vote-button {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(2, 132, 199, 0.4);
+}
+
+/* Step Badges for Registration */
+.registration-step-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.registration-step-pill.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+/* Print Styles for Official Reports */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    .navbar, footer, .btn, .no-print {
+        display: none !important;
+    }
+    .card-cyber, .stat-box {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+    }
+    .text-cyan, .text-blue {
+        color: #000000 !important;
+    }
+    .hash-pill {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+}

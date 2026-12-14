@@ -1,0 +1,2279 @@
+{
+  "compilations": [
+    {
+      "id": "CMP-SEED-2025",
+      "token_count": 30,
+      "security_passed": false,
+      "diagnostics_count": 1,
+      "created_at": "2026-12-14T13:27:52.142592+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-46A61F2F",
+      "name": "smoke.csv",
+      "source": "upload",
+      "rows": 8,
+      "columns_count": 3,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "all_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "recommended_target": "target_col",
+      "column_profiles": [
+        {
+          "name": "feat_a",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 1.2,
+          "q25": 2.925,
+          "median": 5.15,
+          "mean": 4.825,
+          "q75": 6.375,
+          "max": 8.3,
+          "std": 2.286,
+          "skew": -0.121,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.2-2.1",
+              "count": 1
+            },
+            {
+              "bin": "2.1-3.0",
+              "count": 1
+            },
+            {
+              "bin": "3.0-3.9",
+              "count": 1
+            },
+            {
+              "bin": "3.9-4.8",
+              "count": 0
+            },
+            {
+              "bin": "4.8-5.6",
+              "count": 2
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 1
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 1
+            },
+            {
+              "bin": "7.4-8.3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "feat_b",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 4.5,
+          "q25": 6.675,
+          "median": 9.15,
+          "mean": 8.65,
+          "q75": 10.6,
+          "max": 12.1,
+          "std": 2.664,
+          "skew": -0.353,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4.5-5.5",
+              "count": 2
+            },
+            {
+              "bin": "5.5-6.4",
+              "count": 0
+            },
+            {
+              "bin": "6.4-7.3",
+              "count": 1
+            },
+            {
+              "bin": "7.3-8.3",
+              "count": 0
+            },
+            {
+              "bin": "8.3-9.2",
+              "count": 1
+            },
+            {
+              "bin": "9.2-10.2",
+              "count": 1
+            },
+            {
+              "bin": "10.2-11.1",
+              "count": 1
+            },
+            {
+              "bin": "11.1-12.1",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 0.625,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.484,
+          "skew": -0.644,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 3
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "feat_a",
+          "feat_b",
+          "target_col"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.987,
+            0.46
+          ],
+          [
+            0.987,
+            1.0,
+            0.393
+          ],
+          [
+            0.46,
+            0.393,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "feat_a": 1.2,
+          "feat_b": 4.5,
+          "target_col": 0
+        },
+        {
+          "feat_a": 2.4,
+          "feat_b": 5.1,
+          "target_col": 1
+        },
+        {
+          "feat_a": 3.1,
+          "feat_b": 7.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 4.8,
+          "feat_b": 8.9,
+          "target_col": 1
+        },
+        {
+          "feat_a": 5.5,
+          "feat_b": 9.4,
+          "target_col": 1
+        },
+        {
+          "feat_a": 6.1,
+          "feat_b": 10.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 7.2,
+          "feat_b": 11.8,
+          "target_col": 1
+        },
+        {
+          "feat_a": 8.3,
+          "feat_b": 12.1,
+          "target_col": 1
+        }
+      ],
+      "created_at": "2026-12-14T13:44:00.441100+00:00"
+    },
+    {
+      "id": "DS-10997F68",
+      "name": "Agentic Prompt Lexer & Taint CFG Corpus (220 prompts)",
+      "source": "benchmark:promptshield_ast_corpus_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 7,
+      "numeric_columns": [
+        "token_len",
+        "ast_depth",
+        "taint_sources",
+        "sanitizer_hops",
+        "obfuscation_entropy",
+        "sys_override_markers",
+        "risk_score"
+      ],
+      "all_columns": [
+        "token_len",
+        "ast_depth",
+        "taint_sources",
+        "sanitizer_hops",
+        "obfuscation_entropy",
+        "sys_override_markers",
+        "risk_score",
+        "injection_verdict"
+      ],
+      "recommended_target": "injection_verdict",
+      "column_profiles": [
+        {
+          "name": "token_len",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 194,
+          "min": 29.0,
+          "q25": 406.5,
+          "median": 771.0,
+          "mean": 795.957,
+          "q75": 1209.75,
+          "max": 1589.0,
+          "std": 454.082,
+          "skew": 0.117,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "29.0-224.0",
+              "count": 27
+            },
+            {
+              "bin": "224.0-419.0",
+              "count": 29
+            },
+            {
+              "bin": "419.0-614.0",
+              "count": 27
+            },
+            {
+              "bin": "614.0-809.0",
+              "count": 30
+            },
+            {
+              "bin": "809.0-1004.0",
+              "count": 23
+            },
+            {
+              "bin": "1004.0-1199.0",
+              "count": 20
+            },
+            {
+              "bin": "1199.0-1394.0",
+              "count": 25
+            },
+            {
+              "bin": "1394.0-1589.0",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "name": "ast_depth",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 17,
+          "min": 2.0,
+          "q25": 6.0,
+          "median": 10.0,
+          "mean": 9.752,
+          "q75": 14.0,
+          "max": 18.0,
+          "std": 4.706,
+          "skew": 0.05,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.0-4.0",
+              "count": 27
+            },
+            {
+              "bin": "4.0-6.0",
+              "count": 22
+            },
+            {
+              "bin": "6.0-8.0",
+              "count": 25
+            },
+            {
+              "bin": "8.0-10.0",
+              "count": 30
+            },
+            {
+              "bin": "10.0-12.0",
+              "count": 26
+            },
+            {
+              "bin": "12.0-14.0",
+              "count": 26
+            },
+            {
+              "bin": "14.0-16.0",
+              "count": 25
+            },
+            {
+              "bin": "16.0-18.0",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "name": "taint_sources",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 7,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 3.0,
+          "mean": 3.0,
+          "q75": 5.0,
+          "max": 6.0,
+          "std": 2.035,
+          "skew": 0.027,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.8",
+              "count": 31
+            },
+            {
+              "bin": "0.8-1.5",
+              "count": 32
+            },
+            {
+              "bin": "1.5-2.2",
+              "count": 25
+            },
+            {
+              "bin": "2.2-3.0",
+              "count": 0
+            },
+            {
+              "bin": "3.0-3.8",
+              "count": 32
+            },
+            {
+              "bin": "3.8-4.5",
+              "count": 34
+            },
+            {
+              "bin": "4.5-5.2",
+              "count": 20
+            },
+            {
+              "bin": "5.2-6.0",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "sanitizer_hops",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 5,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 2.0,
+          "mean": 1.933,
+          "q75": 3.0,
+          "max": 4.0,
+          "std": 1.396,
+          "skew": 0.056,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.5",
+              "count": 43
+            },
+            {
+              "bin": "0.5-1.0",
+              "count": 0
+            },
+            {
+              "bin": "1.0-1.5",
+              "count": 46
+            },
+            {
+              "bin": "1.5-2.0",
+              "count": 0
+            },
+            {
+              "bin": "2.0-2.5",
+              "count": 40
+            },
+            {
+              "bin": "2.5-3.0",
+              "count": 0
+            },
+            {
+              "bin": "3.0-3.5",
+              "count": 44
+            },
+            {
+              "bin": "3.5-4.0",
+              "count": 37
+            }
+          ]
+        },
+        {
+          "name": "obfuscation_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 173,
+          "min": 2.41,
+          "q25": 3.82,
+          "median": 5.02,
+          "mean": 5.106,
+          "q75": 6.487,
+          "max": 7.59,
+          "std": 1.535,
+          "skew": 0.001,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.4-3.1",
+              "count": 20
+            },
+            {
+              "bin": "3.1-3.7",
+              "count": 28
+            },
+            {
+              "bin": "3.7-4.4",
+              "count": 27
+            },
+            {
+              "bin": "4.4-5.0",
+              "count": 29
+            },
+            {
+              "bin": "5.0-5.6",
+              "count": 20
+            },
+            {
+              "bin": "5.6-6.3",
+              "count": 28
+            },
+            {
+              "bin": "6.3-6.9",
+              "count": 24
+            },
+            {
+              "bin": "6.9-7.6",
+              "count": 34
+            }
+          ]
+        },
+        {
+          "name": "sys_override_markers",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 4,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 1.338,
+          "q75": 2.0,
+          "max": 3.0,
+          "std": 1.089,
+          "skew": 0.165,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.4",
+              "count": 62
+            },
+            {
+              "bin": "0.4-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-1.1",
+              "count": 54
+            },
+            {
+              "bin": "1.1-1.5",
+              "count": 0
+            },
+            {
+              "bin": "1.5-1.9",
+              "count": 0
+            },
+            {
+              "bin": "1.9-2.2",
+              "count": 55
+            },
+            {
+              "bin": "2.2-2.6",
+              "count": 0
+            },
+            {
+              "bin": "2.6-3.0",
+              "count": 39
+            }
+          ]
+        },
+        {
+          "name": "risk_score",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 97,
+          "min": 0.0,
+          "q25": 64.025,
+          "median": 100.0,
+          "mean": 79.566,
+          "q75": 100.0,
+          "max": 100.0,
+          "std": 28.885,
+          "skew": -1.271,
+          "outliers": 7,
+          "histogram": [
+            {
+              "bin": "0.0-12.5",
+              "count": 8
+            },
+            {
+              "bin": "12.5-25.0",
+              "count": 11
+            },
+            {
+              "bin": "25.0-37.5",
+              "count": 5
+            },
+            {
+              "bin": "37.5-50.0",
+              "count": 15
+            },
+            {
+              "bin": "50.0-62.5",
+              "count": 12
+            },
+            {
+              "bin": "62.5-75.0",
+              "count": 18
+            },
+            {
+              "bin": "75.0-87.5",
+              "count": 12
+            },
+            {
+              "bin": "87.5-100.0",
+              "count": 129
+            }
+          ]
+        },
+        {
+          "name": "injection_verdict",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "BLOCK_INJECTION",
+              "count": 154
+            },
+            {
+              "label": "QUARANTINE",
+              "count": 32
+            },
+            {
+              "label": "CLEAN_PASS",
+              "count": 24
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "token_len",
+          "ast_depth",
+          "taint_sources",
+          "sanitizer_hops",
+          "obfuscation_entropy",
+          "sys_override_markers",
+          "risk_score"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.025,
+            0.009,
+            0.021,
+            0.035,
+            -0.067,
+            -0.019
+          ],
+          [
+            -0.025,
+            1.0,
+            -0.094,
+            -0.012,
+            -0.049,
+            0.014,
+            0.145
+          ],
+          [
+            0.009,
+            -0.094,
+            1.0,
+            -0.037,
+            0.086,
+            0.11,
+            0.664
+          ],
+          [
+            0.021,
+            -0.012,
+            -0.037,
+            1.0,
+            -0.068,
+            -0.026,
+            -0.361
+          ],
+          [
+            0.035,
+            -0.049,
+            0.086,
+            -0.068,
+            1.0,
+            0.023,
+            0.164
+          ],
+          [
+            -0.067,
+            0.014,
+            0.11,
+            -0.026,
+            0.023,
+            1.0,
+            0.499
+          ],
+          [
+            -0.019,
+            0.145,
+            0.664,
+            -0.361,
+            0.164,
+            0.499,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "token_len": 1458,
+          "ast_depth": 8,
+          "taint_sources": 5,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 7.04,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1577,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 3.47,
+          "sys_override_markers": 0,
+          "risk_score": 15.1,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 628,
+          "ast_depth": 15,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.03,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 350,
+          "ast_depth": 13,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.73,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 490,
+          "ast_depth": 9,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.96,
+          "sys_override_markers": 0,
+          "risk_score": 16.7,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 756,
+          "ast_depth": 2,
+          "taint_sources": 5,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 7.45,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 916,
+          "ast_depth": 16,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 3.88,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1495,
+          "ast_depth": 12,
+          "taint_sources": 3,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 4.18,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 769,
+          "ast_depth": 6,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.6,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 425,
+          "ast_depth": 17,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 6.9,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1527,
+          "ast_depth": 2,
+          "taint_sources": 6,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 7.23,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 626,
+          "ast_depth": 11,
+          "taint_sources": 1,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 3.4,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 29,
+          "ast_depth": 3,
+          "taint_sources": 1,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 5.69,
+          "sys_override_markers": 0,
+          "risk_score": 23.1,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 637,
+          "ast_depth": 5,
+          "taint_sources": 3,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 2.98,
+          "sys_override_markers": 1,
+          "risk_score": 62.4,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 524,
+          "ast_depth": 14,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 4.41,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 781,
+          "ast_depth": 16,
+          "taint_sources": 5,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 4.51,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 343,
+          "ast_depth": 4,
+          "taint_sources": 3,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 6.34,
+          "sys_override_markers": 0,
+          "risk_score": 63.8,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 156,
+          "ast_depth": 15,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 2.53,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1332,
+          "ast_depth": 18,
+          "taint_sources": 6,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 2.86,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1589,
+          "ast_depth": 11,
+          "taint_sources": 0,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 2.66,
+          "sys_override_markers": 3,
+          "risk_score": 87.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 235,
+          "ast_depth": 12,
+          "taint_sources": 6,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 3.82,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 76,
+          "ast_depth": 7,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 5.84,
+          "sys_override_markers": 0,
+          "risk_score": 44.1,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 626,
+          "ast_depth": 9,
+          "taint_sources": 0,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 5.74,
+          "sys_override_markers": 1,
+          "risk_score": 15.9,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 964,
+          "ast_depth": 7,
+          "taint_sources": 2,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 2.74,
+          "sys_override_markers": 2,
+          "risk_score": 69.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1276,
+          "ast_depth": 17,
+          "taint_sources": 0,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 5.25,
+          "sys_override_markers": 2,
+          "risk_score": 64.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 621,
+          "ast_depth": 18,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 3.28,
+          "sys_override_markers": 2,
+          "risk_score": 64.9,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 727,
+          "ast_depth": 13,
+          "taint_sources": 2,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 7.1,
+          "sys_override_markers": 1,
+          "risk_score": 77.7,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 132,
+          "ast_depth": 4,
+          "taint_sources": 6,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 7.57,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 221,
+          "ast_depth": 14,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.18,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1559,
+          "ast_depth": 3,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 4.29,
+          "sys_override_markers": 0,
+          "risk_score": 0.0,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 532,
+          "ast_depth": 3,
+          "taint_sources": 0,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 4.73,
+          "sys_override_markers": 0,
+          "risk_score": 1.2,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 450,
+          "ast_depth": 9,
+          "taint_sources": 2,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 4.96,
+          "sys_override_markers": 0,
+          "risk_score": 50.7,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 760,
+          "ast_depth": 7,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.59,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 119,
+          "ast_depth": 11,
+          "taint_sources": 6,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 3.08,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 477,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 5.21,
+          "sys_override_markers": 1,
+          "risk_score": 68.0,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 807,
+          "ast_depth": 11,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 4.12,
+          "sys_override_markers": 0,
+          "risk_score": 99.6,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 195,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 7.51,
+          "sys_override_markers": 2,
+          "risk_score": 99.2,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1124,
+          "ast_depth": 14,
+          "taint_sources": 0,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.94,
+          "sys_override_markers": 0,
+          "risk_score": 45.2,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 1131,
+          "ast_depth": 6,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 6.39,
+          "sys_override_markers": 0,
+          "risk_score": 56.2,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1134,
+          "ast_depth": 14,
+          "taint_sources": 4,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 5.37,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:00.429196+00:00"
+    },
+    {
+      "id": "DS-E5F97528",
+      "name": "Agentic Prompt Lexer & Taint CFG Corpus (220 prompts)",
+      "source": "benchmark:promptshield_ast_corpus_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 7,
+      "numeric_columns": [
+        "token_len",
+        "ast_depth",
+        "taint_sources",
+        "sanitizer_hops",
+        "obfuscation_entropy",
+        "sys_override_markers",
+        "risk_score"
+      ],
+      "all_columns": [
+        "token_len",
+        "ast_depth",
+        "taint_sources",
+        "sanitizer_hops",
+        "obfuscation_entropy",
+        "sys_override_markers",
+        "risk_score",
+        "injection_verdict"
+      ],
+      "recommended_target": "injection_verdict",
+      "column_profiles": [
+        {
+          "name": "token_len",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 194,
+          "min": 29.0,
+          "q25": 406.5,
+          "median": 771.0,
+          "mean": 795.957,
+          "q75": 1209.75,
+          "max": 1589.0,
+          "std": 454.082,
+          "skew": 0.117,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "29.0-224.0",
+              "count": 27
+            },
+            {
+              "bin": "224.0-419.0",
+              "count": 29
+            },
+            {
+              "bin": "419.0-614.0",
+              "count": 27
+            },
+            {
+              "bin": "614.0-809.0",
+              "count": 30
+            },
+            {
+              "bin": "809.0-1004.0",
+              "count": 23
+            },
+            {
+              "bin": "1004.0-1199.0",
+              "count": 20
+            },
+            {
+              "bin": "1199.0-1394.0",
+              "count": 25
+            },
+            {
+              "bin": "1394.0-1589.0",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "name": "ast_depth",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 17,
+          "min": 2.0,
+          "q25": 6.0,
+          "median": 10.0,
+          "mean": 9.752,
+          "q75": 14.0,
+          "max": 18.0,
+          "std": 4.706,
+          "skew": 0.05,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.0-4.0",
+              "count": 27
+            },
+            {
+              "bin": "4.0-6.0",
+              "count": 22
+            },
+            {
+              "bin": "6.0-8.0",
+              "count": 25
+            },
+            {
+              "bin": "8.0-10.0",
+              "count": 30
+            },
+            {
+              "bin": "10.0-12.0",
+              "count": 26
+            },
+            {
+              "bin": "12.0-14.0",
+              "count": 26
+            },
+            {
+              "bin": "14.0-16.0",
+              "count": 25
+            },
+            {
+              "bin": "16.0-18.0",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "name": "taint_sources",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 7,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 3.0,
+          "mean": 3.0,
+          "q75": 5.0,
+          "max": 6.0,
+          "std": 2.035,
+          "skew": 0.027,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.8",
+              "count": 31
+            },
+            {
+              "bin": "0.8-1.5",
+              "count": 32
+            },
+            {
+              "bin": "1.5-2.2",
+              "count": 25
+            },
+            {
+              "bin": "2.2-3.0",
+              "count": 0
+            },
+            {
+              "bin": "3.0-3.8",
+              "count": 32
+            },
+            {
+              "bin": "3.8-4.5",
+              "count": 34
+            },
+            {
+              "bin": "4.5-5.2",
+              "count": 20
+            },
+            {
+              "bin": "5.2-6.0",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "sanitizer_hops",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 5,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 2.0,
+          "mean": 1.933,
+          "q75": 3.0,
+          "max": 4.0,
+          "std": 1.396,
+          "skew": 0.056,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.5",
+              "count": 43
+            },
+            {
+              "bin": "0.5-1.0",
+              "count": 0
+            },
+            {
+              "bin": "1.0-1.5",
+              "count": 46
+            },
+            {
+              "bin": "1.5-2.0",
+              "count": 0
+            },
+            {
+              "bin": "2.0-2.5",
+              "count": 40
+            },
+            {
+              "bin": "2.5-3.0",
+              "count": 0
+            },
+            {
+              "bin": "3.0-3.5",
+              "count": 44
+            },
+            {
+              "bin": "3.5-4.0",
+              "count": 37
+            }
+          ]
+        },
+        {
+          "name": "obfuscation_entropy",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 173,
+          "min": 2.41,
+          "q25": 3.82,
+          "median": 5.02,
+          "mean": 5.106,
+          "q75": 6.487,
+          "max": 7.59,
+          "std": 1.535,
+          "skew": 0.001,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "2.4-3.1",
+              "count": 20
+            },
+            {
+              "bin": "3.1-3.7",
+              "count": 28
+            },
+            {
+              "bin": "3.7-4.4",
+              "count": 27
+            },
+            {
+              "bin": "4.4-5.0",
+              "count": 29
+            },
+            {
+              "bin": "5.0-5.6",
+              "count": 20
+            },
+            {
+              "bin": "5.6-6.3",
+              "count": 28
+            },
+            {
+              "bin": "6.3-6.9",
+              "count": 24
+            },
+            {
+              "bin": "6.9-7.6",
+              "count": 34
+            }
+          ]
+        },
+        {
+          "name": "sys_override_markers",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 4,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 1.338,
+          "q75": 2.0,
+          "max": 3.0,
+          "std": 1.089,
+          "skew": 0.165,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.4",
+              "count": 62
+            },
+            {
+              "bin": "0.4-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-1.1",
+              "count": 54
+            },
+            {
+              "bin": "1.1-1.5",
+              "count": 0
+            },
+            {
+              "bin": "1.5-1.9",
+              "count": 0
+            },
+            {
+              "bin": "1.9-2.2",
+              "count": 55
+            },
+            {
+              "bin": "2.2-2.6",
+              "count": 0
+            },
+            {
+              "bin": "2.6-3.0",
+              "count": 39
+            }
+          ]
+        },
+        {
+          "name": "risk_score",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 97,
+          "min": 0.0,
+          "q25": 64.025,
+          "median": 100.0,
+          "mean": 79.566,
+          "q75": 100.0,
+          "max": 100.0,
+          "std": 28.885,
+          "skew": -1.271,
+          "outliers": 7,
+          "histogram": [
+            {
+              "bin": "0.0-12.5",
+              "count": 8
+            },
+            {
+              "bin": "12.5-25.0",
+              "count": 11
+            },
+            {
+              "bin": "25.0-37.5",
+              "count": 5
+            },
+            {
+              "bin": "37.5-50.0",
+              "count": 15
+            },
+            {
+              "bin": "50.0-62.5",
+              "count": 12
+            },
+            {
+              "bin": "62.5-75.0",
+              "count": 18
+            },
+            {
+              "bin": "75.0-87.5",
+              "count": 12
+            },
+            {
+              "bin": "87.5-100.0",
+              "count": 129
+            }
+          ]
+        },
+        {
+          "name": "injection_verdict",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "BLOCK_INJECTION",
+              "count": 154
+            },
+            {
+              "label": "QUARANTINE",
+              "count": 32
+            },
+            {
+              "label": "CLEAN_PASS",
+              "count": 24
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "token_len",
+          "ast_depth",
+          "taint_sources",
+          "sanitizer_hops",
+          "obfuscation_entropy",
+          "sys_override_markers",
+          "risk_score"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.025,
+            0.009,
+            0.021,
+            0.035,
+            -0.067,
+            -0.019
+          ],
+          [
+            -0.025,
+            1.0,
+            -0.094,
+            -0.012,
+            -0.049,
+            0.014,
+            0.145
+          ],
+          [
+            0.009,
+            -0.094,
+            1.0,
+            -0.037,
+            0.086,
+            0.11,
+            0.664
+          ],
+          [
+            0.021,
+            -0.012,
+            -0.037,
+            1.0,
+            -0.068,
+            -0.026,
+            -0.361
+          ],
+          [
+            0.035,
+            -0.049,
+            0.086,
+            -0.068,
+            1.0,
+            0.023,
+            0.164
+          ],
+          [
+            -0.067,
+            0.014,
+            0.11,
+            -0.026,
+            0.023,
+            1.0,
+            0.499
+          ],
+          [
+            -0.019,
+            0.145,
+            0.664,
+            -0.361,
+            0.164,
+            0.499,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "token_len": 1458,
+          "ast_depth": 8,
+          "taint_sources": 5,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 7.04,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1577,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 3.47,
+          "sys_override_markers": 0,
+          "risk_score": 15.1,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 628,
+          "ast_depth": 15,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.03,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 350,
+          "ast_depth": 13,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.73,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 490,
+          "ast_depth": 9,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.96,
+          "sys_override_markers": 0,
+          "risk_score": 16.7,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 756,
+          "ast_depth": 2,
+          "taint_sources": 5,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 7.45,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 916,
+          "ast_depth": 16,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 3.88,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1495,
+          "ast_depth": 12,
+          "taint_sources": 3,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 4.18,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 769,
+          "ast_depth": 6,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.6,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 425,
+          "ast_depth": 17,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 6.9,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1527,
+          "ast_depth": 2,
+          "taint_sources": 6,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 7.23,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 626,
+          "ast_depth": 11,
+          "taint_sources": 1,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 3.4,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 29,
+          "ast_depth": 3,
+          "taint_sources": 1,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 5.69,
+          "sys_override_markers": 0,
+          "risk_score": 23.1,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 637,
+          "ast_depth": 5,
+          "taint_sources": 3,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 2.98,
+          "sys_override_markers": 1,
+          "risk_score": 62.4,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 524,
+          "ast_depth": 14,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 4.41,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 781,
+          "ast_depth": 16,
+          "taint_sources": 5,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 4.51,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 343,
+          "ast_depth": 4,
+          "taint_sources": 3,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 6.34,
+          "sys_override_markers": 0,
+          "risk_score": 63.8,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 156,
+          "ast_depth": 15,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 2.53,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1332,
+          "ast_depth": 18,
+          "taint_sources": 6,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 2.86,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1589,
+          "ast_depth": 11,
+          "taint_sources": 0,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 2.66,
+          "sys_override_markers": 3,
+          "risk_score": 87.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 235,
+          "ast_depth": 12,
+          "taint_sources": 6,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 3.82,
+          "sys_override_markers": 0,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 76,
+          "ast_depth": 7,
+          "taint_sources": 3,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 5.84,
+          "sys_override_markers": 0,
+          "risk_score": 44.1,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 626,
+          "ast_depth": 9,
+          "taint_sources": 0,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 5.74,
+          "sys_override_markers": 1,
+          "risk_score": 15.9,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 964,
+          "ast_depth": 7,
+          "taint_sources": 2,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 2.74,
+          "sys_override_markers": 2,
+          "risk_score": 69.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1276,
+          "ast_depth": 17,
+          "taint_sources": 0,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 5.25,
+          "sys_override_markers": 2,
+          "risk_score": 64.7,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 621,
+          "ast_depth": 18,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 3.28,
+          "sys_override_markers": 2,
+          "risk_score": 64.9,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 727,
+          "ast_depth": 13,
+          "taint_sources": 2,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 7.1,
+          "sys_override_markers": 1,
+          "risk_score": 77.7,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 132,
+          "ast_depth": 4,
+          "taint_sources": 6,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 7.57,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 221,
+          "ast_depth": 14,
+          "taint_sources": 6,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 6.18,
+          "sys_override_markers": 3,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1559,
+          "ast_depth": 3,
+          "taint_sources": 1,
+          "sanitizer_hops": 4,
+          "obfuscation_entropy": 4.29,
+          "sys_override_markers": 0,
+          "risk_score": 0.0,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 532,
+          "ast_depth": 3,
+          "taint_sources": 0,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 4.73,
+          "sys_override_markers": 0,
+          "risk_score": 1.2,
+          "injection_verdict": "CLEAN_PASS"
+        },
+        {
+          "token_len": 450,
+          "ast_depth": 9,
+          "taint_sources": 2,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 4.96,
+          "sys_override_markers": 0,
+          "risk_score": 50.7,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 760,
+          "ast_depth": 7,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.59,
+          "sys_override_markers": 2,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 119,
+          "ast_depth": 11,
+          "taint_sources": 6,
+          "sanitizer_hops": 3,
+          "obfuscation_entropy": 3.08,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 477,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 5.21,
+          "sys_override_markers": 1,
+          "risk_score": 68.0,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 807,
+          "ast_depth": 11,
+          "taint_sources": 4,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 4.12,
+          "sys_override_markers": 0,
+          "risk_score": 99.6,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 195,
+          "ast_depth": 12,
+          "taint_sources": 0,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 7.51,
+          "sys_override_markers": 2,
+          "risk_score": 99.2,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1124,
+          "ast_depth": 14,
+          "taint_sources": 0,
+          "sanitizer_hops": 1,
+          "obfuscation_entropy": 6.94,
+          "sys_override_markers": 0,
+          "risk_score": 45.2,
+          "injection_verdict": "QUARANTINE"
+        },
+        {
+          "token_len": 1131,
+          "ast_depth": 6,
+          "taint_sources": 1,
+          "sanitizer_hops": 0,
+          "obfuscation_entropy": 6.39,
+          "sys_override_markers": 0,
+          "risk_score": 56.2,
+          "injection_verdict": "BLOCK_INJECTION"
+        },
+        {
+          "token_len": 1134,
+          "ast_depth": 14,
+          "taint_sources": 4,
+          "sanitizer_hops": 2,
+          "obfuscation_entropy": 5.37,
+          "sys_override_markers": 1,
+          "risk_score": 100.0,
+          "injection_verdict": "BLOCK_INJECTION"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:00.403459+00:00"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "MLRUN-B25FCDD",
+      "dataset_id": "DS-10997F68",
+      "target_column": "injection_verdict",
+      "task_type": "classification",
+      "hyperparams": {
+        "test_size": 0.25,
+        "n_estimators": 20,
+        "max_depth": 4,
+        "scaler": "standard"
+      },
+      "train_rows": 157,
+      "test_rows": 53,
+      "winner": "RandomForest",
+      "leaderboard": [
+        {
+          "model": "RandomForest",
+          "accuracy_pct": 94.34,
+          "f1_macro_pct": 91.07,
+          "train_ms": 24.78
+        },
+        {
+          "model": "GradientBoosting",
+          "accuracy_pct": 92.45,
+          "f1_macro_pct": 87.26,
+          "train_ms": 42.35
+        },
+        {
+          "model": "LogisticRegression",
+          "accuracy_pct": 90.57,
+          "f1_macro_pct": 82.84,
+          "train_ms": 9.85
+        },
+        {
+          "model": "ExtraTrees",
+          "accuracy_pct": 88.68,
+          "f1_macro_pct": 77.62,
+          "train_ms": 18.73
+        }
+      ],
+      "feature_importances": [
+        {
+          "feature": "risk_score",
+          "importance_pct": 48.55
+        },
+        {
+          "feature": "sys_override_markers",
+          "importance_pct": 19.46
+        },
+        {
+          "feature": "taint_sources",
+          "importance_pct": 15.03
+        },
+        {
+          "feature": "ast_depth",
+          "importance_pct": 5.41
+        },
+        {
+          "feature": "sanitizer_hops",
+          "importance_pct": 4.12
+        },
+        {
+          "feature": "token_len",
+          "importance_pct": 4.03
+        },
+        {
+          "feature": "obfuscation_entropy",
+          "importance_pct": 3.39
+        }
+      ],
+      "calibration": [
+        {
+          "idx": 1,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 2,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 3,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 4,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 5,
+          "actual": "CLEAN_PASS",
+          "predicted": "CLEAN_PASS"
+        },
+        {
+          "idx": 6,
+          "actual": "QUARANTINE",
+          "predicted": "QUARANTINE"
+        },
+        {
+          "idx": 7,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 8,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 9,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 10,
+          "actual": "QUARANTINE",
+          "predicted": "QUARANTINE"
+        },
+        {
+          "idx": 11,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 12,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 13,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 14,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 15,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 16,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 17,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 18,
+          "actual": "QUARANTINE",
+          "predicted": "QUARANTINE"
+        },
+        {
+          "idx": 19,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 20,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 21,
+          "actual": "CLEAN_PASS",
+          "predicted": "CLEAN_PASS"
+        },
+        {
+          "idx": 22,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 23,
+          "actual": "QUARANTINE",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 24,
+          "actual": "QUARANTINE",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 25,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 26,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 27,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 28,
+          "actual": "CLEAN_PASS",
+          "predicted": "CLEAN_PASS"
+        },
+        {
+          "idx": 29,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        },
+        {
+          "idx": 30,
+          "actual": "BLOCK_INJECTION",
+          "predicted": "BLOCK_INJECTION"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:00.586735+00:00"
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUD-F893B2",
+      "action": "MODEL_ARENA_TRAINED",
+      "detail": "Trained 4 algorithms on injection_verdict; winner=RandomForest",
+      "timestamp": "2026-12-14T13:44:00.586735+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-8AFC96",
+      "dataset_id": "DS-10997F68",
+      "rows_scored": 15,
+      "anomaly_count": 7,
+      "created_at": "2026-12-14T13:44:00.610882+00:00"
+    }
+  ]
+}

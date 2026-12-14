@@ -1,0 +1,2280 @@
+{
+  "telemetry": [
+    {
+      "id": "BEEE-SEED-2025",
+      "voltage_rms": 230.0,
+      "status": "NOMINAL",
+      "fault_probability_pct": 0.0,
+      "real_power_w": 1024.65,
+      "created_at": "2026-12-14T13:27:55.069768+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-52B4CDFE",
+      "name": "smoke.csv",
+      "source": "upload",
+      "rows": 8,
+      "columns_count": 3,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "all_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "recommended_target": "target_col",
+      "column_profiles": [
+        {
+          "name": "feat_a",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 1.2,
+          "q25": 2.925,
+          "median": 5.15,
+          "mean": 4.825,
+          "q75": 6.375,
+          "max": 8.3,
+          "std": 2.286,
+          "skew": -0.121,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.2-2.1",
+              "count": 1
+            },
+            {
+              "bin": "2.1-3.0",
+              "count": 1
+            },
+            {
+              "bin": "3.0-3.9",
+              "count": 1
+            },
+            {
+              "bin": "3.9-4.8",
+              "count": 0
+            },
+            {
+              "bin": "4.8-5.6",
+              "count": 2
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 1
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 1
+            },
+            {
+              "bin": "7.4-8.3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "feat_b",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 4.5,
+          "q25": 6.675,
+          "median": 9.15,
+          "mean": 8.65,
+          "q75": 10.6,
+          "max": 12.1,
+          "std": 2.664,
+          "skew": -0.353,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4.5-5.5",
+              "count": 2
+            },
+            {
+              "bin": "5.5-6.4",
+              "count": 0
+            },
+            {
+              "bin": "6.4-7.3",
+              "count": 1
+            },
+            {
+              "bin": "7.3-8.3",
+              "count": 0
+            },
+            {
+              "bin": "8.3-9.2",
+              "count": 1
+            },
+            {
+              "bin": "9.2-10.2",
+              "count": 1
+            },
+            {
+              "bin": "10.2-11.1",
+              "count": 1
+            },
+            {
+              "bin": "11.1-12.1",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 0.625,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.484,
+          "skew": -0.644,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 3
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "feat_a",
+          "feat_b",
+          "target_col"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.987,
+            0.46
+          ],
+          [
+            0.987,
+            1.0,
+            0.393
+          ],
+          [
+            0.46,
+            0.393,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "feat_a": 1.2,
+          "feat_b": 4.5,
+          "target_col": 0
+        },
+        {
+          "feat_a": 2.4,
+          "feat_b": 5.1,
+          "target_col": 1
+        },
+        {
+          "feat_a": 3.1,
+          "feat_b": 7.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 4.8,
+          "feat_b": 8.9,
+          "target_col": 1
+        },
+        {
+          "feat_a": 5.5,
+          "feat_b": 9.4,
+          "target_col": 1
+        },
+        {
+          "feat_a": 6.1,
+          "feat_b": 10.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 7.2,
+          "feat_b": 11.8,
+          "target_col": 1
+        },
+        {
+          "feat_a": 8.3,
+          "feat_b": 12.1,
+          "target_col": 1
+        }
+      ],
+      "created_at": "2026-12-14T13:44:04.014157+00:00"
+    },
+    {
+      "id": "DS-53B452FE",
+      "name": "Campus Solar Inverter & 3-Phase THD Log (220 cycles)",
+      "source": "benchmark:microgridsense_harmonic_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 15,
+      "numeric_columns": [
+        "irradiance_wm2",
+        "load_kw",
+        "thd_pct",
+        "power_factor",
+        "grid_freq_hz",
+        "inverter_temp_c",
+        "grid_efficiency_pct"
+      ],
+      "all_columns": [
+        "irradiance_wm2",
+        "load_kw",
+        "thd_pct",
+        "power_factor",
+        "grid_freq_hz",
+        "inverter_temp_c",
+        "grid_efficiency_pct",
+        "fault_mode"
+      ],
+      "recommended_target": "fault_mode",
+      "column_profiles": [
+        {
+          "name": "irradiance_wm2",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 186,
+          "min": 83.0,
+          "q25": 301.75,
+          "median": 527.0,
+          "mean": 558.638,
+          "q75": 830.0,
+          "max": 1073.0,
+          "std": 295.002,
+          "skew": 0.067,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "83.0-206.8",
+              "count": 34
+            },
+            {
+              "bin": "206.8-330.5",
+              "count": 22
+            },
+            {
+              "bin": "330.5-454.2",
+              "count": 33
+            },
+            {
+              "bin": "454.2-578.0",
+              "count": 27
+            },
+            {
+              "bin": "578.0-701.8",
+              "count": 20
+            },
+            {
+              "bin": "701.8-825.5",
+              "count": 20
+            },
+            {
+              "bin": "825.5-949.2",
+              "count": 33
+            },
+            {
+              "bin": "949.2-1073.0",
+              "count": 21
+            }
+          ]
+        },
+        {
+          "name": "load_kw",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 192,
+          "min": 13.0,
+          "q25": 60.85,
+          "median": 89.05,
+          "mean": 91.143,
+          "q75": 125.65,
+          "max": 164.0,
+          "std": 39.765,
+          "skew": -0.028,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "13.0-31.9",
+              "count": 17
+            },
+            {
+              "bin": "31.9-50.8",
+              "count": 26
+            },
+            {
+              "bin": "50.8-69.6",
+              "count": 26
+            },
+            {
+              "bin": "69.6-88.5",
+              "count": 33
+            },
+            {
+              "bin": "88.5-107.4",
+              "count": 28
+            },
+            {
+              "bin": "107.4-126.2",
+              "count": 29
+            },
+            {
+              "bin": "126.2-145.1",
+              "count": 30
+            },
+            {
+              "bin": "145.1-164.0",
+              "count": 21
+            }
+          ]
+        },
+        {
+          "name": "thd_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 193,
+          "min": 0.08,
+          "q25": 2.275,
+          "median": 5.115,
+          "mean": 5.505,
+          "q75": 7.395,
+          "max": 18.35,
+          "std": 3.935,
+          "skew": 0.932,
+          "outliers": 4,
+          "histogram": [
+            {
+              "bin": "0.1-2.4",
+              "count": 54
+            },
+            {
+              "bin": "2.4-4.6",
+              "count": 43
+            },
+            {
+              "bin": "4.6-6.9",
+              "count": 56
+            },
+            {
+              "bin": "6.9-9.2",
+              "count": 23
+            },
+            {
+              "bin": "9.2-11.5",
+              "count": 13
+            },
+            {
+              "bin": "11.5-13.8",
+              "count": 11
+            },
+            {
+              "bin": "13.8-16.1",
+              "count": 7
+            },
+            {
+              "bin": "16.1-18.4",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "power_factor",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 130,
+          "min": 0.721,
+          "q25": 0.873,
+          "median": 0.911,
+          "mean": 0.903,
+          "q75": 0.95,
+          "max": 0.992,
+          "std": 0.058,
+          "skew": -0.815,
+          "outliers": 3,
+          "histogram": [
+            {
+              "bin": "0.7-0.8",
+              "count": 3
+            },
+            {
+              "bin": "0.8-0.8",
+              "count": 8
+            },
+            {
+              "bin": "0.8-0.8",
+              "count": 13
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 20
+            },
+            {
+              "bin": "0.9-0.9",
+              "count": 34
+            },
+            {
+              "bin": "0.9-0.9",
+              "count": 42
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 52
+            },
+            {
+              "bin": "1.0-1.0",
+              "count": 38
+            }
+          ]
+        },
+        {
+          "name": "grid_freq_hz",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 184,
+          "min": 49.49,
+          "q25": 49.861,
+          "median": 50.017,
+          "mean": 50.021,
+          "q75": 50.178,
+          "max": 50.593,
+          "std": 0.22,
+          "skew": 0.078,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "49.5-49.6",
+              "count": 7
+            },
+            {
+              "bin": "49.6-49.8",
+              "count": 22
+            },
+            {
+              "bin": "49.8-49.9",
+              "count": 36
+            },
+            {
+              "bin": "49.9-50.0",
+              "count": 50
+            },
+            {
+              "bin": "50.0-50.2",
+              "count": 43
+            },
+            {
+              "bin": "50.2-50.3",
+              "count": 33
+            },
+            {
+              "bin": "50.3-50.5",
+              "count": 14
+            },
+            {
+              "bin": "50.5-50.6",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "name": "inverter_temp_c",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 178,
+          "min": 40.3,
+          "q25": 57.525,
+          "median": 68.7,
+          "mean": 69.009,
+          "q75": 80.0,
+          "max": 99.0,
+          "std": 14.325,
+          "skew": 0.083,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "40.3-47.6",
+              "count": 14
+            },
+            {
+              "bin": "47.6-55.0",
+              "count": 28
+            },
+            {
+              "bin": "55.0-62.3",
+              "count": 33
+            },
+            {
+              "bin": "62.3-69.7",
+              "count": 35
+            },
+            {
+              "bin": "69.7-77.0",
+              "count": 32
+            },
+            {
+              "bin": "77.0-84.3",
+              "count": 31
+            },
+            {
+              "bin": "84.3-91.7",
+              "count": 27
+            },
+            {
+              "bin": "91.7-99.0",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "name": "grid_efficiency_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 190,
+          "min": 76.22,
+          "q25": 89.157,
+          "median": 92.37,
+          "mean": 91.323,
+          "q75": 94.707,
+          "max": 97.1,
+          "std": 4.372,
+          "skew": -1.093,
+          "outliers": 8,
+          "histogram": [
+            {
+              "bin": "76.2-78.8",
+              "count": 3
+            },
+            {
+              "bin": "78.8-81.4",
+              "count": 6
+            },
+            {
+              "bin": "81.4-84.0",
+              "count": 6
+            },
+            {
+              "bin": "84.0-86.7",
+              "count": 16
+            },
+            {
+              "bin": "86.7-89.3",
+              "count": 22
+            },
+            {
+              "bin": "89.3-91.9",
+              "count": 46
+            },
+            {
+              "bin": "91.9-94.5",
+              "count": 53
+            },
+            {
+              "bin": "94.5-97.1",
+              "count": 58
+            }
+          ]
+        },
+        {
+          "name": "fault_mode",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "GRID_SYNC",
+              "count": 125
+            },
+            {
+              "label": "HARMONIC_TRIP",
+              "count": 44
+            },
+            {
+              "label": "DERATE_WARN",
+              "count": 41
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "irradiance_wm2",
+          "load_kw",
+          "thd_pct",
+          "power_factor",
+          "grid_freq_hz",
+          "inverter_temp_c",
+          "grid_efficiency_pct"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.038,
+            0.079,
+            -0.063,
+            0.624,
+            -0.011,
+            -0.033
+          ],
+          [
+            -0.038,
+            1.0,
+            0.051,
+            -0.051,
+            -0.465,
+            0.955,
+            -0.573
+          ],
+          [
+            0.079,
+            0.051,
+            1.0,
+            -0.971,
+            -0.003,
+            0.345,
+            -0.815
+          ],
+          [
+            -0.063,
+            -0.051,
+            -0.971,
+            1.0,
+            -0.008,
+            -0.336,
+            0.789
+          ],
+          [
+            0.624,
+            -0.465,
+            -0.003,
+            -0.008,
+            1.0,
+            -0.438,
+            0.258
+          ],
+          [
+            -0.011,
+            0.955,
+            0.345,
+            -0.336,
+            -0.438,
+            1.0,
+            -0.779
+          ],
+          [
+            -0.033,
+            -0.573,
+            -0.815,
+            0.789,
+            0.258,
+            -0.779,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "irradiance_wm2": 867.0,
+          "load_kw": 47.8,
+          "thd_pct": 3.15,
+          "power_factor": 0.925,
+          "grid_freq_hz": 50.284,
+          "inverter_temp_c": 51.7,
+          "grid_efficiency_pct": 95.15,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 603.0,
+          "load_kw": 108.3,
+          "thd_pct": 9.28,
+          "power_factor": 0.849,
+          "grid_freq_hz": 50.125,
+          "inverter_temp_c": 79.0,
+          "grid_efficiency_pct": 87.25,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 409.0,
+          "load_kw": 52.9,
+          "thd_pct": 3.37,
+          "power_factor": 0.94,
+          "grid_freq_hz": 49.785,
+          "inverter_temp_c": 53.7,
+          "grid_efficiency_pct": 95.01,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 216.0,
+          "load_kw": 19.0,
+          "thd_pct": 9.36,
+          "power_factor": 0.837,
+          "grid_freq_hz": 50.008,
+          "inverter_temp_c": 48.8,
+          "grid_efficiency_pct": 91.12,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 93.0,
+          "load_kw": 99.6,
+          "thd_pct": 6.59,
+          "power_factor": 0.923,
+          "grid_freq_hz": 49.593,
+          "inverter_temp_c": 73.1,
+          "grid_efficiency_pct": 90.65,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 443.0,
+          "load_kw": 89.1,
+          "thd_pct": 1.39,
+          "power_factor": 0.951,
+          "grid_freq_hz": 49.931,
+          "inverter_temp_c": 63.8,
+          "grid_efficiency_pct": 96.3,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 943.0,
+          "load_kw": 95.7,
+          "thd_pct": 5.83,
+          "power_factor": 0.886,
+          "grid_freq_hz": 49.856,
+          "inverter_temp_c": 71.0,
+          "grid_efficiency_pct": 91.73,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1050.0,
+          "load_kw": 84.0,
+          "thd_pct": 18.35,
+          "power_factor": 0.736,
+          "grid_freq_hz": 50.147,
+          "inverter_temp_c": 80.7,
+          "grid_efficiency_pct": 80.88,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 759.0,
+          "load_kw": 111.9,
+          "thd_pct": 6.28,
+          "power_factor": 0.879,
+          "grid_freq_hz": 49.967,
+          "inverter_temp_c": 77.0,
+          "grid_efficiency_pct": 89.76,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 808.0,
+          "load_kw": 164.0,
+          "thd_pct": 13.1,
+          "power_factor": 0.794,
+          "grid_freq_hz": 50.173,
+          "inverter_temp_c": 99.0,
+          "grid_efficiency_pct": 79.17,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 830.0,
+          "load_kw": 77.5,
+          "thd_pct": 4.28,
+          "power_factor": 0.914,
+          "grid_freq_hz": 50.211,
+          "inverter_temp_c": 63.1,
+          "grid_efficiency_pct": 94.42,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 530.0,
+          "load_kw": 112.5,
+          "thd_pct": 3.27,
+          "power_factor": 0.927,
+          "grid_freq_hz": 49.877,
+          "inverter_temp_c": 73.8,
+          "grid_efficiency_pct": 92.61,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 942.0,
+          "load_kw": 143.1,
+          "thd_pct": 6.47,
+          "power_factor": 0.886,
+          "grid_freq_hz": 50.172,
+          "inverter_temp_c": 87.8,
+          "grid_efficiency_pct": 86.61,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 1009.0,
+          "load_kw": 135.1,
+          "thd_pct": 1.28,
+          "power_factor": 0.977,
+          "grid_freq_hz": 50.241,
+          "inverter_temp_c": 79.3,
+          "grid_efficiency_pct": 92.36,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 388.0,
+          "load_kw": 64.5,
+          "thd_pct": 11.74,
+          "power_factor": 0.808,
+          "grid_freq_hz": 49.988,
+          "inverter_temp_c": 66.8,
+          "grid_efficiency_pct": 89.06,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 106.0,
+          "load_kw": 160.0,
+          "thd_pct": 14.59,
+          "power_factor": 0.779,
+          "grid_freq_hz": 49.646,
+          "inverter_temp_c": 99.0,
+          "grid_efficiency_pct": 78.2,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 439.0,
+          "load_kw": 60.1,
+          "thd_pct": 6.33,
+          "power_factor": 0.901,
+          "grid_freq_hz": 49.937,
+          "inverter_temp_c": 59.4,
+          "grid_efficiency_pct": 93.09,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1057.0,
+          "load_kw": 85.7,
+          "thd_pct": 5.12,
+          "power_factor": 0.933,
+          "grid_freq_hz": 50.38,
+          "inverter_temp_c": 66.8,
+          "grid_efficiency_pct": 93.37,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 721.0,
+          "load_kw": 83.3,
+          "thd_pct": 10.82,
+          "power_factor": 0.825,
+          "grid_freq_hz": 50.057,
+          "inverter_temp_c": 72.2,
+          "grid_efficiency_pct": 88.15,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 686.0,
+          "load_kw": 48.2,
+          "thd_pct": 4.13,
+          "power_factor": 0.919,
+          "grid_freq_hz": 50.284,
+          "inverter_temp_c": 52.9,
+          "grid_efficiency_pct": 94.52,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 329.0,
+          "load_kw": 145.1,
+          "thd_pct": 7.65,
+          "power_factor": 0.885,
+          "grid_freq_hz": 49.736,
+          "inverter_temp_c": 89.7,
+          "grid_efficiency_pct": 85.31,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 251.0,
+          "load_kw": 125.5,
+          "thd_pct": 3.19,
+          "power_factor": 0.927,
+          "grid_freq_hz": 49.674,
+          "inverter_temp_c": 78.2,
+          "grid_efficiency_pct": 91.43,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 930.0,
+          "load_kw": 127.7,
+          "thd_pct": 5.16,
+          "power_factor": 0.941,
+          "grid_freq_hz": 49.95,
+          "inverter_temp_c": 81.1,
+          "grid_efficiency_pct": 89.34,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 697.0,
+          "load_kw": 33.4,
+          "thd_pct": 1.6,
+          "power_factor": 0.968,
+          "grid_freq_hz": 50.393,
+          "inverter_temp_c": 45.1,
+          "grid_efficiency_pct": 96.16,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 566.0,
+          "load_kw": 154.7,
+          "thd_pct": 5.11,
+          "power_factor": 0.919,
+          "grid_freq_hz": 50.182,
+          "inverter_temp_c": 90.2,
+          "grid_efficiency_pct": 86.82,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 1008.0,
+          "load_kw": 47.9,
+          "thd_pct": 14.57,
+          "power_factor": 0.77,
+          "grid_freq_hz": 50.437,
+          "inverter_temp_c": 64.3,
+          "grid_efficiency_pct": 87.73,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 160.0,
+          "load_kw": 67.4,
+          "thd_pct": 3.55,
+          "power_factor": 0.926,
+          "grid_freq_hz": 49.947,
+          "inverter_temp_c": 58.8,
+          "grid_efficiency_pct": 94.89,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 492.0,
+          "load_kw": 24.3,
+          "thd_pct": 1.05,
+          "power_factor": 0.96,
+          "grid_freq_hz": 50.339,
+          "inverter_temp_c": 41.4,
+          "grid_efficiency_pct": 96.52,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 881.0,
+          "load_kw": 145.3,
+          "thd_pct": 0.78,
+          "power_factor": 0.972,
+          "grid_freq_hz": 49.967,
+          "inverter_temp_c": 82.3,
+          "grid_efficiency_pct": 91.85,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 300.0,
+          "load_kw": 88.1,
+          "thd_pct": 8.52,
+          "power_factor": 0.819,
+          "grid_freq_hz": 50.116,
+          "inverter_temp_c": 71.3,
+          "grid_efficiency_pct": 89.9,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 346.0,
+          "load_kw": 133.6,
+          "thd_pct": 11.31,
+          "power_factor": 0.815,
+          "grid_freq_hz": 49.638,
+          "inverter_temp_c": 89.9,
+          "grid_efficiency_pct": 82.88,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 699.0,
+          "load_kw": 123.3,
+          "thd_pct": 5.02,
+          "power_factor": 0.89,
+          "grid_freq_hz": 49.97,
+          "inverter_temp_c": 79.4,
+          "grid_efficiency_pct": 89.9,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 210.0,
+          "load_kw": 110.7,
+          "thd_pct": 5.9,
+          "power_factor": 0.891,
+          "grid_freq_hz": 49.911,
+          "inverter_temp_c": 76.1,
+          "grid_efficiency_pct": 90.26,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 948.0,
+          "load_kw": 41.2,
+          "thd_pct": 5.2,
+          "power_factor": 0.899,
+          "grid_freq_hz": 50.344,
+          "inverter_temp_c": 51.7,
+          "grid_efficiency_pct": 93.82,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 798.0,
+          "load_kw": 129.8,
+          "thd_pct": 1.3,
+          "power_factor": 0.973,
+          "grid_freq_hz": 49.868,
+          "inverter_temp_c": 77.6,
+          "grid_efficiency_pct": 92.83,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 114.0,
+          "load_kw": 46.3,
+          "thd_pct": 4.49,
+          "power_factor": 0.918,
+          "grid_freq_hz": 49.922,
+          "inverter_temp_c": 52.7,
+          "grid_efficiency_pct": 94.28,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 152.0,
+          "load_kw": 31.1,
+          "thd_pct": 4.57,
+          "power_factor": 0.903,
+          "grid_freq_hz": 49.923,
+          "inverter_temp_c": 47.6,
+          "grid_efficiency_pct": 94.23,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1073.0,
+          "load_kw": 108.3,
+          "thd_pct": 8.36,
+          "power_factor": 0.856,
+          "grid_freq_hz": 50.494,
+          "inverter_temp_c": 78.0,
+          "grid_efficiency_pct": 88.13,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 196.0,
+          "load_kw": 63.1,
+          "thd_pct": 9.65,
+          "power_factor": 0.835,
+          "grid_freq_hz": 49.79,
+          "inverter_temp_c": 64.1,
+          "grid_efficiency_pct": 90.93,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 691.0,
+          "load_kw": 126.3,
+          "thd_pct": 6.06,
+          "power_factor": 0.882,
+          "grid_freq_hz": 49.97,
+          "inverter_temp_c": 81.6,
+          "grid_efficiency_pct": 88.61,
+          "fault_mode": "DERATE_WARN"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:04.001927+00:00"
+    },
+    {
+      "id": "DS-F7CEB64A",
+      "name": "Campus Solar Inverter & 3-Phase THD Log (220 cycles)",
+      "source": "benchmark:microgridsense_harmonic_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 15,
+      "numeric_columns": [
+        "irradiance_wm2",
+        "load_kw",
+        "thd_pct",
+        "power_factor",
+        "grid_freq_hz",
+        "inverter_temp_c",
+        "grid_efficiency_pct"
+      ],
+      "all_columns": [
+        "irradiance_wm2",
+        "load_kw",
+        "thd_pct",
+        "power_factor",
+        "grid_freq_hz",
+        "inverter_temp_c",
+        "grid_efficiency_pct",
+        "fault_mode"
+      ],
+      "recommended_target": "fault_mode",
+      "column_profiles": [
+        {
+          "name": "irradiance_wm2",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 186,
+          "min": 83.0,
+          "q25": 301.75,
+          "median": 527.0,
+          "mean": 558.638,
+          "q75": 830.0,
+          "max": 1073.0,
+          "std": 295.002,
+          "skew": 0.067,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "83.0-206.8",
+              "count": 34
+            },
+            {
+              "bin": "206.8-330.5",
+              "count": 22
+            },
+            {
+              "bin": "330.5-454.2",
+              "count": 33
+            },
+            {
+              "bin": "454.2-578.0",
+              "count": 27
+            },
+            {
+              "bin": "578.0-701.8",
+              "count": 20
+            },
+            {
+              "bin": "701.8-825.5",
+              "count": 20
+            },
+            {
+              "bin": "825.5-949.2",
+              "count": 33
+            },
+            {
+              "bin": "949.2-1073.0",
+              "count": 21
+            }
+          ]
+        },
+        {
+          "name": "load_kw",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 192,
+          "min": 13.0,
+          "q25": 60.85,
+          "median": 89.05,
+          "mean": 91.143,
+          "q75": 125.65,
+          "max": 164.0,
+          "std": 39.765,
+          "skew": -0.028,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "13.0-31.9",
+              "count": 17
+            },
+            {
+              "bin": "31.9-50.8",
+              "count": 26
+            },
+            {
+              "bin": "50.8-69.6",
+              "count": 26
+            },
+            {
+              "bin": "69.6-88.5",
+              "count": 33
+            },
+            {
+              "bin": "88.5-107.4",
+              "count": 28
+            },
+            {
+              "bin": "107.4-126.2",
+              "count": 29
+            },
+            {
+              "bin": "126.2-145.1",
+              "count": 30
+            },
+            {
+              "bin": "145.1-164.0",
+              "count": 21
+            }
+          ]
+        },
+        {
+          "name": "thd_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 193,
+          "min": 0.08,
+          "q25": 2.275,
+          "median": 5.115,
+          "mean": 5.505,
+          "q75": 7.395,
+          "max": 18.35,
+          "std": 3.935,
+          "skew": 0.932,
+          "outliers": 4,
+          "histogram": [
+            {
+              "bin": "0.1-2.4",
+              "count": 54
+            },
+            {
+              "bin": "2.4-4.6",
+              "count": 43
+            },
+            {
+              "bin": "4.6-6.9",
+              "count": 56
+            },
+            {
+              "bin": "6.9-9.2",
+              "count": 23
+            },
+            {
+              "bin": "9.2-11.5",
+              "count": 13
+            },
+            {
+              "bin": "11.5-13.8",
+              "count": 11
+            },
+            {
+              "bin": "13.8-16.1",
+              "count": 7
+            },
+            {
+              "bin": "16.1-18.4",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "power_factor",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 130,
+          "min": 0.721,
+          "q25": 0.873,
+          "median": 0.911,
+          "mean": 0.903,
+          "q75": 0.95,
+          "max": 0.992,
+          "std": 0.058,
+          "skew": -0.815,
+          "outliers": 3,
+          "histogram": [
+            {
+              "bin": "0.7-0.8",
+              "count": 3
+            },
+            {
+              "bin": "0.8-0.8",
+              "count": 8
+            },
+            {
+              "bin": "0.8-0.8",
+              "count": 13
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 20
+            },
+            {
+              "bin": "0.9-0.9",
+              "count": 34
+            },
+            {
+              "bin": "0.9-0.9",
+              "count": 42
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 52
+            },
+            {
+              "bin": "1.0-1.0",
+              "count": 38
+            }
+          ]
+        },
+        {
+          "name": "grid_freq_hz",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 184,
+          "min": 49.49,
+          "q25": 49.861,
+          "median": 50.017,
+          "mean": 50.021,
+          "q75": 50.178,
+          "max": 50.593,
+          "std": 0.22,
+          "skew": 0.078,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "49.5-49.6",
+              "count": 7
+            },
+            {
+              "bin": "49.6-49.8",
+              "count": 22
+            },
+            {
+              "bin": "49.8-49.9",
+              "count": 36
+            },
+            {
+              "bin": "49.9-50.0",
+              "count": 50
+            },
+            {
+              "bin": "50.0-50.2",
+              "count": 43
+            },
+            {
+              "bin": "50.2-50.3",
+              "count": 33
+            },
+            {
+              "bin": "50.3-50.5",
+              "count": 14
+            },
+            {
+              "bin": "50.5-50.6",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "name": "inverter_temp_c",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 178,
+          "min": 40.3,
+          "q25": 57.525,
+          "median": 68.7,
+          "mean": 69.009,
+          "q75": 80.0,
+          "max": 99.0,
+          "std": 14.325,
+          "skew": 0.083,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "40.3-47.6",
+              "count": 14
+            },
+            {
+              "bin": "47.6-55.0",
+              "count": 28
+            },
+            {
+              "bin": "55.0-62.3",
+              "count": 33
+            },
+            {
+              "bin": "62.3-69.7",
+              "count": 35
+            },
+            {
+              "bin": "69.7-77.0",
+              "count": 32
+            },
+            {
+              "bin": "77.0-84.3",
+              "count": 31
+            },
+            {
+              "bin": "84.3-91.7",
+              "count": 27
+            },
+            {
+              "bin": "91.7-99.0",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "name": "grid_efficiency_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 190,
+          "min": 76.22,
+          "q25": 89.157,
+          "median": 92.37,
+          "mean": 91.323,
+          "q75": 94.707,
+          "max": 97.1,
+          "std": 4.372,
+          "skew": -1.093,
+          "outliers": 8,
+          "histogram": [
+            {
+              "bin": "76.2-78.8",
+              "count": 3
+            },
+            {
+              "bin": "78.8-81.4",
+              "count": 6
+            },
+            {
+              "bin": "81.4-84.0",
+              "count": 6
+            },
+            {
+              "bin": "84.0-86.7",
+              "count": 16
+            },
+            {
+              "bin": "86.7-89.3",
+              "count": 22
+            },
+            {
+              "bin": "89.3-91.9",
+              "count": 46
+            },
+            {
+              "bin": "91.9-94.5",
+              "count": 53
+            },
+            {
+              "bin": "94.5-97.1",
+              "count": 58
+            }
+          ]
+        },
+        {
+          "name": "fault_mode",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "GRID_SYNC",
+              "count": 125
+            },
+            {
+              "label": "HARMONIC_TRIP",
+              "count": 44
+            },
+            {
+              "label": "DERATE_WARN",
+              "count": 41
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "irradiance_wm2",
+          "load_kw",
+          "thd_pct",
+          "power_factor",
+          "grid_freq_hz",
+          "inverter_temp_c",
+          "grid_efficiency_pct"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.038,
+            0.079,
+            -0.063,
+            0.624,
+            -0.011,
+            -0.033
+          ],
+          [
+            -0.038,
+            1.0,
+            0.051,
+            -0.051,
+            -0.465,
+            0.955,
+            -0.573
+          ],
+          [
+            0.079,
+            0.051,
+            1.0,
+            -0.971,
+            -0.003,
+            0.345,
+            -0.815
+          ],
+          [
+            -0.063,
+            -0.051,
+            -0.971,
+            1.0,
+            -0.008,
+            -0.336,
+            0.789
+          ],
+          [
+            0.624,
+            -0.465,
+            -0.003,
+            -0.008,
+            1.0,
+            -0.438,
+            0.258
+          ],
+          [
+            -0.011,
+            0.955,
+            0.345,
+            -0.336,
+            -0.438,
+            1.0,
+            -0.779
+          ],
+          [
+            -0.033,
+            -0.573,
+            -0.815,
+            0.789,
+            0.258,
+            -0.779,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "irradiance_wm2": 867.0,
+          "load_kw": 47.8,
+          "thd_pct": 3.15,
+          "power_factor": 0.925,
+          "grid_freq_hz": 50.284,
+          "inverter_temp_c": 51.7,
+          "grid_efficiency_pct": 95.15,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 603.0,
+          "load_kw": 108.3,
+          "thd_pct": 9.28,
+          "power_factor": 0.849,
+          "grid_freq_hz": 50.125,
+          "inverter_temp_c": 79.0,
+          "grid_efficiency_pct": 87.25,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 409.0,
+          "load_kw": 52.9,
+          "thd_pct": 3.37,
+          "power_factor": 0.94,
+          "grid_freq_hz": 49.785,
+          "inverter_temp_c": 53.7,
+          "grid_efficiency_pct": 95.01,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 216.0,
+          "load_kw": 19.0,
+          "thd_pct": 9.36,
+          "power_factor": 0.837,
+          "grid_freq_hz": 50.008,
+          "inverter_temp_c": 48.8,
+          "grid_efficiency_pct": 91.12,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 93.0,
+          "load_kw": 99.6,
+          "thd_pct": 6.59,
+          "power_factor": 0.923,
+          "grid_freq_hz": 49.593,
+          "inverter_temp_c": 73.1,
+          "grid_efficiency_pct": 90.65,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 443.0,
+          "load_kw": 89.1,
+          "thd_pct": 1.39,
+          "power_factor": 0.951,
+          "grid_freq_hz": 49.931,
+          "inverter_temp_c": 63.8,
+          "grid_efficiency_pct": 96.3,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 943.0,
+          "load_kw": 95.7,
+          "thd_pct": 5.83,
+          "power_factor": 0.886,
+          "grid_freq_hz": 49.856,
+          "inverter_temp_c": 71.0,
+          "grid_efficiency_pct": 91.73,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1050.0,
+          "load_kw": 84.0,
+          "thd_pct": 18.35,
+          "power_factor": 0.736,
+          "grid_freq_hz": 50.147,
+          "inverter_temp_c": 80.7,
+          "grid_efficiency_pct": 80.88,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 759.0,
+          "load_kw": 111.9,
+          "thd_pct": 6.28,
+          "power_factor": 0.879,
+          "grid_freq_hz": 49.967,
+          "inverter_temp_c": 77.0,
+          "grid_efficiency_pct": 89.76,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 808.0,
+          "load_kw": 164.0,
+          "thd_pct": 13.1,
+          "power_factor": 0.794,
+          "grid_freq_hz": 50.173,
+          "inverter_temp_c": 99.0,
+          "grid_efficiency_pct": 79.17,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 830.0,
+          "load_kw": 77.5,
+          "thd_pct": 4.28,
+          "power_factor": 0.914,
+          "grid_freq_hz": 50.211,
+          "inverter_temp_c": 63.1,
+          "grid_efficiency_pct": 94.42,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 530.0,
+          "load_kw": 112.5,
+          "thd_pct": 3.27,
+          "power_factor": 0.927,
+          "grid_freq_hz": 49.877,
+          "inverter_temp_c": 73.8,
+          "grid_efficiency_pct": 92.61,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 942.0,
+          "load_kw": 143.1,
+          "thd_pct": 6.47,
+          "power_factor": 0.886,
+          "grid_freq_hz": 50.172,
+          "inverter_temp_c": 87.8,
+          "grid_efficiency_pct": 86.61,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 1009.0,
+          "load_kw": 135.1,
+          "thd_pct": 1.28,
+          "power_factor": 0.977,
+          "grid_freq_hz": 50.241,
+          "inverter_temp_c": 79.3,
+          "grid_efficiency_pct": 92.36,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 388.0,
+          "load_kw": 64.5,
+          "thd_pct": 11.74,
+          "power_factor": 0.808,
+          "grid_freq_hz": 49.988,
+          "inverter_temp_c": 66.8,
+          "grid_efficiency_pct": 89.06,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 106.0,
+          "load_kw": 160.0,
+          "thd_pct": 14.59,
+          "power_factor": 0.779,
+          "grid_freq_hz": 49.646,
+          "inverter_temp_c": 99.0,
+          "grid_efficiency_pct": 78.2,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 439.0,
+          "load_kw": 60.1,
+          "thd_pct": 6.33,
+          "power_factor": 0.901,
+          "grid_freq_hz": 49.937,
+          "inverter_temp_c": 59.4,
+          "grid_efficiency_pct": 93.09,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1057.0,
+          "load_kw": 85.7,
+          "thd_pct": 5.12,
+          "power_factor": 0.933,
+          "grid_freq_hz": 50.38,
+          "inverter_temp_c": 66.8,
+          "grid_efficiency_pct": 93.37,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 721.0,
+          "load_kw": 83.3,
+          "thd_pct": 10.82,
+          "power_factor": 0.825,
+          "grid_freq_hz": 50.057,
+          "inverter_temp_c": 72.2,
+          "grid_efficiency_pct": 88.15,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 686.0,
+          "load_kw": 48.2,
+          "thd_pct": 4.13,
+          "power_factor": 0.919,
+          "grid_freq_hz": 50.284,
+          "inverter_temp_c": 52.9,
+          "grid_efficiency_pct": 94.52,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 329.0,
+          "load_kw": 145.1,
+          "thd_pct": 7.65,
+          "power_factor": 0.885,
+          "grid_freq_hz": 49.736,
+          "inverter_temp_c": 89.7,
+          "grid_efficiency_pct": 85.31,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 251.0,
+          "load_kw": 125.5,
+          "thd_pct": 3.19,
+          "power_factor": 0.927,
+          "grid_freq_hz": 49.674,
+          "inverter_temp_c": 78.2,
+          "grid_efficiency_pct": 91.43,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 930.0,
+          "load_kw": 127.7,
+          "thd_pct": 5.16,
+          "power_factor": 0.941,
+          "grid_freq_hz": 49.95,
+          "inverter_temp_c": 81.1,
+          "grid_efficiency_pct": 89.34,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 697.0,
+          "load_kw": 33.4,
+          "thd_pct": 1.6,
+          "power_factor": 0.968,
+          "grid_freq_hz": 50.393,
+          "inverter_temp_c": 45.1,
+          "grid_efficiency_pct": 96.16,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 566.0,
+          "load_kw": 154.7,
+          "thd_pct": 5.11,
+          "power_factor": 0.919,
+          "grid_freq_hz": 50.182,
+          "inverter_temp_c": 90.2,
+          "grid_efficiency_pct": 86.82,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 1008.0,
+          "load_kw": 47.9,
+          "thd_pct": 14.57,
+          "power_factor": 0.77,
+          "grid_freq_hz": 50.437,
+          "inverter_temp_c": 64.3,
+          "grid_efficiency_pct": 87.73,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 160.0,
+          "load_kw": 67.4,
+          "thd_pct": 3.55,
+          "power_factor": 0.926,
+          "grid_freq_hz": 49.947,
+          "inverter_temp_c": 58.8,
+          "grid_efficiency_pct": 94.89,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 492.0,
+          "load_kw": 24.3,
+          "thd_pct": 1.05,
+          "power_factor": 0.96,
+          "grid_freq_hz": 50.339,
+          "inverter_temp_c": 41.4,
+          "grid_efficiency_pct": 96.52,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 881.0,
+          "load_kw": 145.3,
+          "thd_pct": 0.78,
+          "power_factor": 0.972,
+          "grid_freq_hz": 49.967,
+          "inverter_temp_c": 82.3,
+          "grid_efficiency_pct": 91.85,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 300.0,
+          "load_kw": 88.1,
+          "thd_pct": 8.52,
+          "power_factor": 0.819,
+          "grid_freq_hz": 50.116,
+          "inverter_temp_c": 71.3,
+          "grid_efficiency_pct": 89.9,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 346.0,
+          "load_kw": 133.6,
+          "thd_pct": 11.31,
+          "power_factor": 0.815,
+          "grid_freq_hz": 49.638,
+          "inverter_temp_c": 89.9,
+          "grid_efficiency_pct": 82.88,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 699.0,
+          "load_kw": 123.3,
+          "thd_pct": 5.02,
+          "power_factor": 0.89,
+          "grid_freq_hz": 49.97,
+          "inverter_temp_c": 79.4,
+          "grid_efficiency_pct": 89.9,
+          "fault_mode": "DERATE_WARN"
+        },
+        {
+          "irradiance_wm2": 210.0,
+          "load_kw": 110.7,
+          "thd_pct": 5.9,
+          "power_factor": 0.891,
+          "grid_freq_hz": 49.911,
+          "inverter_temp_c": 76.1,
+          "grid_efficiency_pct": 90.26,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 948.0,
+          "load_kw": 41.2,
+          "thd_pct": 5.2,
+          "power_factor": 0.899,
+          "grid_freq_hz": 50.344,
+          "inverter_temp_c": 51.7,
+          "grid_efficiency_pct": 93.82,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 798.0,
+          "load_kw": 129.8,
+          "thd_pct": 1.3,
+          "power_factor": 0.973,
+          "grid_freq_hz": 49.868,
+          "inverter_temp_c": 77.6,
+          "grid_efficiency_pct": 92.83,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 114.0,
+          "load_kw": 46.3,
+          "thd_pct": 4.49,
+          "power_factor": 0.918,
+          "grid_freq_hz": 49.922,
+          "inverter_temp_c": 52.7,
+          "grid_efficiency_pct": 94.28,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 152.0,
+          "load_kw": 31.1,
+          "thd_pct": 4.57,
+          "power_factor": 0.903,
+          "grid_freq_hz": 49.923,
+          "inverter_temp_c": 47.6,
+          "grid_efficiency_pct": 94.23,
+          "fault_mode": "GRID_SYNC"
+        },
+        {
+          "irradiance_wm2": 1073.0,
+          "load_kw": 108.3,
+          "thd_pct": 8.36,
+          "power_factor": 0.856,
+          "grid_freq_hz": 50.494,
+          "inverter_temp_c": 78.0,
+          "grid_efficiency_pct": 88.13,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 196.0,
+          "load_kw": 63.1,
+          "thd_pct": 9.65,
+          "power_factor": 0.835,
+          "grid_freq_hz": 49.79,
+          "inverter_temp_c": 64.1,
+          "grid_efficiency_pct": 90.93,
+          "fault_mode": "HARMONIC_TRIP"
+        },
+        {
+          "irradiance_wm2": 691.0,
+          "load_kw": 126.3,
+          "thd_pct": 6.06,
+          "power_factor": 0.882,
+          "grid_freq_hz": 49.97,
+          "inverter_temp_c": 81.6,
+          "grid_efficiency_pct": 88.61,
+          "fault_mode": "DERATE_WARN"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:03.975966+00:00"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "MLRUN-40BE738",
+      "dataset_id": "DS-53B452FE",
+      "target_column": "fault_mode",
+      "task_type": "classification",
+      "hyperparams": {
+        "test_size": 0.25,
+        "n_estimators": 20,
+        "max_depth": 4,
+        "scaler": "standard"
+      },
+      "train_rows": 157,
+      "test_rows": 53,
+      "winner": "RandomForest",
+      "leaderboard": [
+        {
+          "model": "RandomForest",
+          "accuracy_pct": 100.0,
+          "f1_macro_pct": 100.0,
+          "train_ms": 25.14
+        },
+        {
+          "model": "GradientBoosting",
+          "accuracy_pct": 98.11,
+          "f1_macro_pct": 97.73,
+          "train_ms": 45.68
+        },
+        {
+          "model": "LogisticRegression",
+          "accuracy_pct": 94.34,
+          "f1_macro_pct": 92.26,
+          "train_ms": 8.6
+        },
+        {
+          "model": "ExtraTrees",
+          "accuracy_pct": 86.79,
+          "f1_macro_pct": 81.27,
+          "train_ms": 18.93
+        }
+      ],
+      "feature_importances": [
+        {
+          "feature": "thd_pct",
+          "importance_pct": 28.37
+        },
+        {
+          "feature": "grid_efficiency_pct",
+          "importance_pct": 24.62
+        },
+        {
+          "feature": "inverter_temp_c",
+          "importance_pct": 21.44
+        },
+        {
+          "feature": "power_factor",
+          "importance_pct": 11.38
+        },
+        {
+          "feature": "load_kw",
+          "importance_pct": 10.9
+        },
+        {
+          "feature": "grid_freq_hz",
+          "importance_pct": 2.98
+        },
+        {
+          "feature": "irradiance_wm2",
+          "importance_pct": 0.32
+        }
+      ],
+      "calibration": [
+        {
+          "idx": 1,
+          "actual": "HARMONIC_TRIP",
+          "predicted": "HARMONIC_TRIP"
+        },
+        {
+          "idx": 2,
+          "actual": "HARMONIC_TRIP",
+          "predicted": "HARMONIC_TRIP"
+        },
+        {
+          "idx": 3,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 4,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 5,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 6,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 7,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 8,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 9,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 10,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 11,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 12,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 13,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 14,
+          "actual": "HARMONIC_TRIP",
+          "predicted": "HARMONIC_TRIP"
+        },
+        {
+          "idx": 15,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 16,
+          "actual": "HARMONIC_TRIP",
+          "predicted": "HARMONIC_TRIP"
+        },
+        {
+          "idx": 17,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 18,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 19,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 20,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 21,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 22,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 23,
+          "actual": "HARMONIC_TRIP",
+          "predicted": "HARMONIC_TRIP"
+        },
+        {
+          "idx": 24,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 25,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 26,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 27,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 28,
+          "actual": "DERATE_WARN",
+          "predicted": "DERATE_WARN"
+        },
+        {
+          "idx": 29,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        },
+        {
+          "idx": 30,
+          "actual": "GRID_SYNC",
+          "predicted": "GRID_SYNC"
+        }
+      ],
+      "created_at": "2026-12-14T13:44:04.158778+00:00"
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUD-96E7C8",
+      "action": "MODEL_ARENA_TRAINED",
+      "detail": "Trained 4 algorithms on fault_mode; winner=RandomForest",
+      "timestamp": "2026-12-14T13:44:04.158778+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-19CD44",
+      "dataset_id": "DS-53B452FE",
+      "rows_scored": 15,
+      "anomaly_count": 4,
+      "created_at": "2026-12-14T13:44:04.183472+00:00"
+    }
+  ]
+}

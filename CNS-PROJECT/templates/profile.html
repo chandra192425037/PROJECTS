@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Voter Cryptographic Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-9">
+
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">IDENTITY & KEY REGISTRY</span>
+            <h2 class="h3 mb-1 text-dark">Voter Cryptographic Identity</h2>
+            <p class="text-secondary small mb-0">Your registered credentials and verified public cryptographic key</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-5">
+                <div class="card card-cyber p-4 h-100">
+                    <h5 class="card-title text-light mb-3"><i class="bi bi-person-badge text-cyan me-2"></i> Account Details</h5>
+                    
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Full Legal Name</label>
+                        <span class="text-light fw-bold">{{ voter.full_name }}</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Official Voter ID</label>
+                        <span class="font-mono text-cyan fw-bold">{{ voter.voter_id }}</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Email Address</label>
+                        <span class="text-light">{{ voter.email }}</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Phone Number</label>
+                        <span class="text-light">{{ voter.phone }}</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Date of Birth</label>
+                        <span class="text-light">{{ voter.dob.strftime('%Y-%m-%d') }}</span>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="text-muted small d-block">Registered On (UTC)</label>
+                        <span class="text-secondary small">{{ voter.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card card-cyber p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title text-light mb-0"><i class="bi bi-key-fill text-blue me-2"></i> RSA-2048 Public Key</h5>
+                        <button class="btn btn-sm btn-cyber-outline copy-trigger" data-copy-target="voterPubKey">
+                            <i class="bi bi-clipboard me-1"></i> Copy PEM
+                        </button>
+                    </div>
+
+                    {% if voter_key %}
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Public Key Fingerprint (SHA-256)</label>
+                            <span class="hash-pill font-mono">{{ voter_key.key_fingerprint }}</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Public Key (PEM Format)</label>
+                            <textarea id="voterPubKey" class="form-control form-control-cyber font-mono" rows="8" readonly>{{ voter_key.public_key_pem }}</textarea>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">No cryptographic key registered for this account.</div>
+                    {% endif %}
+
+                    <div class="alert alert-dark border-secondary p-2 small text-muted mb-0">
+                        <i class="bi bi-shield-lock-fill text-warning me-1"></i> <strong>Zero-Knowledge Private Key Storage:</strong> Your private key is encrypted at rest using AES-256-GCM. The server never displays or exposes your private key in plaintext.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptographic Architecture & Security Specification{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-2">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 38px; height: 38px;">
+                <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1">CNS CAPSTONE SPECIFICATION</span>
+            </div>
+            <h1 class="h2 mb-2 text-dark position-relative">Cryptographic Architecture & Security Specification</h1>
+            <p class="text-secondary mb-0 position-relative">
+                Detailed documentation of mathematical algorithms, key lifecycle management, threat modeling, and defensive protocol design.
+            </p>
+        </div>
+
+        <!-- Academic Disclaimer Alert -->
+        <div class="alert alert-warning border border-warning shadow-sm mb-4" style="background: rgba(245, 158, 11, 0.12); border-radius: 10px;">
+            <div class="d-flex">
+                <i class="bi bi-shield-exclamation text-warning fs-3 me-3"></i>
+                <div>
+                    <h5 class="alert-heading text-warning fw-bold mb-1">Academic Prototype & Threat Model Limitations</h5>
+                    <p class="small mb-1 text-light">
+                        This system is an academic capstone demonstration created for study and research in Cryptography & Network Security. It is strictly not intended nor certified for high-stakes governmental public elections.
+                    </p>
+                    <ul class="small mb-0 text-secondary">
+                        <li><strong>Ballot Secrecy in Receipts:</strong> The SHA-256 ballot receipt hash is computed deterministically over the ciphertext and metadata: <code>H = SHA-256(ballot_uuid || ciphertext || timestamp)</code>. It provides proof of ballot inclusion in the audit chain without revealing candidate selection.</li>
+                        <li><strong>Coercion Resistance:</strong> As in many basic electronic voting protocols, this design does not provide cryptographic coercion resistance or receipt-freeness (e.g., using multi-party computation or deniable encryption). A voter coerced by an attacker to reveal credentials or screen recordings cannot mathematically prove a fake vote.</li>
+                        <li><strong>Client Environment:</strong> In a production deployment, key generation and signing would occur within a tamper-resistant hardware enclave or client-side WebAssembly environment rather than web sessions.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asymmetric Key Separation -->
+        <div class="card card-cyber mb-4">
+            <div class="card-header card-header-cyber">
+                <h4 class="h5 mb-0 text-cyan"><i class="bi bi-key-fill me-2"></i> Asymmetric Key Separation Model</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-cyber align-middle">
+                        <thead>
+                            <tr>
+                                <th>Entity</th>
+                                <th>Key Type</th>
+                                <th>Algorithm / Padding</th>
+                                <th>Primary Cryptographic Function</th>
+                                <th>Storage & Protection</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong class="text-light">Voter</strong></td>
+                                <td>RSA-2048 Private Key</td>
+                                <td>RSA-PSS with SHA-256</td>
+                                <td>Digitally signs encrypted ballot digest</td>
+                                <td>AES-256-GCM encrypted at rest with PBKDF2 derived key</td>
+                            </tr>
+                            <tr>
+                                <td><strong class="text-light">Voter</strong></td>
+                                <td>RSA-2048 Public Key</td>
+                                <td>Public Key PEM</td>
+                                <td>Used by Authority to verify ballot signatures</td>
+                                <td>Registered in <code>voter_keys</code> database table</td>
+                            </tr>
+                            <tr>
+                                <td><strong class="text-light">Election Authority</strong></td>
+                                <td>RSA-2048 Public Key</td>
+                                <td>RSA-OAEP with SHA-256</td>
+                                <td>Used by voters to encrypt ballot payloads</td>
+                                <td>Publicly accessible by all voters and applications</td>
+                            </tr>
+                            <tr>
+                                <td><strong class="text-light">Election Authority</strong></td>
+                                <td>RSA-2048 Private Key</td>
+                                <td>RSA-OAEP & RSA-PSS</td>
+                                <td>Decrypts accepted ballots after election closure & signs final tally</td>
+                                <td>Stored in secure server directory <code>/keys/authority_private.pem</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Five Modules In-Depth -->
+        <div class="card card-cyber mb-4">
+            <div class="card-header card-header-cyber">
+                <h4 class="h5 mb-0"><i class="bi bi-diagram-3 me-2 text-cyan"></i> The Five Core Cryptographic Modules</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                <!-- Module 1 -->
+                <div class="mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <h5 class="text-cyan mb-2">Module 1: Voter Registration & Credential Management</h5>
+                    <p class="text-secondary small mb-2">
+                        Collects voter identification and validates against the admin-managed official electoral roster (<code>eligible_voters</code>). Passwords are protected using <code>PBKDF2-HMAC-SHA256</code> with 600,000 iterations and unique cryptographic salts. A unique 2048-bit RSA key pair is generated; the private key is encrypted with AES-256-GCM before storage at rest. A one-time voting token is issued to prevent credential reuse.
+                    </p>
+                    <span class="badge bg-dark border border-secondary text-secondary">Inputs: Voter ID, Name, DOB, Password</span>
+                    <span class="badge bg-dark border border-secondary text-secondary">Outputs: RSA-2048 Key Pair, Voting Token, OTP</span>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <h5 class="text-blue mb-2">Module 2: RSA-Based Vote Encryption</h5>
+                    <p class="text-secondary small mb-2">
+                        Voter selects one candidate. The choice is serialized into a structured JSON payload with a unique ballot UUID, election ID, timestamp, and a 16-byte random cryptographic nonce (<code>n</code>) to ensure indistinguishable ciphertexts under chosen plaintext attacks (IND-CCA2). The payload is encrypted using <code>RSA-2048 with OAEP padding and SHA-256</code> using the Election Authority's public key. Plaintext choices are strictly forbidden from database persistence.
+                    </p>
+                    <span class="badge bg-dark border border-secondary text-secondary">Cipher: RSA-OAEP-SHA256</span>
+                    <span class="badge bg-dark border border-secondary text-secondary">Ciphertext: Base64 String</span>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <h5 class="text-purple mb-2">Module 3: Digital Signature Verification & Anti-Double Voting</h5>
+                    <p class="text-secondary small mb-2">
+                        A digest is computed over the ballot package: <code>Digest = SHA-256(ballot_uuid || ciphertext)</code>. The digest is signed using the voter's RSA-2048 private key with <code>RSA-PSS (Probabilistic Signature Scheme)</code> and SHA-256. The Authority verifies the signature against the registered voter's public key. Ballots with modified ciphertexts or forged signatures are immediately rejected and logged. Double voting is halted both via token consumption (<code>is_used=True</code>) and database-level unique constraints (<code>uq_voter_election_ballot</code>).
+                    </p>
+                    <span class="badge bg-dark border border-secondary text-secondary">Signature: RSA-PSS-SHA256</span>
+                    <span class="badge bg-dark border border-secondary text-secondary">Defense: DB Unique Constraint</span>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <h5 class="text-warning mb-2">Module 4: Vote Counting & Result Analysis</h5>
+                    <p class="text-secondary small mb-2">
+                        Tallying is cryptographically locked until the election transitions to <code>CLOSED</code> status. All accepted ballots are re-verified for signature integrity to detect retroactive tampering. The Authority private key decrypts each ballot with RSA-OAEP, validates the embedded candidate ID, aggregates candidate counts, and calculates turnout and winning margins. The final tally is canonicalized and digitally signed by the Authority private key using RSA-PSS.
+                    </p>
+                    <span class="badge bg-dark border border-secondary text-secondary">Prerequisite: Election Status = CLOSED</span>
+                    <span class="badge bg-dark border border-secondary text-secondary">Output: Digitally Signed Final Tally</span>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="mb-0">
+                    <h5 class="text-success mb-2">Module 5: Result Publication & Hash-Chain Audit</h5>
+                    <p class="text-secondary small mb-2">
+                        An immutable SHA-256 hash-chain records every accepted ballot and election milestone. Each block links to its predecessor: <code>current_hash = SHA-256(event_id || event_type || ballot_hash || timestamp || prev_hash)</code>. Genesis block starts with 64 zeros. Any modification, deletion, or insertion breaks the chain. Public results are published only after verifying both the Authority's digital signature and the entire hash chain.
+                    </p>
+                    <span class="badge bg-dark border border-secondary text-secondary">Structure: SHA-256 Hash Chain</span>
+                    <span class="badge bg-dark border border-secondary text-secondary">Voter Tool: Deterministic Receipt Lookup</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Authority Public Key Display -->
+        <div class="card card-cyber mb-4">
+            <div class="card-header card-header-cyber d-flex justify-content-between align-items-center">
+                <h4 class="h5 mb-0 text-light"><i class="bi bi-shield-lock me-2 text-cyan"></i> Active Election Authority Public Key (RSA-2048)</h4>
+                <button class="btn btn-sm btn-cyber-outline copy-trigger" data-copy-target="authorityPubKey">
+                    <i class="bi bi-clipboard me-1"></i> Copy Public Key
+                </button>
+            </div>
+            <div class="card-body p-4">
+                <p class="small text-secondary mb-2">
+                    This public key is distributed to all voters and election observers to encrypt ballots with RSA-OAEP and verify the Authority's RSA-PSS digital signatures on certified election tallies.
+                </p>
+                <textarea id="authorityPubKey" class="form-control form-control-cyber font-mono" rows="6" readonly>{{ authority_pub_key }}</textarea>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

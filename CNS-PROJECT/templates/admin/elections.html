@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Elections Governance{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">ELECTION MANAGEMENT</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Elections Management</h1>
+                    <p class="text-secondary small mb-0">Schedule elections, configure timelines, and manage lifecycle state transitions</p>
+                </div>
+                <button type="button" class="btn btn-cyber-cyan" data-bs-toggle="modal" data-bs-target="#createElectionModal">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Create New Election
+                </button>
+            </div>
+        </div>
+
+        <!-- Elections Table -->
+        <div class="card card-cyber">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-cyber align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Election Title</th>
+                                <th>Schedule Window (UTC)</th>
+                                <th>Status</th>
+                                <th>Candidates</th>
+                                <th>Accepted Ballots</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for el in elections %}
+                                <tr>
+                                    <td class="font-mono text-cyan fw-bold">#{{ el.id }}</td>
+                                    <td>
+                                        <div class="fw-bold text-light">{{ el.title }}</div>
+                                        <div class="small text-muted text-truncate" style="max-width: 250px;">{{ el.description or 'No description' }}</div>
+                                    </td>
+                                    <td class="small">
+                                        <div><span class="text-muted">Start:</span> {{ el.start_date.strftime('%Y-%m-%d %H:%M') }}</div>
+                                        <div><span class="text-muted">End:</span> {{ el.end_date.strftime('%Y-%m-%d %H:%M') }}</div>
+                                    </td>
+                                    <td>
+                                        {% if el.status == 'OPEN' %}
+                                            <span class="badge badge-cyber badge-open"><i class="bi bi-record-circle me-1"></i> OPEN</span>
+                                        {% elif el.status == 'CLOSED' %}
+                                            <span class="badge badge-cyber badge-closed"><i class="bi bi-lock me-1"></i> CLOSED</span>
+                                        {% elif el.status == 'PUBLISHED' %}
+                                            <span class="badge badge-cyber badge-published"><i class="bi bi-trophy me-1"></i> PUBLISHED</span>
+                                        {% elif el.status == 'TALLIED' %}
+                                            <span class="badge bg-primary-subtle text-primary border border-primary"><i class="bi bi-check2"></i> TALLIED</span>
+                                        {% else %}
+                                            <span class="badge badge-cyber badge-draft">{{ el.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="font-mono">{{ el.candidates|length }}</td>
+                                    <td class="font-mono text-cyan fw-bold">{{ el.ballots.filter_by(status='ACCEPTED').count() }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ url_for('admin.election_detail', election_id=el.id) }}" class="btn btn-cyber-outline" title="Details & Candidates">
+                                                <i class="bi bi-gear"></i> Manage
+                                            </a>
+                                            <a href="{{ url_for('admin.counting', election_id=el.id) }}" class="btn btn-outline-info" title="Vote Counting Cockpit">
+                                                <i class="bi bi-calculator"></i> Tally
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">No elections found. Create your first election above.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Election Modal -->
+        <div class="modal fade" id="createElectionModal" tabindex="-1" aria-labelledby="createElectionModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    <form method="POST" action="{{ url_for('admin.elections') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="modal-header border-bottom border-secondary">
+                            <h5 class="modal-title" id="createElectionModalLabel"><i class="bi bi-plus-circle text-cyan me-2"></i> Create Election</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label" for="title">Election Title *</label>
+                                <input type="text" class="form-control form-control-cyber" id="title" name="title" placeholder="e.g. Student Council Presidential Election 2026" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="description">Description / Purpose</label>
+                                <textarea class="form-control form-control-cyber" id="description" name="description" rows="3" placeholder="Official description of the election..."></textarea>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label" for="start_date">Start Time (UTC) *</label>
+                                    <input type="datetime-local" class="form-control form-control-cyber" id="start_date" name="start_date" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label" for="end_date">End Time (UTC) *</label>
+                                    <input type="datetime-local" class="form-control form-control-cyber" id="end_date" name="end_date" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="status">Initial Lifecycle Status</label>
+                                <select class="form-select form-select-cyber" id="status" name="status">
+                                    <option value="OPEN" selected>OPEN (Accepting votes immediately)</option>
+                                    <option value="DRAFT">DRAFT (Staging mode)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-top border-secondary">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-cyber-cyan"><i class="bi bi-check2-circle me-1"></i> Create Election</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

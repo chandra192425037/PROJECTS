@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="50%" stop-color="#3a86ff"/>
+      <stop offset="100%" stop-color="#7209b7"/>
+    </linearGradient>
+    <linearGradient id="badgeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <path id="textCircle" d="M 200,200 m -140,0 a 140,140 0 1,1 280,0 a 140,140 0 1,1 -280,0"/>
+  </defs>
+
+  <!-- Outer Glow -->
+  <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(0,245,212,0.2)" stroke-width="2"/>
+  <circle cx="200" cy="200" r="175" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+  <circle cx="200" cy="200" r="162" fill="none" stroke="rgba(58,134,255,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Inner Seal Base -->
+  <circle cx="200" cy="200" r="155" fill="url(#badgeDark)"/>
+
+  <!-- Circular Text -->
+  <text font-family="'JetBrains Mono', sans-serif" font-size="11.5" font-weight="bold" fill="#00f5d4" letter-spacing="3.8">
+    <textPath href="#textCircle" startOffset="0%">
+      * SECURE ONLINE VOTING SYSTEM * DEMOCRACY VERIFIED *
+    </textPath>
+  </text>
+
+  <!-- Central Crest: Shield with Ballot & Checkmark -->
+  <g transform="translate(130, 115) scale(0.7)">
+    <!-- Laurel Wreath Left -->
+    <path d="M40,120 Q10,70 40,20 Q20,60 45,90" fill="none" stroke="#00f5d4" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="25" cy="50" rx="6" ry="12" fill="#00f5d4" transform="rotate(-30 25 50)"/>
+    <ellipse cx="30" cy="80" rx="6" ry="12" fill="#00f5d4" transform="rotate(-15 30 80)"/>
+    
+    <!-- Laurel Wreath Right -->
+    <path d="M160,120 Q190,70 160,20 Q180,60 155,90" fill="none" stroke="#00f5d4" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="175" cy="50" rx="6" ry="12" fill="#00f5d4" transform="rotate(30 175 50)"/>
+    <ellipse cx="170" cy="80" rx="6" ry="12" fill="#00f5d4" transform="rotate(15 170 80)"/>
+
+    <!-- Central Shield -->
+    <path d="M100,20 L160,45 C160,130 100,175 100,175 C100,175 40,130 40,45 Z" fill="#0b1120" stroke="url(#goldGrad)" stroke-width="4"/>
+    
+    <!-- Ballot Paper Inside Shield -->
+    <rect x="75" y="60" width="50" height="65" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="88" cy="80" r="6" fill="#10b981"/>
+    <polyline points="85,80 87,83 91,77" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="98" y1="80" x2="116" y2="80" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <circle cx="88" cy="100" r="5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="98" y1="100" x2="116" y2="100" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Padlock at bottom of shield -->
+    <rect x="90" y="135" width="20" height="16" rx="3" fill="#00f5d4"/>
+    <path d="M94,135 V128 A6,6 0 0,1 106,128 V135" fill="none" stroke="#00f5d4" stroke-width="2.5"/>
+  </g>
+
+  <!-- Stars at Bottom -->
+  <g fill="#00f5d4" transform="translate(160, 310)">
+    <!-- Star 1 -->
+    <polygon points="10,0 12,7 19,7 13,11 15,18 10,13 5,18 7,11 1,7 8,7"/>
+    <!-- Star 2 (Center) -->
+    <polygon points="40,-3 43,5 51,5 45,10 47,18 40,13 33,18 35,10 29,5 37,5" transform="scale(1.2) translate(-3,-2)"/>
+    <!-- Star 3 -->
+    <polygon points="70,0 72,7 79,7 73,11 75,18 70,13 65,18 67,11 61,7 68,7"/>
+  </g>
+
+  <text x="200" y="348" font-family="'JetBrains Mono', monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">APPLIED CRYPTOGRAPHY (CNS)</text>
+</svg>

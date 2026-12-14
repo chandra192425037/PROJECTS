@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In to Secure Voting Portal - Electronic Voting System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-2 my-md-4">
+    <div class="col-12 col-xl-10">
+
+        <div class="card voting-auth-split-card border-0">
+            <div class="row g-0">
+
+                <!-- Left Visual Brand Column (with Real Voting Imagery) -->
+                <div class="col-lg-5 d-none d-lg-block voting-auth-visual-side text-light">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <img src="{{ url_for('static', filename='images/election_seal.svg') }}" width="44" height="44" alt="Official Seal">
+                            <div>
+                                <span class="badge bg-dark bg-opacity-75 border border-cyan text-cyan font-mono small d-block mb-1">OFFICIAL ELECTORAL PORTAL</span>
+                                <h4 class="h5 fw-bold mb-0 text-white">E-Vote Authentication</h4>
+                            </div>
+                        </div>
+
+                        <h2 class="h3 fw-extrabold text-white mb-3">
+                            Democracy Secured by Applied Cryptography
+                        </h2>
+                        <p class="text-secondary small mb-4">
+                            Every registered citizen's vote is sealed with asymmetric public-key cryptography. No central authority or external adversary can view or manipulate your ballot choice.
+                        </p>
+
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(7, 12, 24, 0.7); border: 1px solid rgba(0, 245, 212, 0.2);">
+                            <div class="d-flex align-items-center gap-2 text-cyan small fw-bold mb-1">
+                                <i class="bi bi-shield-lock-fill"></i> RSA-2048 OAEP Encryption
+                            </div>
+                            <p class="text-muted small mb-0">Ballots are encrypted with the Authority's public key before leaving your browser.</p>
+                        </div>
+
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(7, 12, 24, 0.7); border: 1px solid rgba(58, 134, 255, 0.2);">
+                            <div class="d-flex align-items-center gap-2 text-blue small fw-bold mb-1">
+                                <i class="bi bi-pen-fill"></i> RSA-PSS Digital Signatures
+                            </div>
+                            <p class="text-muted small mb-0">Your private key cryptographically signs your ballot digest to prevent forgery.</p>
+                        </div>
+
+                        <div class="p-3 rounded-3" style="background: rgba(7, 12, 24, 0.7); border: 1px solid rgba(16, 185, 129, 0.2);">
+                            <div class="d-flex align-items-center gap-2 text-success small fw-bold mb-1">
+                                <i class="bi bi-receipt"></i> SHA-256 Verifiable Receipts
+                            </div>
+                            <p class="text-muted small mb-0">Prove inclusion in the public ledger without disclosing who you voted for.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 small text-muted">
+                        <i class="bi bi-patch-check text-cyan me-1"></i> Authorized Electoral Gateway • Cryptography &amp; Network Security
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+                    
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-2 mb-2" style="background: rgba(0, 245, 212, 0.12); width: 56px; height: 56px;">
+                            <i class="bi bi-shield-lock text-cyan fs-2"></i>
+                        </div>
+                        <h2 class="h3 fw-bold mt-1 text-light">Sign In to Voting Portal</h2>
+                        <p class="text-secondary small mb-0">Authenticate with your pre-approved credentials</p>
+                    </div>
+
+                    <!-- Role Switch Tabs -->
+                    <ul class="nav nav-pills nav-fill mb-4 p-1 rounded-3" style="background: #f1f5f9; border: 1px solid var(--border-color);" id="loginTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold small" id="voter-tab" data-bs-toggle="pill" data-bs-target="#voter-pane" type="button" role="tab">
+                                <i class="bi bi-person-badge me-1"></i> Registered Voter
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold small" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin-pane" type="button" role="tab">
+                                <i class="bi bi-shield-shaded me-1"></i> Authority / Admin
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="loginTabsContent">
+                        
+                        <!-- Voter Login Pane -->
+                        <div class="tab-pane fade show active" id="voter-pane" role="tabpanel">
+                            <form method="POST" action="{{ url_for('auth.login') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="login_type" value="voter">
+
+                                <div class="mb-3">
+                                    <label class="form-label small text-secondary fw-semibold" for="voter_identifier">VOTER ID OR REGISTERED EMAIL</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-secondary text-secondary"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control form-control-cyber font-mono" id="voter_identifier" name="identifier" placeholder="e.g. VOTER001 or voter@university.edu" required autofocus>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small text-secondary fw-semibold" for="voter_password">ACCOUNT PASSWORD</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-secondary text-secondary"><i class="bi bi-key"></i></span>
+                                        <input type="password" class="form-control form-control-cyber" id="voter_password" name="password" placeholder="••••••••" required>
+                                        <button type="button" class="btn btn-outline-secondary password-toggle" data-target="voter_password">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-muted" style="font-size: 0.76rem;">Password derives the AES-256 key to decrypt your private signing key.</small>
+                                </div>
+
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-cyber-cyan btn-lg fw-semibold shadow-sm">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i> Access Voter Ballot Portal
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Admin Login Pane -->
+                        <div class="tab-pane fade" id="admin-pane" role="tabpanel">
+                            <form method="POST" action="{{ url_for('auth.login') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="login_type" value="admin">
+
+                                <div class="mb-3">
+                                    <label class="form-label small text-secondary fw-semibold" for="admin_identifier">AUTHORITY USERNAME OR ADMIN EMAIL</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-secondary text-secondary"><i class="bi bi-person-gear"></i></span>
+                                        <input type="text" class="form-control form-control-cyber" id="admin_identifier" name="identifier" placeholder="e.g. admin or authority@election.gov" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small text-secondary fw-semibold" for="admin_password">ADMIN MASTER PASSWORD</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-secondary text-secondary"><i class="bi bi-shield-lock"></i></span>
+                                        <input type="password" class="form-control form-control-cyber" id="admin_password" name="password" placeholder="••••••••" required>
+                                        <button type="button" class="btn btn-outline-secondary password-toggle" data-target="admin_password">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-cyber-primary btn-lg fw-semibold shadow-sm">
+                                        <i class="bi bi-shield-check me-2"></i> Sign In as Election Authority
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <!-- Demo Helper Quick Pill -->
+                    <div class="dev-otp-banner mt-4">
+                        <div class="fw-bold mb-1 text-warning small"><i class="bi bi-lightbulb me-1"></i> Demonstration Credentials:</div>
+                        <div class="small font-mono">
+                            <div><strong>Admin:</strong> <code>admin</code> / <code>Admin@Secure2026!</code></div>
+                            <div><strong>Sample Voter (Ready to Vote):</strong> <code>VOTER006</code> / <code>Voter@Secure2026!</code></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <p class="small text-secondary mb-0">
+                            Pre-approved citizen on electoral roll? <a href="{{ url_for('auth.register') }}" class="text-cyan text-decoration-none fw-bold">Register as a new voter</a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

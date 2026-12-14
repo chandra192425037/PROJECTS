@@ -1,0 +1,1938 @@
+{
+  "inspections": [
+    {
+      "id": "CV-A7F405DE",
+      "scene_name": "highway_hazard",
+      "weather_mode": "night_rain",
+      "detection_count": 2,
+      "hazard_score": 20.0,
+      "latency_ms": 18.3,
+      "detections": [
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            384,
+            168,
+            608,
+            252
+          ],
+          "edge_density": 4.57
+        },
+        {
+          "label": "vehicle",
+          "confidence": 0.712,
+          "bbox": [
+            112,
+            144,
+            208,
+            180
+          ],
+          "edge_density": 16.25
+        }
+      ],
+      "created_at": "2026-12-14T14:21:11.226206+00:00"
+    },
+    {
+      "id": "CV-C7011196",
+      "scene_name": "highway_hazard",
+      "weather_mode": "fog",
+      "detection_count": 2,
+      "hazard_score": 20.0,
+      "latency_ms": 31.17,
+      "detections": [
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            80,
+            144,
+            256,
+            264
+          ],
+          "edge_density": 15.87
+        },
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            384,
+            168,
+            608,
+            252
+          ],
+          "edge_density": 15.21
+        }
+      ],
+      "created_at": "2026-12-14T14:21:03.369536+00:00"
+    },
+    {
+      "id": "CV-SEED-URBA",
+      "scene_name": "urban_intersection",
+      "weather_mode": "fog",
+      "detection_count": 3,
+      "hazard_score": 38.0,
+      "latency_ms": 52.65,
+      "detections": [
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            384,
+            156,
+            608,
+            252
+          ],
+          "edge_density": 15.66
+        },
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            16,
+            168,
+            256,
+            252
+          ],
+          "edge_density": 14.7
+        },
+        {
+          "label": "pedestrian",
+          "confidence": 0.808,
+          "bbox": [
+            288,
+            180,
+            336,
+            288
+          ],
+          "edge_density": 18.96
+        }
+      ],
+      "created_at": "2026-12-14T13:27:52.800708+00:00"
+    },
+    {
+      "id": "CV-SEED-HIGH",
+      "scene_name": "highway_hazard",
+      "weather_mode": "clear",
+      "detection_count": 2,
+      "hazard_score": 20.0,
+      "latency_ms": 82.32,
+      "detections": [
+        {
+          "label": "vehicle",
+          "confidence": 0.97,
+          "bbox": [
+            384,
+            168,
+            608,
+            252
+          ],
+          "edge_density": 4.57
+        },
+        {
+          "label": "vehicle",
+          "confidence": 0.712,
+          "bbox": [
+            112,
+            144,
+            208,
+            180
+          ],
+          "edge_density": 16.25
+        }
+      ],
+      "created_at": "2026-12-14T13:27:52.621828+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-CDA80449",
+      "name": "Indian Highway LiDAR-RGB Fusion (210 detections)",
+      "source": "benchmark:roadguard_lidar_objects_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 20,
+      "numeric_columns": [
+        "distance_m",
+        "rel_velocity_kmh",
+        "fog_density",
+        "illumination_lux",
+        "bbox_area_px",
+        "radar_rcs_db",
+        "ttc_seconds"
+      ],
+      "all_columns": [
+        "distance_m",
+        "rel_velocity_kmh",
+        "fog_density",
+        "illumination_lux",
+        "bbox_area_px",
+        "radar_rcs_db",
+        "ttc_seconds",
+        "hazard_class"
+      ],
+      "recommended_target": "hazard_class",
+      "column_profiles": [
+        {
+          "name": "distance_m",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 185,
+          "min": 5.7,
+          "q25": 31.15,
+          "median": 53.75,
+          "mean": 55.901,
+          "q75": 79.9,
+          "max": 109.8,
+          "std": 29.406,
+          "skew": 0.137,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "5.7-18.7",
+              "count": 25
+            },
+            {
+              "bin": "18.7-31.7",
+              "count": 30
+            },
+            {
+              "bin": "31.7-44.7",
+              "count": 29
+            },
+            {
+              "bin": "44.7-57.8",
+              "count": 30
+            },
+            {
+              "bin": "57.8-70.8",
+              "count": 27
+            },
+            {
+              "bin": "70.8-83.8",
+              "count": 24
+            },
+            {
+              "bin": "83.8-96.8",
+              "count": 20
+            },
+            {
+              "bin": "96.8-109.8",
+              "count": 25
+            }
+          ]
+        },
+        {
+          "name": "rel_velocity_kmh",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 183,
+          "min": -59.4,
+          "q25": -37.475,
+          "median": -26.4,
+          "mean": -24.503,
+          "q75": -12.5,
+          "max": 22.7,
+          "std": 17.472,
+          "skew": 0.359,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "-59.4--49.1",
+              "count": 18
+            },
+            {
+              "bin": "-49.1--38.9",
+              "count": 25
+            },
+            {
+              "bin": "-38.9--28.6",
+              "count": 49
+            },
+            {
+              "bin": "-28.6--18.4",
+              "count": 46
+            },
+            {
+              "bin": "-18.4--8.1",
+              "count": 36
+            },
+            {
+              "bin": "-8.1-2.2",
+              "count": 20
+            },
+            {
+              "bin": "2.2-12.4",
+              "count": 10
+            },
+            {
+              "bin": "12.4-22.7",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "name": "fog_density",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 182,
+          "min": 0.015,
+          "q25": 0.136,
+          "median": 0.278,
+          "mean": 0.311,
+          "q75": 0.439,
+          "max": 0.863,
+          "std": 0.196,
+          "skew": 0.649,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 42
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 42
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 39
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 34
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 25
+            },
+            {
+              "bin": "0.5-0.7",
+              "count": 14
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 9
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "name": "illumination_lux",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 207,
+          "min": 92.0,
+          "q25": 4377.75,
+          "median": 9037.0,
+          "mean": 8990.267,
+          "q75": 13549.25,
+          "max": 17935.0,
+          "std": 5254.35,
+          "skew": 0.012,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "92.0-2322.4",
+              "count": 27
+            },
+            {
+              "bin": "2322.4-4552.8",
+              "count": 28
+            },
+            {
+              "bin": "4552.8-6783.1",
+              "count": 29
+            },
+            {
+              "bin": "6783.1-9013.5",
+              "count": 19
+            },
+            {
+              "bin": "9013.5-11243.9",
+              "count": 26
+            },
+            {
+              "bin": "11243.9-13474.2",
+              "count": 27
+            },
+            {
+              "bin": "13474.2-15704.6",
+              "count": 29
+            },
+            {
+              "bin": "15704.6-17935.0",
+              "count": 25
+            }
+          ]
+        },
+        {
+          "name": "bbox_area_px",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 206,
+          "min": 180.0,
+          "q25": 1083.25,
+          "median": 1794.5,
+          "mean": 2697.2,
+          "q75": 3013.5,
+          "max": 16604.0,
+          "std": 2818.643,
+          "skew": 2.8,
+          "outliers": 20,
+          "histogram": [
+            {
+              "bin": "180.0-2233.0",
+              "count": 125
+            },
+            {
+              "bin": "2233.0-4286.0",
+              "count": 56
+            },
+            {
+              "bin": "4286.0-6339.0",
+              "count": 10
+            },
+            {
+              "bin": "6339.0-8392.0",
+              "count": 9
+            },
+            {
+              "bin": "8392.0-10445.0",
+              "count": 2
+            },
+            {
+              "bin": "10445.0-12498.0",
+              "count": 1
+            },
+            {
+              "bin": "12498.0-14551.0",
+              "count": 4
+            },
+            {
+              "bin": "14551.0-16604.0",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "radar_rcs_db",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 206,
+          "min": -11.91,
+          "q25": -3.723,
+          "median": 5.49,
+          "mean": 6.139,
+          "q75": 16.018,
+          "max": 23.47,
+          "std": 10.941,
+          "skew": 0.023,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "-11.9--7.5",
+              "count": 28
+            },
+            {
+              "bin": "-7.5--3.1",
+              "count": 26
+            },
+            {
+              "bin": "-3.1-1.4",
+              "count": 26
+            },
+            {
+              "bin": "1.4-5.8",
+              "count": 27
+            },
+            {
+              "bin": "5.8-10.2",
+              "count": 18
+            },
+            {
+              "bin": "10.2-14.6",
+              "count": 23
+            },
+            {
+              "bin": "14.6-19.0",
+              "count": 26
+            },
+            {
+              "bin": "19.0-23.5",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "ttc_seconds",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 166,
+          "min": 0.48,
+          "q25": 4.205,
+          "median": 8.03,
+          "mean": 8.947,
+          "q75": 13.713,
+          "max": 18.0,
+          "std": 5.646,
+          "skew": 0.41,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.5-2.7",
+              "count": 27
+            },
+            {
+              "bin": "2.7-4.9",
+              "count": 42
+            },
+            {
+              "bin": "4.9-7.1",
+              "count": 23
+            },
+            {
+              "bin": "7.1-9.2",
+              "count": 29
+            },
+            {
+              "bin": "9.2-11.4",
+              "count": 27
+            },
+            {
+              "bin": "11.4-13.6",
+              "count": 9
+            },
+            {
+              "bin": "13.6-15.8",
+              "count": 9
+            },
+            {
+              "bin": "15.8-18.0",
+              "count": 44
+            }
+          ]
+        },
+        {
+          "name": "hazard_class",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "SAFE",
+              "count": 125
+            },
+            {
+              "label": "WARN",
+              "count": 62
+            },
+            {
+              "label": "CRITICAL",
+              "count": 23
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "distance_m",
+          "rel_velocity_kmh",
+          "fog_density",
+          "illumination_lux",
+          "bbox_area_px",
+          "radar_rcs_db",
+          "ttc_seconds"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.001,
+            -0.014,
+            -0.065,
+            -0.715,
+            -0.066,
+            0.616
+          ],
+          [
+            0.001,
+            1.0,
+            0.091,
+            -0.057,
+            -0.004,
+            0.005,
+            0.642
+          ],
+          [
+            -0.014,
+            0.091,
+            1.0,
+            0.058,
+            -0.018,
+            -0.013,
+            0.097
+          ],
+          [
+            -0.065,
+            -0.057,
+            0.058,
+            1.0,
+            0.142,
+            0.051,
+            -0.091
+          ],
+          [
+            -0.715,
+            -0.004,
+            -0.018,
+            0.142,
+            1.0,
+            -0.001,
+            -0.507
+          ],
+          [
+            -0.066,
+            0.005,
+            -0.013,
+            0.051,
+            -0.001,
+            1.0,
+            -0.036
+          ],
+          [
+            0.616,
+            0.642,
+            0.097,
+            -0.091,
+            -0.507,
+            -0.036,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "distance_m": 14.0,
+          "rel_velocity_kmh": -55.2,
+          "fog_density": 0.03,
+          "illumination_lux": 5181.0,
+          "bbox_area_px": 6842.0,
+          "radar_rcs_db": 20.09,
+          "ttc_seconds": 0.91,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 109.1,
+          "rel_velocity_kmh": -41.1,
+          "fog_density": 0.463,
+          "illumination_lux": 10754.0,
+          "bbox_area_px": 849.0,
+          "radar_rcs_db": 1.29,
+          "ttc_seconds": 9.56,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 29.1,
+          "rel_velocity_kmh": -21.6,
+          "fog_density": 0.132,
+          "illumination_lux": 4714.0,
+          "bbox_area_px": 2809.0,
+          "radar_rcs_db": 2.56,
+          "ttc_seconds": 4.85,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 67.4,
+          "rel_velocity_kmh": -53.0,
+          "fog_density": 0.265,
+          "illumination_lux": 8429.0,
+          "bbox_area_px": 2199.0,
+          "radar_rcs_db": 18.13,
+          "ttc_seconds": 4.58,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 49.9,
+          "rel_velocity_kmh": -16.7,
+          "fog_density": 0.358,
+          "illumination_lux": 3227.0,
+          "bbox_area_px": 1278.0,
+          "radar_rcs_db": 15.3,
+          "ttc_seconds": 10.76,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 42.3,
+          "rel_velocity_kmh": 4.5,
+          "fog_density": 0.379,
+          "illumination_lux": 6762.0,
+          "bbox_area_px": 2647.0,
+          "radar_rcs_db": 4.07,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 106.9,
+          "rel_velocity_kmh": 17.2,
+          "fog_density": 0.05,
+          "illumination_lux": 13631.0,
+          "bbox_area_px": 180.0,
+          "radar_rcs_db": -4.63,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 82.5,
+          "rel_velocity_kmh": -11.2,
+          "fog_density": 0.68,
+          "illumination_lux": 9623.0,
+          "bbox_area_px": 968.0,
+          "radar_rcs_db": 20.89,
+          "ttc_seconds": 18.0,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 42.1,
+          "rel_velocity_kmh": -31.3,
+          "fog_density": 0.529,
+          "illumination_lux": 15120.0,
+          "bbox_area_px": 1579.0,
+          "radar_rcs_db": 12.98,
+          "ttc_seconds": 4.84,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 99.5,
+          "rel_velocity_kmh": -32.4,
+          "fog_density": 0.151,
+          "illumination_lux": 14543.0,
+          "bbox_area_px": 940.0,
+          "radar_rcs_db": 1.46,
+          "ttc_seconds": 11.06,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 31.0,
+          "rel_velocity_kmh": 21.4,
+          "fog_density": 0.367,
+          "illumination_lux": 11642.0,
+          "bbox_area_px": 3192.0,
+          "radar_rcs_db": -9.39,
+          "ttc_seconds": 5.21,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 108.8,
+          "rel_velocity_kmh": -7.0,
+          "fog_density": 0.256,
+          "illumination_lux": 1858.0,
+          "bbox_area_px": 1317.0,
+          "radar_rcs_db": 22.69,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 91.3,
+          "rel_velocity_kmh": -41.5,
+          "fog_density": 0.435,
+          "illumination_lux": 10869.0,
+          "bbox_area_px": 1084.0,
+          "radar_rcs_db": 6.29,
+          "ttc_seconds": 7.92,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 34.4,
+          "rel_velocity_kmh": -50.3,
+          "fog_density": 0.529,
+          "illumination_lux": 12692.0,
+          "bbox_area_px": 2689.0,
+          "radar_rcs_db": -10.38,
+          "ttc_seconds": 2.46,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 67.8,
+          "rel_velocity_kmh": -4.7,
+          "fog_density": 0.182,
+          "illumination_lux": 9414.0,
+          "bbox_area_px": 1335.0,
+          "radar_rcs_db": 2.38,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 96.2,
+          "rel_velocity_kmh": -19.5,
+          "fog_density": 0.588,
+          "illumination_lux": 5190.0,
+          "bbox_area_px": 751.0,
+          "radar_rcs_db": 0.13,
+          "ttc_seconds": 17.76,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 19.8,
+          "rel_velocity_kmh": -26.2,
+          "fog_density": 0.343,
+          "illumination_lux": 10230.0,
+          "bbox_area_px": 4538.0,
+          "radar_rcs_db": 17.17,
+          "ttc_seconds": 2.72,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 24.9,
+          "rel_velocity_kmh": -44.2,
+          "fog_density": 0.471,
+          "illumination_lux": 13564.0,
+          "bbox_area_px": 3632.0,
+          "radar_rcs_db": 3.52,
+          "ttc_seconds": 2.03,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 22.6,
+          "rel_velocity_kmh": -35.3,
+          "fog_density": 0.862,
+          "illumination_lux": 15181.0,
+          "bbox_area_px": 3394.0,
+          "radar_rcs_db": -10.53,
+          "ttc_seconds": 2.3,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 45.9,
+          "rel_velocity_kmh": -37.9,
+          "fog_density": 0.116,
+          "illumination_lux": 1022.0,
+          "bbox_area_px": 1743.0,
+          "radar_rcs_db": 15.69,
+          "ttc_seconds": 4.36,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 66.0,
+          "rel_velocity_kmh": -14.8,
+          "fog_density": 0.533,
+          "illumination_lux": 15520.0,
+          "bbox_area_px": 2443.0,
+          "radar_rcs_db": 8.69,
+          "ttc_seconds": 16.05,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 22.1,
+          "rel_velocity_kmh": -19.9,
+          "fog_density": 0.101,
+          "illumination_lux": 10542.0,
+          "bbox_area_px": 4468.0,
+          "radar_rcs_db": -8.49,
+          "ttc_seconds": 4.0,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 86.4,
+          "rel_velocity_kmh": -26.4,
+          "fog_density": 0.391,
+          "illumination_lux": 4436.0,
+          "bbox_area_px": 525.0,
+          "radar_rcs_db": 12.93,
+          "ttc_seconds": 11.78,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 89.0,
+          "rel_velocity_kmh": -25.6,
+          "fog_density": 0.342,
+          "illumination_lux": 2424.0,
+          "bbox_area_px": 1188.0,
+          "radar_rcs_db": 7.81,
+          "ttc_seconds": 12.52,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 28.7,
+          "rel_velocity_kmh": -38.9,
+          "fog_density": 0.136,
+          "illumination_lux": 5398.0,
+          "bbox_area_px": 2639.0,
+          "radar_rcs_db": 15.71,
+          "ttc_seconds": 2.66,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 35.6,
+          "rel_velocity_kmh": -17.4,
+          "fog_density": 0.429,
+          "illumination_lux": 8966.0,
+          "bbox_area_px": 2692.0,
+          "radar_rcs_db": -11.91,
+          "ttc_seconds": 7.37,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 49.1,
+          "rel_velocity_kmh": -23.0,
+          "fog_density": 0.157,
+          "illumination_lux": 8612.0,
+          "bbox_area_px": 1554.0,
+          "radar_rcs_db": 18.37,
+          "ttc_seconds": 7.69,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 46.8,
+          "rel_velocity_kmh": -31.0,
+          "fog_density": 0.142,
+          "illumination_lux": 12953.0,
+          "bbox_area_px": 2647.0,
+          "radar_rcs_db": 12.57,
+          "ttc_seconds": 5.43,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 61.6,
+          "rel_velocity_kmh": -54.5,
+          "fog_density": 0.302,
+          "illumination_lux": 12155.0,
+          "bbox_area_px": 1873.0,
+          "radar_rcs_db": -11.08,
+          "ttc_seconds": 4.07,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 86.4,
+          "rel_velocity_kmh": -56.9,
+          "fog_density": 0.107,
+          "illumination_lux": 8757.0,
+          "bbox_area_px": 1098.0,
+          "radar_rcs_db": 2.0,
+          "ttc_seconds": 5.47,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 13.9,
+          "rel_velocity_kmh": -43.3,
+          "fog_density": 0.281,
+          "illumination_lux": 7414.0,
+          "bbox_area_px": 7041.0,
+          "radar_rcs_db": -5.51,
+          "ttc_seconds": 1.16,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 80.7,
+          "rel_velocity_kmh": -28.9,
+          "fog_density": 0.447,
+          "illumination_lux": 16678.0,
+          "bbox_area_px": 1338.0,
+          "radar_rcs_db": 23.02,
+          "ttc_seconds": 10.05,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 80.0,
+          "rel_velocity_kmh": -34.6,
+          "fog_density": 0.32,
+          "illumination_lux": 5832.0,
+          "bbox_area_px": 1092.0,
+          "radar_rcs_db": -10.54,
+          "ttc_seconds": 8.32,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 91.1,
+          "rel_velocity_kmh": -22.1,
+          "fog_density": 0.477,
+          "illumination_lux": 12584.0,
+          "bbox_area_px": 1085.0,
+          "radar_rcs_db": -0.42,
+          "ttc_seconds": 14.84,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 57.5,
+          "rel_velocity_kmh": -10.0,
+          "fog_density": 0.481,
+          "illumination_lux": 2521.0,
+          "bbox_area_px": 381.0,
+          "radar_rcs_db": 4.42,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 31.6,
+          "rel_velocity_kmh": 7.3,
+          "fog_density": 0.723,
+          "illumination_lux": 2155.0,
+          "bbox_area_px": 2778.0,
+          "radar_rcs_db": 16.53,
+          "ttc_seconds": 15.58,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 76.7,
+          "rel_velocity_kmh": -49.3,
+          "fog_density": 0.19,
+          "illumination_lux": 12590.0,
+          "bbox_area_px": 864.0,
+          "radar_rcs_db": -7.26,
+          "ttc_seconds": 5.6,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 98.7,
+          "rel_velocity_kmh": -20.6,
+          "fog_density": 0.089,
+          "illumination_lux": 17398.0,
+          "bbox_area_px": 1029.0,
+          "radar_rcs_db": 22.41,
+          "ttc_seconds": 17.25,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 101.6,
+          "rel_velocity_kmh": -18.9,
+          "fog_density": 0.29,
+          "illumination_lux": 11307.0,
+          "bbox_area_px": 927.0,
+          "radar_rcs_db": 21.39,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 35.9,
+          "rel_velocity_kmh": -32.0,
+          "fog_density": 0.394,
+          "illumination_lux": 15092.0,
+          "bbox_area_px": 2743.0,
+          "radar_rcs_db": 19.41,
+          "ttc_seconds": 4.04,
+          "hazard_class": "WARN"
+        }
+      ],
+      "created_at": "2026-12-14T14:21:11.269560+00:00"
+    },
+    {
+      "id": "DS-DEFD68BA",
+      "name": "Indian Highway LiDAR-RGB Fusion (210 detections)",
+      "source": "benchmark:roadguard_lidar_objects_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 20,
+      "numeric_columns": [
+        "distance_m",
+        "rel_velocity_kmh",
+        "fog_density",
+        "illumination_lux",
+        "bbox_area_px",
+        "radar_rcs_db",
+        "ttc_seconds"
+      ],
+      "all_columns": [
+        "distance_m",
+        "rel_velocity_kmh",
+        "fog_density",
+        "illumination_lux",
+        "bbox_area_px",
+        "radar_rcs_db",
+        "ttc_seconds",
+        "hazard_class"
+      ],
+      "recommended_target": "hazard_class",
+      "column_profiles": [
+        {
+          "name": "distance_m",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 185,
+          "min": 5.7,
+          "q25": 31.15,
+          "median": 53.75,
+          "mean": 55.901,
+          "q75": 79.9,
+          "max": 109.8,
+          "std": 29.406,
+          "skew": 0.137,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "5.7-18.7",
+              "count": 25
+            },
+            {
+              "bin": "18.7-31.7",
+              "count": 30
+            },
+            {
+              "bin": "31.7-44.7",
+              "count": 29
+            },
+            {
+              "bin": "44.7-57.8",
+              "count": 30
+            },
+            {
+              "bin": "57.8-70.8",
+              "count": 27
+            },
+            {
+              "bin": "70.8-83.8",
+              "count": 24
+            },
+            {
+              "bin": "83.8-96.8",
+              "count": 20
+            },
+            {
+              "bin": "96.8-109.8",
+              "count": 25
+            }
+          ]
+        },
+        {
+          "name": "rel_velocity_kmh",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 183,
+          "min": -59.4,
+          "q25": -37.475,
+          "median": -26.4,
+          "mean": -24.503,
+          "q75": -12.5,
+          "max": 22.7,
+          "std": 17.472,
+          "skew": 0.359,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "-59.4--49.1",
+              "count": 18
+            },
+            {
+              "bin": "-49.1--38.9",
+              "count": 25
+            },
+            {
+              "bin": "-38.9--28.6",
+              "count": 49
+            },
+            {
+              "bin": "-28.6--18.4",
+              "count": 46
+            },
+            {
+              "bin": "-18.4--8.1",
+              "count": 36
+            },
+            {
+              "bin": "-8.1-2.2",
+              "count": 20
+            },
+            {
+              "bin": "2.2-12.4",
+              "count": 10
+            },
+            {
+              "bin": "12.4-22.7",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "name": "fog_density",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 182,
+          "min": 0.015,
+          "q25": 0.136,
+          "median": 0.278,
+          "mean": 0.311,
+          "q75": 0.439,
+          "max": 0.863,
+          "std": 0.196,
+          "skew": 0.649,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 42
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 42
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 39
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 34
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 25
+            },
+            {
+              "bin": "0.5-0.7",
+              "count": 14
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 9
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "name": "illumination_lux",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 207,
+          "min": 92.0,
+          "q25": 4377.75,
+          "median": 9037.0,
+          "mean": 8990.267,
+          "q75": 13549.25,
+          "max": 17935.0,
+          "std": 5254.35,
+          "skew": 0.012,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "92.0-2322.4",
+              "count": 27
+            },
+            {
+              "bin": "2322.4-4552.8",
+              "count": 28
+            },
+            {
+              "bin": "4552.8-6783.1",
+              "count": 29
+            },
+            {
+              "bin": "6783.1-9013.5",
+              "count": 19
+            },
+            {
+              "bin": "9013.5-11243.9",
+              "count": 26
+            },
+            {
+              "bin": "11243.9-13474.2",
+              "count": 27
+            },
+            {
+              "bin": "13474.2-15704.6",
+              "count": 29
+            },
+            {
+              "bin": "15704.6-17935.0",
+              "count": 25
+            }
+          ]
+        },
+        {
+          "name": "bbox_area_px",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 206,
+          "min": 180.0,
+          "q25": 1083.25,
+          "median": 1794.5,
+          "mean": 2697.2,
+          "q75": 3013.5,
+          "max": 16604.0,
+          "std": 2818.643,
+          "skew": 2.8,
+          "outliers": 20,
+          "histogram": [
+            {
+              "bin": "180.0-2233.0",
+              "count": 125
+            },
+            {
+              "bin": "2233.0-4286.0",
+              "count": 56
+            },
+            {
+              "bin": "4286.0-6339.0",
+              "count": 10
+            },
+            {
+              "bin": "6339.0-8392.0",
+              "count": 9
+            },
+            {
+              "bin": "8392.0-10445.0",
+              "count": 2
+            },
+            {
+              "bin": "10445.0-12498.0",
+              "count": 1
+            },
+            {
+              "bin": "12498.0-14551.0",
+              "count": 4
+            },
+            {
+              "bin": "14551.0-16604.0",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "radar_rcs_db",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 206,
+          "min": -11.91,
+          "q25": -3.723,
+          "median": 5.49,
+          "mean": 6.139,
+          "q75": 16.018,
+          "max": 23.47,
+          "std": 10.941,
+          "skew": 0.023,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "-11.9--7.5",
+              "count": 28
+            },
+            {
+              "bin": "-7.5--3.1",
+              "count": 26
+            },
+            {
+              "bin": "-3.1-1.4",
+              "count": 26
+            },
+            {
+              "bin": "1.4-5.8",
+              "count": 27
+            },
+            {
+              "bin": "5.8-10.2",
+              "count": 18
+            },
+            {
+              "bin": "10.2-14.6",
+              "count": 23
+            },
+            {
+              "bin": "14.6-19.0",
+              "count": 26
+            },
+            {
+              "bin": "19.0-23.5",
+              "count": 36
+            }
+          ]
+        },
+        {
+          "name": "ttc_seconds",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 166,
+          "min": 0.48,
+          "q25": 4.205,
+          "median": 8.03,
+          "mean": 8.947,
+          "q75": 13.713,
+          "max": 18.0,
+          "std": 5.646,
+          "skew": 0.41,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.5-2.7",
+              "count": 27
+            },
+            {
+              "bin": "2.7-4.9",
+              "count": 42
+            },
+            {
+              "bin": "4.9-7.1",
+              "count": 23
+            },
+            {
+              "bin": "7.1-9.2",
+              "count": 29
+            },
+            {
+              "bin": "9.2-11.4",
+              "count": 27
+            },
+            {
+              "bin": "11.4-13.6",
+              "count": 9
+            },
+            {
+              "bin": "13.6-15.8",
+              "count": 9
+            },
+            {
+              "bin": "15.8-18.0",
+              "count": 44
+            }
+          ]
+        },
+        {
+          "name": "hazard_class",
+          "kind": "categorical",
+          "dtype": "str",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 3,
+          "top_values": [
+            {
+              "label": "SAFE",
+              "count": 125
+            },
+            {
+              "label": "WARN",
+              "count": 62
+            },
+            {
+              "label": "CRITICAL",
+              "count": 23
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "distance_m",
+          "rel_velocity_kmh",
+          "fog_density",
+          "illumination_lux",
+          "bbox_area_px",
+          "radar_rcs_db",
+          "ttc_seconds"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.001,
+            -0.014,
+            -0.065,
+            -0.715,
+            -0.066,
+            0.616
+          ],
+          [
+            0.001,
+            1.0,
+            0.091,
+            -0.057,
+            -0.004,
+            0.005,
+            0.642
+          ],
+          [
+            -0.014,
+            0.091,
+            1.0,
+            0.058,
+            -0.018,
+            -0.013,
+            0.097
+          ],
+          [
+            -0.065,
+            -0.057,
+            0.058,
+            1.0,
+            0.142,
+            0.051,
+            -0.091
+          ],
+          [
+            -0.715,
+            -0.004,
+            -0.018,
+            0.142,
+            1.0,
+            -0.001,
+            -0.507
+          ],
+          [
+            -0.066,
+            0.005,
+            -0.013,
+            0.051,
+            -0.001,
+            1.0,
+            -0.036
+          ],
+          [
+            0.616,
+            0.642,
+            0.097,
+            -0.091,
+            -0.507,
+            -0.036,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "distance_m": 14.0,
+          "rel_velocity_kmh": -55.2,
+          "fog_density": 0.03,
+          "illumination_lux": 5181.0,
+          "bbox_area_px": 6842.0,
+          "radar_rcs_db": 20.09,
+          "ttc_seconds": 0.91,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 109.1,
+          "rel_velocity_kmh": -41.1,
+          "fog_density": 0.463,
+          "illumination_lux": 10754.0,
+          "bbox_area_px": 849.0,
+          "radar_rcs_db": 1.29,
+          "ttc_seconds": 9.56,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 29.1,
+          "rel_velocity_kmh": -21.6,
+          "fog_density": 0.132,
+          "illumination_lux": 4714.0,
+          "bbox_area_px": 2809.0,
+          "radar_rcs_db": 2.56,
+          "ttc_seconds": 4.85,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 67.4,
+          "rel_velocity_kmh": -53.0,
+          "fog_density": 0.265,
+          "illumination_lux": 8429.0,
+          "bbox_area_px": 2199.0,
+          "radar_rcs_db": 18.13,
+          "ttc_seconds": 4.58,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 49.9,
+          "rel_velocity_kmh": -16.7,
+          "fog_density": 0.358,
+          "illumination_lux": 3227.0,
+          "bbox_area_px": 1278.0,
+          "radar_rcs_db": 15.3,
+          "ttc_seconds": 10.76,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 42.3,
+          "rel_velocity_kmh": 4.5,
+          "fog_density": 0.379,
+          "illumination_lux": 6762.0,
+          "bbox_area_px": 2647.0,
+          "radar_rcs_db": 4.07,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 106.9,
+          "rel_velocity_kmh": 17.2,
+          "fog_density": 0.05,
+          "illumination_lux": 13631.0,
+          "bbox_area_px": 180.0,
+          "radar_rcs_db": -4.63,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 82.5,
+          "rel_velocity_kmh": -11.2,
+          "fog_density": 0.68,
+          "illumination_lux": 9623.0,
+          "bbox_area_px": 968.0,
+          "radar_rcs_db": 20.89,
+          "ttc_seconds": 18.0,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 42.1,
+          "rel_velocity_kmh": -31.3,
+          "fog_density": 0.529,
+          "illumination_lux": 15120.0,
+          "bbox_area_px": 1579.0,
+          "radar_rcs_db": 12.98,
+          "ttc_seconds": 4.84,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 99.5,
+          "rel_velocity_kmh": -32.4,
+          "fog_density": 0.151,
+          "illumination_lux": 14543.0,
+          "bbox_area_px": 940.0,
+          "radar_rcs_db": 1.46,
+          "ttc_seconds": 11.06,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 31.0,
+          "rel_velocity_kmh": 21.4,
+          "fog_density": 0.367,
+          "illumination_lux": 11642.0,
+          "bbox_area_px": 3192.0,
+          "radar_rcs_db": -9.39,
+          "ttc_seconds": 5.21,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 108.8,
+          "rel_velocity_kmh": -7.0,
+          "fog_density": 0.256,
+          "illumination_lux": 1858.0,
+          "bbox_area_px": 1317.0,
+          "radar_rcs_db": 22.69,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 91.3,
+          "rel_velocity_kmh": -41.5,
+          "fog_density": 0.435,
+          "illumination_lux": 10869.0,
+          "bbox_area_px": 1084.0,
+          "radar_rcs_db": 6.29,
+          "ttc_seconds": 7.92,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 34.4,
+          "rel_velocity_kmh": -50.3,
+          "fog_density": 0.529,
+          "illumination_lux": 12692.0,
+          "bbox_area_px": 2689.0,
+          "radar_rcs_db": -10.38,
+          "ttc_seconds": 2.46,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 67.8,
+          "rel_velocity_kmh": -4.7,
+          "fog_density": 0.182,
+          "illumination_lux": 9414.0,
+          "bbox_area_px": 1335.0,
+          "radar_rcs_db": 2.38,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 96.2,
+          "rel_velocity_kmh": -19.5,
+          "fog_density": 0.588,
+          "illumination_lux": 5190.0,
+          "bbox_area_px": 751.0,
+          "radar_rcs_db": 0.13,
+          "ttc_seconds": 17.76,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 19.8,
+          "rel_velocity_kmh": -26.2,
+          "fog_density": 0.343,
+          "illumination_lux": 10230.0,
+          "bbox_area_px": 4538.0,
+          "radar_rcs_db": 17.17,
+          "ttc_seconds": 2.72,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 24.9,
+          "rel_velocity_kmh": -44.2,
+          "fog_density": 0.471,
+          "illumination_lux": 13564.0,
+          "bbox_area_px": 3632.0,
+          "radar_rcs_db": 3.52,
+          "ttc_seconds": 2.03,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 22.6,
+          "rel_velocity_kmh": -35.3,
+          "fog_density": 0.862,
+          "illumination_lux": 15181.0,
+          "bbox_area_px": 3394.0,
+          "radar_rcs_db": -10.53,
+          "ttc_seconds": 2.3,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 45.9,
+          "rel_velocity_kmh": -37.9,
+          "fog_density": 0.116,
+          "illumination_lux": 1022.0,
+          "bbox_area_px": 1743.0,
+          "radar_rcs_db": 15.69,
+          "ttc_seconds": 4.36,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 66.0,
+          "rel_velocity_kmh": -14.8,
+          "fog_density": 0.533,
+          "illumination_lux": 15520.0,
+          "bbox_area_px": 2443.0,
+          "radar_rcs_db": 8.69,
+          "ttc_seconds": 16.05,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 22.1,
+          "rel_velocity_kmh": -19.9,
+          "fog_density": 0.101,
+          "illumination_lux": 10542.0,
+          "bbox_area_px": 4468.0,
+          "radar_rcs_db": -8.49,
+          "ttc_seconds": 4.0,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 86.4,
+          "rel_velocity_kmh": -26.4,
+          "fog_density": 0.391,
+          "illumination_lux": 4436.0,
+          "bbox_area_px": 525.0,
+          "radar_rcs_db": 12.93,
+          "ttc_seconds": 11.78,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 89.0,
+          "rel_velocity_kmh": -25.6,
+          "fog_density": 0.342,
+          "illumination_lux": 2424.0,
+          "bbox_area_px": 1188.0,
+          "radar_rcs_db": 7.81,
+          "ttc_seconds": 12.52,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 28.7,
+          "rel_velocity_kmh": -38.9,
+          "fog_density": 0.136,
+          "illumination_lux": 5398.0,
+          "bbox_area_px": 2639.0,
+          "radar_rcs_db": 15.71,
+          "ttc_seconds": 2.66,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 35.6,
+          "rel_velocity_kmh": -17.4,
+          "fog_density": 0.429,
+          "illumination_lux": 8966.0,
+          "bbox_area_px": 2692.0,
+          "radar_rcs_db": -11.91,
+          "ttc_seconds": 7.37,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 49.1,
+          "rel_velocity_kmh": -23.0,
+          "fog_density": 0.157,
+          "illumination_lux": 8612.0,
+          "bbox_area_px": 1554.0,
+          "radar_rcs_db": 18.37,
+          "ttc_seconds": 7.69,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 46.8,
+          "rel_velocity_kmh": -31.0,
+          "fog_density": 0.142,
+          "illumination_lux": 12953.0,
+          "bbox_area_px": 2647.0,
+          "radar_rcs_db": 12.57,
+          "ttc_seconds": 5.43,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 61.6,
+          "rel_velocity_kmh": -54.5,
+          "fog_density": 0.302,
+          "illumination_lux": 12155.0,
+          "bbox_area_px": 1873.0,
+          "radar_rcs_db": -11.08,
+          "ttc_seconds": 4.07,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 86.4,
+          "rel_velocity_kmh": -56.9,
+          "fog_density": 0.107,
+          "illumination_lux": 8757.0,
+          "bbox_area_px": 1098.0,
+          "radar_rcs_db": 2.0,
+          "ttc_seconds": 5.47,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 13.9,
+          "rel_velocity_kmh": -43.3,
+          "fog_density": 0.281,
+          "illumination_lux": 7414.0,
+          "bbox_area_px": 7041.0,
+          "radar_rcs_db": -5.51,
+          "ttc_seconds": 1.16,
+          "hazard_class": "CRITICAL"
+        },
+        {
+          "distance_m": 80.7,
+          "rel_velocity_kmh": -28.9,
+          "fog_density": 0.447,
+          "illumination_lux": 16678.0,
+          "bbox_area_px": 1338.0,
+          "radar_rcs_db": 23.02,
+          "ttc_seconds": 10.05,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 80.0,
+          "rel_velocity_kmh": -34.6,
+          "fog_density": 0.32,
+          "illumination_lux": 5832.0,
+          "bbox_area_px": 1092.0,
+          "radar_rcs_db": -10.54,
+          "ttc_seconds": 8.32,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 91.1,
+          "rel_velocity_kmh": -22.1,
+          "fog_density": 0.477,
+          "illumination_lux": 12584.0,
+          "bbox_area_px": 1085.0,
+          "radar_rcs_db": -0.42,
+          "ttc_seconds": 14.84,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 57.5,
+          "rel_velocity_kmh": -10.0,
+          "fog_density": 0.481,
+          "illumination_lux": 2521.0,
+          "bbox_area_px": 381.0,
+          "radar_rcs_db": 4.42,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 31.6,
+          "rel_velocity_kmh": 7.3,
+          "fog_density": 0.723,
+          "illumination_lux": 2155.0,
+          "bbox_area_px": 2778.0,
+          "radar_rcs_db": 16.53,
+          "ttc_seconds": 15.58,
+          "hazard_class": "WARN"
+        },
+        {
+          "distance_m": 76.7,
+          "rel_velocity_kmh": -49.3,
+          "fog_density": 0.19,
+          "illumination_lux": 12590.0,
+          "bbox_area_px": 864.0,
+          "radar_rcs_db": -7.26,
+          "ttc_seconds": 5.6,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 98.7,
+          "rel_velocity_kmh": -20.6,
+          "fog_density": 0.089,
+          "illumination_lux": 17398.0,
+          "bbox_area_px": 1029.0,
+          "radar_rcs_db": 22.41,
+          "ttc_seconds": 17.25,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 101.6,
+          "rel_velocity_kmh": -18.9,
+          "fog_density": 0.29,
+          "illumination_lux": 11307.0,
+          "bbox_area_px": 927.0,
+          "radar_rcs_db": 21.39,
+          "ttc_seconds": 18.0,
+          "hazard_class": "SAFE"
+        },
+        {
+          "distance_m": 35.9,
+          "rel_velocity_kmh": -32.0,
+          "fog_density": 0.394,
+          "illumination_lux": 15092.0,
+          "bbox_area_px": 2743.0,
+          "radar_rcs_db": 19.41,
+          "ttc_seconds": 4.04,
+          "hazard_class": "WARN"
+        }
+      ],
+      "created_at": "2026-12-14T14:21:11.268812+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-BC88AF",
+      "dataset_id": "DS-DA52ECF6",
+      "rows_scored": 60,
+      "anomaly_count": 1,
+      "created_at": "2026-12-14T14:21:33.347032+00:00"
+    }
+  ]
+}

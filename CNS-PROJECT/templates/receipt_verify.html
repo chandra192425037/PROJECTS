@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Ballot Receipt in Audit Chain{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-8">
+
+        <!-- Search Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4 text-center">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-2 mb-2" style="background: rgba(6, 182, 212, 0.12); border: 2px solid var(--accent-cyan); width: 60px; height: 60px;">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 40px; height: 40px;">
+            </div>
+            <h1 class="h3 fw-bold text-dark mb-2">Public Voter Receipt Verification</h1>
+            <p class="text-secondary small mb-3" style="max-width: 600px; margin: 0 auto;">
+                Module 5: Enter your unique 64-character SHA-256 ballot receipt hash to verify that your ballot has been accepted and committed into the official immutable audit hash chain.
+            </p>
+
+            <form method="POST" action="{{ url_for('public.verify_receipt') }}" class="mt-2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="input-group input-group-lg shadow-sm">
+                    <span class="input-group-text bg-light border-secondary text-primary font-mono"><i class="bi bi-hash"></i></span>
+                    <input type="text" class="form-control form-control-cyber font-mono fs-6" name="receipt_hash" value="{{ searched_hash }}" placeholder="Paste 64-character SHA-256 Receipt Hash here..." required autofocus>
+                    <button type="submit" class="btn btn-cyber-cyan px-4">
+                        <i class="bi bi-search me-1"></i> Verify Hash
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Verification Results Container -->
+        {% if result %}
+            {% if result.success %}
+                <div class="card card-cyber card-cyber-glow p-4 mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-check-circle-fill text-success fs-2 me-3"></i>
+                        <div>
+                            <h4 class="h5 text-success fw-bold mb-0">Cryptographic Verification Succeeded</h4>
+                            <small class="text-muted">Ballot receipt hash was successfully located and matched in the immutable ledger.</small>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Ballot UUID</label>
+                                <span class="font-mono text-cyan fw-bold">{{ result.details.ballot_uuid }}</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Election Title</label>
+                                <span class="text-light fw-bold">{{ result.details.election_title }}</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Accepted Status</label>
+                                <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-check-circle me-1"></i> ACCEPTED</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Digital Signature Verified</label>
+                                <span class="badge bg-dark border border-secondary text-cyan"><i class="bi bi-pen me-1"></i> RSA-PSS Valid</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Audit Chain Block ID</label>
+                                <span class="font-mono text-light">Block #{{ result.details.audit_chain_block_id or 'N/A' }}</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small d-block">Audit Event Type</label>
+                                <span class="font-mono text-secondary small">{{ result.details.audit_event_type }}</span>
+                            </div>
+                            <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
+                                <label class="text-muted small d-block">Current Linked Block Hash</label>
+                                <span class="hash-pill font-mono">{{ result.details.audit_current_hash }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-dark border-secondary p-2 small text-muted mb-0">
+                        <i class="bi bi-shield-lock-fill text-cyan me-1"></i> <strong>Voter Privacy Assured:</strong> This verification confirms that your vote is cryptographically accepted in the tally, while your specific candidate choice remains completely secret and protected by RSA-OAEP encryption.
+                    </div>
+                </div>
+            {% else %}
+                <div class="card card-cyber p-4 mb-4 border-danger">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-x-circle-fill text-danger fs-2 me-3"></i>
+                        <div>
+                            <h4 class="h5 text-danger fw-bold mb-1">Receipt Hash Not Verified</h4>
+                            <p class="text-secondary small mb-0">{{ result.message }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <!-- Instructions Box -->
+        <div class="card card-cyber p-4">
+            <h5 class="h6 text-light mb-2"><i class="bi bi-info-circle text-cyan me-2"></i> How Receipt Verification Works:</h5>
+            <ol class="small text-secondary mb-0 ps-3">
+                <li class="mb-1">When you cast a ballot, the server computes a deterministic SHA-256 receipt hash over the encrypted payload and timestamp.</li>
+                <li class="mb-1">That exact hash is permanently etched into block <code>i</code> of the SHA-256 audit hash chain.</li>
+                <li>You can paste your receipt hash here at any time to verify that your ballot was not dropped, altered, or omitted from the election audit.</li>
+            </ol>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

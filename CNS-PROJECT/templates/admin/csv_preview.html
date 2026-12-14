@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}CSV Voter Roll Preview & Confirmation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Header -->
+        <div class="card card-cyber p-4 mb-4">
+            <span class="badge bg-dark border border-secondary text-cyan font-mono px-3 py-1 mb-2 align-self-start">MODULE 1: ELECTORAL ROLL STAGING</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">CSV Voter Roll Preview & Confirmation</h1>
+                    <p class="text-secondary small mb-0">
+                        Review parsed voter records from <code class="text-cyan">{{ staged.filename }}</code> before committing them to the official database.
+                    </p>
+                </div>
+                <div class="d-flex gap-2">
+                    <form method="POST" action="{{ url_for('admin.cancel_voters_import') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-x-circle me-1"></i> Cancel Import
+                        </button>
+                    </form>
+                    {% if staged.valid_count > 0 %}
+                    <form method="POST" action="{{ url_for('admin.confirm_voters_import') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-cyber-cyan btn-sm">
+                            <i class="bi bi-check2-circle me-1"></i> Confirm & Commit Import ({{ staged.valid_count }} Records)
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card card-cyber p-3 text-center">
+                    <div class="text-secondary small text-uppercase">Total Rows Evaluated</div>
+                    <div class="h3 font-mono fw-bold text-light mb-0">{{ staged.total_rows }}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-cyber p-3 text-center border-success">
+                    <div class="text-secondary small text-uppercase">Valid Pre-Approved Records</div>
+                    <div class="h3 font-mono fw-bold text-success mb-0">{{ staged.valid_count }}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-cyber p-3 text-center border-danger">
+                    <div class="text-secondary small text-uppercase">Rejected / Format Errors</div>
+                    <div class="h3 font-mono fw-bold text-danger mb-0">{{ staged.error_count }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Notice -->
+        {% if staged.valid_count > 0 %}
+        <div class="alert alert-cyber-info d-flex justify-content-between align-items-center mb-4 p-3" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-shield-check text-cyan fs-3 me-3"></i>
+                <div>
+                    <strong class="text-cyan">Ready for Commitment:</strong>
+                    <span class="text-secondary small d-block">
+                        {{ staged.valid_count }} record(s) passed strict format, minimum age (&ge;18), and database uniqueness checks. Click below to execute an atomic database transaction.
+                    </span>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.confirm_voters_import') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-cyber-cyan btn-sm flex-shrink-0">
+                    <i class="bi bi-database-add me-1"></i> Commit to Electoral Roll
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <div class="alert alert-danger mb-4 p-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            No valid records were found in this file. Please inspect the rejected lines below, correct the CSV, and re-upload.
+        </div>
+        {% endif %}
+
+        <!-- Navigation Tabs between Valid Records and Invalid Records -->
+        <ul class="nav nav-tabs nav-tabs-cyber mb-4" id="previewTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="valid-tab" data-bs-toggle="tab" data-bs-target="#valid-pane" type="button" role="tab">
+                    <i class="bi bi-check-circle me-1"></i> Valid Records Ready to Commit ({{ staged.valid_count }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link text-danger" id="invalid-tab" data-bs-toggle="tab" data-bs-target="#invalid-pane" type="button" role="tab">
+                    <i class="bi bi-exclamation-octagon me-1"></i> Rejected Rows ({{ staged.error_count }})
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="previewTabsContent">
+
+            <!-- Valid Records Table -->
+            <div class="tab-pane fade show active" id="valid-pane" role="tabpanel">
+                <div class="card card-cyber">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-cyber align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">CSV Row</th>
+                                        <th>Voter ID</th>
+                                        <th>Full Legal Name</th>
+                                        <th>Date of Birth</th>
+                                        <th>Authorized Email</th>
+                                        <th>Phone Number</th>
+                                        <th class="text-end">Validation Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for r in staged.valid_records %}
+                                    <tr>
+                                        <td class="font-mono text-muted">#{{ r.row }}</td>
+                                        <td class="font-mono text-cyan fw-bold">{{ r.voter_id }}</td>
+                                        <td class="text-light fw-bold">{{ r.full_name }}</td>
+                                        <td class="font-mono small text-secondary">{{ r.dob }}</td>
+                                        <td class="small text-light">{{ r.email }}</td>
+                                        <td class="font-mono small text-muted">{{ r.phone }}</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-success-subtle text-success border border-success">
+                                                <i class="bi bi-check-lg"></i> Validated
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">No valid voter records found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rejected Rows Table -->
+            <div class="tab-pane fade" id="invalid-pane" role="tabpanel">
+                <div class="card card-cyber border-danger">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-cyber align-middle mb-0 font-mono small">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 90px;">CSV Line</th>
+                                        <th style="width: 140px;">Voter ID</th>
+                                        <th>Rejection Reason & Error Explanation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for err in staged.invalid_records %}
+                                    <tr>
+                                        <td class="text-warning">Line {{ err.row }}</td>
+                                        <td class="text-cyan fw-bold">{{ err.voter_id }}</td>
+                                        <td class="text-danger">{{ err.error }}</td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-4 text-success font-sans">
+                                            <i class="bi bi-patch-check fs-5 me-1"></i> Perfect validation! No errors detected in this CSV file.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <a href="{{ url_for('admin.voters') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Back to Voter Roll Management
+            </a>
+            {% if staged.valid_count > 0 %}
+            <form method="POST" action="{{ url_for('admin.confirm_voters_import') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-cyber-cyan btn-sm">
+                    <i class="bi bi-check2-circle me-1"></i> Confirm & Commit Import
+                </button>
+            </form>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

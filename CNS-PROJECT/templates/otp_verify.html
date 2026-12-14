@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Voter Email OTP Verification - Secure Voting System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6 col-xl-5">
+
+        <div class="card card-cyber card-cyber-glow p-4 p-md-5 my-4 text-center position-relative overflow-hidden">
+            <div class="watermark-seal">
+                <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal Watermark">
+            </div>
+
+            <div class="mb-4 position-relative">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-2 mb-2" style="background: rgba(6, 182, 212, 0.12); border: 2px solid var(--accent-cyan); box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);">
+                    <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Seal" style="width: 48px; height: 48px;">
+                </div>
+                <div>
+                    <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 d-inline-block">OFFICIAL VOTER ACCREDITATION</span>
+                </div>
+                <h2 class="h3 fw-bold mt-1 text-dark">Email OTP Verification</h2>
+                <p class="text-secondary small mb-1">Module 1: Real-Time Two-Factor Voter Identity Authentication</p>
+            </div>
+
+            <div class="alert alert-light border border-secondary border-opacity-25 py-2 px-3 mb-4 text-start small" style="background: #f8fafc;">
+                <div class="d-flex align-items-center mb-1">
+                    <i class="bi bi-envelope-check text-cyan me-2 fs-5"></i>
+                    <div>
+                        <span class="text-secondary">Dispatched to pre-approved address:</span><br>
+                        <strong class="text-dark font-mono">{{ masked_email or 'your registered email' }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            {% if dev_otp and dev_otp_mode %}
+                <div class="dev-otp-banner mb-4 text-start">
+                    <div class="fw-bold text-warning small"><i class="bi bi-cpu me-1"></i> SIMULATED DISPATCH (DEV FALLBACK):</div>
+                    <div class="d-flex align-items-center justify-content-between mt-1">
+                        <span class="fs-4 font-mono fw-bold text-dark letter-spacing-2">{{ dev_otp }}</span>
+                        <button type="button" class="btn btn-sm btn-outline-warning copy-trigger" data-copy-text="{{ dev_otp }}">
+                            <i class="bi bi-clipboard"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Visual Countdown Timer -->
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 rounded mb-3" style="background: #f8fafc; border: 1px solid var(--border-color);">
+                <span class="small text-secondary"><i class="bi bi-clock-history me-1"></i> Code Validity:</span>
+                <span id="expiryTimer" class="font-mono fw-bold text-cyan">05:00</span>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.verify_otp') }}" id="otpForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-4 text-start">
+                    <label class="form-label text-center d-block small text-secondary fw-semibold" for="otp_code">
+                        ENTER 6-DIGIT VERIFICATION CODE
+                    </label>
+                    <input type="text"
+                           inputmode="numeric"
+                           pattern="[0-9]{6}"
+                           maxlength="6"
+                           class="form-control form-control-cyber font-mono text-center fs-2 fw-bold letter-spacing-3"
+                           id="otp_code"
+                           name="otp_code"
+                           placeholder="000000"
+                           autocomplete="one-time-code"
+                           required
+                           autofocus>
+                    <div class="d-flex justify-content-between text-muted small mt-2">
+                        <span><i class="bi bi-shield-check me-1"></i> SHA-256 Hashed at Rest</span>
+                        <span>Max 5 attempts</span>
+                    </div>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-cyber-cyan btn-lg fw-semibold" id="submitBtn">
+                        <i class="bi bi-key-fill me-1"></i> Verify OTP & Issue RSA Keys
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resend Section with Cooldown Timer -->
+            <div class="pt-3 border-top border-secondary border-opacity-25 mt-2">
+                <form method="POST" action="{{ url_for('auth.resend_otp') }}" id="resendForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <p class="small text-secondary mb-2">Did not receive the verification code in your inbox or spam?</p>
+                    <button type="submit" id="resendBtn" class="btn btn-outline-secondary btn-sm px-3" {% if cooldown_remaining and cooldown_remaining > 0 %}disabled{% endif %}>
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                        <span id="resendBtnText">
+                            {% if cooldown_remaining and cooldown_remaining > 0 %}
+                                Resend OTP ({{ cooldown_remaining }}s)
+                            {% else %}
+                                Resend New Verification Code
+                            {% endif %}
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-4 pt-2 text-muted small">
+                <i class="bi bi-lock me-1"></i> The 6-digit code expires in 5 minutes. Never share this code with anyone.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Expiry Countdown (5 minutes total)
+    let remainingSeconds = parseInt("{{ expires_in_seconds|default(300) }}", 10);
+    const expiryTimerEl = document.getElementById('expiryTimer');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateExpiryDisplay() {
+        if (remainingSeconds <= 0) {
+            expiryTimerEl.textContent = "Expired";
+            expiryTimerEl.classList.remove('text-cyan');
+            expiryTimerEl.classList.add('text-danger');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "OTP Expired — Please Request a New Code";
+            return;
+        }
+
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        expiryTimerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (remainingSeconds < 60) {
+            expiryTimerEl.classList.remove('text-cyan');
+            expiryTimerEl.classList.add('text-warning');
+        }
+        remainingSeconds--;
+    }
+
+    updateExpiryDisplay();
+    const expiryInterval = setInterval(function() {
+        if (remainingSeconds < 0) {
+            clearInterval(expiryInterval);
+        } else {
+            updateExpiryDisplay();
+        }
+    }, 1000);
+
+    // 2. Resend Cooldown Countdown (60 seconds limit)
+    let cooldownSeconds = parseInt("{{ cooldown_remaining|default(0) }}", 10);
+    const resendBtn = document.getElementById('resendBtn');
+    const resendBtnText = document.getElementById('resendBtnText');
+
+    if (cooldownSeconds > 0) {
+        resendBtn.disabled = true;
+        const cooldownInterval = setInterval(function() {
+            cooldownSeconds--;
+            if (cooldownSeconds <= 0) {
+                clearInterval(cooldownInterval);
+                resendBtn.disabled = false;
+                resendBtnText.textContent = "Resend New Verification Code";
+            } else {
+                resendBtnText.textContent = `Resend OTP (${cooldownSeconds}s)`;
+            }
+        }, 1000);
+    }
+
+    // 3. Format OTP input: only digits
+    const otpInput = document.getElementById('otp_code');
+    if (otpInput) {
+        otpInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+        });
+    }
+});
+</script>
+{% endblock %}

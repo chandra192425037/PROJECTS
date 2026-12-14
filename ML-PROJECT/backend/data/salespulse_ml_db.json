@@ -1,0 +1,2879 @@
+{
+  "experiments": [
+    {
+      "id": "RUN-20261214-190328",
+      "dataset": "amazon sales dataset.csv",
+      "train_rows": 158,
+      "test_rows": 50,
+      "features": [
+        "holiday_flag",
+        "promotion",
+        "discount",
+        "year",
+        "month",
+        "dayofweek",
+        "weekofyear",
+        "day",
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "roll_mean_4",
+        "hol_Black Friday",
+        "hol_Christmas",
+        "hol_Cyber Monday",
+        "hol_Prime Day",
+        "hol_Thanksgiving"
+      ],
+      "leakage_checks_passed": true,
+      "results": [
+        {
+          "name": "Linear Regression",
+          "status": "Completed",
+          "rmse": 5693.63,
+          "mae": 2797.84,
+          "forecast_accuracy": 98.11,
+          "train_seconds": 0.0032,
+          "train_big_o": "O(n p\u00b2) when n \u2265 p (SVD/OLS in sklearn LinearRegression)"
+        },
+        {
+          "name": "Random Forest",
+          "status": "Completed",
+          "rmse": 6046.84,
+          "mae": 2550.9,
+          "forecast_accuracy": 98.5,
+          "train_seconds": 0.4384,
+          "train_big_o": "O(T \u00b7 n \u00b7 log n \u00b7 p) typical for sklearn RandomForestRegressor"
+        }
+      ],
+      "series": [
+        {
+          "date": "2023-07-05",
+          "actual": 118300.0,
+          "predicted": 118693.42
+        },
+        {
+          "date": "2023-07-11",
+          "actual": 325000.0,
+          "predicted": 305793.68
+        },
+        {
+          "date": "2023-07-19",
+          "actual": 94800.0,
+          "predicted": 97692.58
+        },
+        {
+          "date": "2023-07-26",
+          "actual": 126100.0,
+          "predicted": 125047.27
+        },
+        {
+          "date": "2023-08-02",
+          "actual": 91500.0,
+          "predicted": 91637.47
+        },
+        {
+          "date": "2023-08-09",
+          "actual": 124900.0,
+          "predicted": 125533.36
+        },
+        {
+          "date": "2023-08-16",
+          "actual": 93200.0,
+          "predicted": 93599.72
+        },
+        {
+          "date": "2023-08-23",
+          "actual": 122500.0,
+          "predicted": 119029.33
+        },
+        {
+          "date": "2023-08-30",
+          "actual": 88700.0,
+          "predicted": 93793.79
+        },
+        {
+          "date": "2023-09-06",
+          "actual": 129400.0,
+          "predicted": 129057.02
+        },
+        {
+          "date": "2023-09-13",
+          "actual": 95800.0,
+          "predicted": 93719.03
+        },
+        {
+          "date": "2023-09-20",
+          "actual": 120300.0,
+          "predicted": 119142.23
+        },
+        {
+          "date": "2023-09-27",
+          "actual": 92100.0,
+          "predicted": 93747.27
+        },
+        {
+          "date": "2023-10-04",
+          "actual": 127600.0,
+          "predicted": 129232.57
+        },
+        {
+          "date": "2023-10-11",
+          "actual": 94200.0,
+          "predicted": 93876.77
+        },
+        {
+          "date": "2023-10-18",
+          "actual": 123900.0,
+          "predicted": 124345.87
+        },
+        {
+          "date": "2023-10-25",
+          "actual": 89700.0,
+          "predicted": 93964.65
+        },
+        {
+          "date": "2023-11-01",
+          "actual": 129800.0,
+          "predicted": 129257.73
+        },
+        {
+          "date": "2023-11-08",
+          "actual": 96400.0,
+          "predicted": 93889.06
+        },
+        {
+          "date": "2023-11-15",
+          "actual": 121200.0,
+          "predicted": 119318.75
+        },
+        {
+          "date": "2023-11-23",
+          "actual": 275000.0,
+          "predicted": 256225.53
+        },
+        {
+          "date": "2023-11-24",
+          "actual": 328000.0,
+          "predicted": 301521.73
+        },
+        {
+          "date": "2023-11-29",
+          "actual": 127400.0,
+          "predicted": 129099.11
+        },
+        {
+          "date": "2023-12-06",
+          "actual": 95100.0,
+          "predicted": 94331.16
+        }
+      ],
+      "created_at": "2026-12-14T13:33:29.059103+00:00"
+    },
+    {
+      "id": "RUN-20261214-190324",
+      "dataset": "amazon sales dataset.csv",
+      "train_rows": 158,
+      "test_rows": 50,
+      "features": [
+        "holiday_flag",
+        "promotion",
+        "discount",
+        "year",
+        "month",
+        "dayofweek",
+        "weekofyear",
+        "day",
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "roll_mean_4",
+        "hol_Black Friday",
+        "hol_Christmas",
+        "hol_Cyber Monday",
+        "hol_Prime Day",
+        "hol_Thanksgiving"
+      ],
+      "leakage_checks_passed": true,
+      "results": [
+        {
+          "name": "Linear Regression",
+          "status": "Completed",
+          "rmse": 5693.63,
+          "mae": 2797.84,
+          "forecast_accuracy": 98.11,
+          "train_seconds": 0.0045,
+          "train_big_o": "O(n p\u00b2) when n \u2265 p (SVD/OLS in sklearn LinearRegression)"
+        },
+        {
+          "name": "Random Forest",
+          "status": "Completed",
+          "rmse": 6046.84,
+          "mae": 2550.9,
+          "forecast_accuracy": 98.5,
+          "train_seconds": 0.4334,
+          "train_big_o": "O(T \u00b7 n \u00b7 log n \u00b7 p) typical for sklearn RandomForestRegressor"
+        }
+      ],
+      "series": [
+        {
+          "date": "2023-07-05",
+          "actual": 118300.0,
+          "predicted": 118693.42
+        },
+        {
+          "date": "2023-07-11",
+          "actual": 325000.0,
+          "predicted": 305793.68
+        },
+        {
+          "date": "2023-07-19",
+          "actual": 94800.0,
+          "predicted": 97692.58
+        },
+        {
+          "date": "2023-07-26",
+          "actual": 126100.0,
+          "predicted": 125047.27
+        },
+        {
+          "date": "2023-08-02",
+          "actual": 91500.0,
+          "predicted": 91637.47
+        },
+        {
+          "date": "2023-08-09",
+          "actual": 124900.0,
+          "predicted": 125533.36
+        },
+        {
+          "date": "2023-08-16",
+          "actual": 93200.0,
+          "predicted": 93599.72
+        },
+        {
+          "date": "2023-08-23",
+          "actual": 122500.0,
+          "predicted": 119029.33
+        },
+        {
+          "date": "2023-08-30",
+          "actual": 88700.0,
+          "predicted": 93793.79
+        },
+        {
+          "date": "2023-09-06",
+          "actual": 129400.0,
+          "predicted": 129057.02
+        },
+        {
+          "date": "2023-09-13",
+          "actual": 95800.0,
+          "predicted": 93719.03
+        },
+        {
+          "date": "2023-09-20",
+          "actual": 120300.0,
+          "predicted": 119142.23
+        },
+        {
+          "date": "2023-09-27",
+          "actual": 92100.0,
+          "predicted": 93747.27
+        },
+        {
+          "date": "2023-10-04",
+          "actual": 127600.0,
+          "predicted": 129232.57
+        },
+        {
+          "date": "2023-10-11",
+          "actual": 94200.0,
+          "predicted": 93876.77
+        },
+        {
+          "date": "2023-10-18",
+          "actual": 123900.0,
+          "predicted": 124345.87
+        },
+        {
+          "date": "2023-10-25",
+          "actual": 89700.0,
+          "predicted": 93964.65
+        },
+        {
+          "date": "2023-11-01",
+          "actual": 129800.0,
+          "predicted": 129257.73
+        },
+        {
+          "date": "2023-11-08",
+          "actual": 96400.0,
+          "predicted": 93889.06
+        },
+        {
+          "date": "2023-11-15",
+          "actual": 121200.0,
+          "predicted": 119318.75
+        },
+        {
+          "date": "2023-11-23",
+          "actual": 275000.0,
+          "predicted": 256225.53
+        },
+        {
+          "date": "2023-11-24",
+          "actual": 328000.0,
+          "predicted": 301521.73
+        },
+        {
+          "date": "2023-11-29",
+          "actual": 127400.0,
+          "predicted": 129099.11
+        },
+        {
+          "date": "2023-12-06",
+          "actual": 95100.0,
+          "predicted": 94331.16
+        }
+      ],
+      "created_at": "2026-12-14T13:33:24.661626+00:00"
+    },
+    {
+      "id": "RUN-20261214-185755",
+      "dataset": "amazon sales dataset.csv",
+      "train_rows": 158,
+      "test_rows": 50,
+      "features": [
+        "holiday_flag",
+        "promotion",
+        "discount",
+        "year",
+        "month",
+        "dayofweek",
+        "weekofyear",
+        "day",
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "roll_mean_4",
+        "hol_Black Friday",
+        "hol_Christmas",
+        "hol_Cyber Monday",
+        "hol_Prime Day",
+        "hol_Thanksgiving"
+      ],
+      "leakage_checks_passed": true,
+      "results": [
+        {
+          "name": "Linear Regression",
+          "status": "Completed",
+          "rmse": 5693.63,
+          "mae": 2797.84,
+          "forecast_accuracy": 98.11,
+          "train_seconds": 0.0211,
+          "train_big_o": "O(n p\u00b2) when n \u2265 p (SVD/OLS in sklearn LinearRegression)"
+        },
+        {
+          "name": "Random Forest",
+          "status": "Completed",
+          "rmse": 6046.84,
+          "mae": 2550.9,
+          "forecast_accuracy": 98.5,
+          "train_seconds": 0.5367,
+          "train_big_o": "O(T \u00b7 n \u00b7 log n \u00b7 p) typical for sklearn RandomForestRegressor"
+        }
+      ],
+      "series": [
+        {
+          "date": "2023-07-05",
+          "actual": 118300.0,
+          "predicted": 118693.42
+        },
+        {
+          "date": "2023-07-11",
+          "actual": 325000.0,
+          "predicted": 305793.68
+        },
+        {
+          "date": "2023-07-19",
+          "actual": 94800.0,
+          "predicted": 97692.58
+        },
+        {
+          "date": "2023-07-26",
+          "actual": 126100.0,
+          "predicted": 125047.27
+        },
+        {
+          "date": "2023-08-02",
+          "actual": 91500.0,
+          "predicted": 91637.47
+        },
+        {
+          "date": "2023-08-09",
+          "actual": 124900.0,
+          "predicted": 125533.36
+        },
+        {
+          "date": "2023-08-16",
+          "actual": 93200.0,
+          "predicted": 93599.72
+        },
+        {
+          "date": "2023-08-23",
+          "actual": 122500.0,
+          "predicted": 119029.33
+        },
+        {
+          "date": "2023-08-30",
+          "actual": 88700.0,
+          "predicted": 93793.79
+        },
+        {
+          "date": "2023-09-06",
+          "actual": 129400.0,
+          "predicted": 129057.02
+        },
+        {
+          "date": "2023-09-13",
+          "actual": 95800.0,
+          "predicted": 93719.03
+        },
+        {
+          "date": "2023-09-20",
+          "actual": 120300.0,
+          "predicted": 119142.23
+        },
+        {
+          "date": "2023-09-27",
+          "actual": 92100.0,
+          "predicted": 93747.27
+        },
+        {
+          "date": "2023-10-04",
+          "actual": 127600.0,
+          "predicted": 129232.57
+        },
+        {
+          "date": "2023-10-11",
+          "actual": 94200.0,
+          "predicted": 93876.77
+        },
+        {
+          "date": "2023-10-18",
+          "actual": 123900.0,
+          "predicted": 124345.87
+        },
+        {
+          "date": "2023-10-25",
+          "actual": 89700.0,
+          "predicted": 93964.65
+        },
+        {
+          "date": "2023-11-01",
+          "actual": 129800.0,
+          "predicted": 129257.73
+        },
+        {
+          "date": "2023-11-08",
+          "actual": 96400.0,
+          "predicted": 93889.06
+        },
+        {
+          "date": "2023-11-15",
+          "actual": 121200.0,
+          "predicted": 119318.75
+        },
+        {
+          "date": "2023-11-23",
+          "actual": 275000.0,
+          "predicted": 256225.53
+        },
+        {
+          "date": "2023-11-24",
+          "actual": 328000.0,
+          "predicted": 301521.73
+        },
+        {
+          "date": "2023-11-29",
+          "actual": 127400.0,
+          "predicted": 129099.11
+        },
+        {
+          "date": "2023-12-06",
+          "actual": 95100.0,
+          "predicted": 94331.16
+        }
+      ],
+      "created_at": "2026-12-14T13:27:56.229394+00:00"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS-D5122DBB",
+      "name": "smoke.csv",
+      "source": "upload",
+      "rows": 8,
+      "columns_count": 3,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "all_columns": [
+        "feat_a",
+        "feat_b",
+        "target_col"
+      ],
+      "recommended_target": "target_col",
+      "column_profiles": [
+        {
+          "name": "feat_a",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 1.2,
+          "q25": 2.925,
+          "median": 5.15,
+          "mean": 4.825,
+          "q75": 6.375,
+          "max": 8.3,
+          "std": 2.286,
+          "skew": -0.121,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.2-2.1",
+              "count": 1
+            },
+            {
+              "bin": "2.1-3.0",
+              "count": 1
+            },
+            {
+              "bin": "3.0-3.9",
+              "count": 1
+            },
+            {
+              "bin": "3.9-4.8",
+              "count": 0
+            },
+            {
+              "bin": "4.8-5.6",
+              "count": 2
+            },
+            {
+              "bin": "5.6-6.5",
+              "count": 1
+            },
+            {
+              "bin": "6.5-7.4",
+              "count": 1
+            },
+            {
+              "bin": "7.4-8.3",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "feat_b",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 8,
+          "min": 4.5,
+          "q25": 6.675,
+          "median": 9.15,
+          "mean": 8.65,
+          "q75": 10.6,
+          "max": 12.1,
+          "std": 2.664,
+          "skew": -0.353,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4.5-5.5",
+              "count": 2
+            },
+            {
+              "bin": "5.5-6.4",
+              "count": 0
+            },
+            {
+              "bin": "6.4-7.3",
+              "count": 1
+            },
+            {
+              "bin": "7.3-8.3",
+              "count": 0
+            },
+            {
+              "bin": "8.3-9.2",
+              "count": 1
+            },
+            {
+              "bin": "9.2-10.2",
+              "count": 1
+            },
+            {
+              "bin": "10.2-11.1",
+              "count": 1
+            },
+            {
+              "bin": "11.1-12.1",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 1.0,
+          "mean": 0.625,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.484,
+          "skew": -0.644,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 3
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "feat_a",
+          "feat_b",
+          "target_col"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.987,
+            0.46
+          ],
+          [
+            0.987,
+            1.0,
+            0.393
+          ],
+          [
+            0.46,
+            0.393,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "feat_a": 1.2,
+          "feat_b": 4.5,
+          "target_col": 0
+        },
+        {
+          "feat_a": 2.4,
+          "feat_b": 5.1,
+          "target_col": 1
+        },
+        {
+          "feat_a": 3.1,
+          "feat_b": 7.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 4.8,
+          "feat_b": 8.9,
+          "target_col": 1
+        },
+        {
+          "feat_a": 5.5,
+          "feat_b": 9.4,
+          "target_col": 1
+        },
+        {
+          "feat_a": 6.1,
+          "feat_b": 10.2,
+          "target_col": 0
+        },
+        {
+          "feat_a": 7.2,
+          "feat_b": 11.8,
+          "target_col": 1
+        },
+        {
+          "feat_a": 8.3,
+          "feat_b": 12.1,
+          "target_col": 1
+        }
+      ],
+      "created_at": "2026-12-14T13:43:37.429253+00:00"
+    },
+    {
+      "id": "DS-2E21FF09",
+      "name": "Omnichannel Demand & Promo Elasticities (240 weeks)",
+      "source": "benchmark:salespulse_omnichannel_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "ad_spend_usd",
+        "discount_pct",
+        "promo_active",
+        "traffic_sessions",
+        "inventory_days",
+        "competitor_index",
+        "conversion_pct",
+        "revenue_usd"
+      ],
+      "all_columns": [
+        "ad_spend_usd",
+        "discount_pct",
+        "promo_active",
+        "traffic_sessions",
+        "inventory_days",
+        "competitor_index",
+        "conversion_pct",
+        "revenue_usd"
+      ],
+      "recommended_target": "revenue_usd",
+      "column_profiles": [
+        {
+          "name": "ad_spend_usd",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 209,
+          "min": 503.0,
+          "q25": 4296.5,
+          "median": 7327.5,
+          "mean": 7328.105,
+          "q75": 10534.5,
+          "max": 13961.0,
+          "std": 3716.628,
+          "skew": -0.073,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "503.0-2185.2",
+              "count": 22
+            },
+            {
+              "bin": "2185.2-3867.5",
+              "count": 26
+            },
+            {
+              "bin": "3867.5-5549.8",
+              "count": 24
+            },
+            {
+              "bin": "5549.8-7232.0",
+              "count": 29
+            },
+            {
+              "bin": "7232.0-8914.2",
+              "count": 31
+            },
+            {
+              "bin": "8914.2-10596.5",
+              "count": 27
+            },
+            {
+              "bin": "10596.5-12278.8",
+              "count": 29
+            },
+            {
+              "bin": "12278.8-13961.0",
+              "count": 22
+            }
+          ]
+        },
+        {
+          "name": "discount_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 151,
+          "min": 0.0,
+          "q25": 6.55,
+          "median": 16.2,
+          "mean": 15.669,
+          "q75": 23.625,
+          "max": 32.0,
+          "std": 9.529,
+          "skew": -0.01,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-4.0",
+              "count": 33
+            },
+            {
+              "bin": "4.0-8.0",
+              "count": 29
+            },
+            {
+              "bin": "8.0-12.0",
+              "count": 13
+            },
+            {
+              "bin": "12.0-16.0",
+              "count": 27
+            },
+            {
+              "bin": "16.0-20.0",
+              "count": 28
+            },
+            {
+              "bin": "20.0-24.0",
+              "count": 29
+            },
+            {
+              "bin": "24.0-28.0",
+              "count": 24
+            },
+            {
+              "bin": "28.0-32.0",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "name": "promo_active",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "mean": 0.338,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.473,
+          "skew": 0.689,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 139
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 71
+            }
+          ]
+        },
+        {
+          "name": "traffic_sessions",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 209,
+          "min": 1765.0,
+          "q25": 8216.5,
+          "median": 13078.0,
+          "mean": 12841.562,
+          "q75": 17386.0,
+          "max": 24350.0,
+          "std": 5700.302,
+          "skew": -0.043,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1765.0-4588.1",
+              "count": 20
+            },
+            {
+              "bin": "4588.1-7411.2",
+              "count": 25
+            },
+            {
+              "bin": "7411.2-10234.4",
+              "count": 23
+            },
+            {
+              "bin": "10234.4-13057.5",
+              "count": 36
+            },
+            {
+              "bin": "13057.5-15880.6",
+              "count": 39
+            },
+            {
+              "bin": "15880.6-18703.8",
+              "count": 27
+            },
+            {
+              "bin": "18703.8-21526.9",
+              "count": 28
+            },
+            {
+              "bin": "21526.9-24350.0",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "name": "inventory_days",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 174,
+          "min": 6.2,
+          "q25": 17.0,
+          "median": 29.0,
+          "mean": 29.316,
+          "q75": 40.825,
+          "max": 53.8,
+          "std": 13.907,
+          "skew": 0.015,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "6.2-12.1",
+              "count": 30
+            },
+            {
+              "bin": "12.1-18.1",
+              "count": 28
+            },
+            {
+              "bin": "18.1-24.0",
+              "count": 26
+            },
+            {
+              "bin": "24.0-30.0",
+              "count": 25
+            },
+            {
+              "bin": "30.0-35.9",
+              "count": 22
+            },
+            {
+              "bin": "35.9-41.9",
+              "count": 30
+            },
+            {
+              "bin": "41.9-47.8",
+              "count": 26
+            },
+            {
+              "bin": "47.8-53.8",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "competitor_index",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 60,
+          "min": 0.75,
+          "q25": 0.89,
+          "median": 1.05,
+          "mean": 1.043,
+          "q75": 1.208,
+          "max": 1.35,
+          "std": 0.18,
+          "skew": -0.007,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.8-0.8",
+              "count": 36
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 18
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 31
+            },
+            {
+              "bin": "1.0-1.1",
+              "count": 19
+            },
+            {
+              "bin": "1.1-1.1",
+              "count": 28
+            },
+            {
+              "bin": "1.1-1.2",
+              "count": 25
+            },
+            {
+              "bin": "1.2-1.3",
+              "count": 29
+            },
+            {
+              "bin": "1.3-1.4",
+              "count": 24
+            }
+          ]
+        },
+        {
+          "name": "conversion_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 1.12,
+          "q25": 2.44,
+          "median": 2.99,
+          "mean": 3.051,
+          "q75": 3.74,
+          "max": 5.45,
+          "std": 0.931,
+          "skew": 0.083,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.1-1.7",
+              "count": 14
+            },
+            {
+              "bin": "1.7-2.2",
+              "count": 29
+            },
+            {
+              "bin": "2.2-2.7",
+              "count": 37
+            },
+            {
+              "bin": "2.7-3.3",
+              "count": 49
+            },
+            {
+              "bin": "3.3-3.8",
+              "count": 31
+            },
+            {
+              "bin": "3.8-4.4",
+              "count": 30
+            },
+            {
+              "bin": "4.4-4.9",
+              "count": 16
+            },
+            {
+              "bin": "4.9-5.5",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "revenue_usd",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 204,
+          "min": 4000.0,
+          "q25": 24485.967,
+          "median": 42228.335,
+          "mean": 44430.449,
+          "q75": 60229.363,
+          "max": 95000.0,
+          "std": 23777.883,
+          "skew": 0.443,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4000.0-15375.0",
+              "count": 20
+            },
+            {
+              "bin": "15375.0-26750.0",
+              "count": 38
+            },
+            {
+              "bin": "26750.0-38125.0",
+              "count": 34
+            },
+            {
+              "bin": "38125.0-49500.0",
+              "count": 38
+            },
+            {
+              "bin": "49500.0-60875.0",
+              "count": 30
+            },
+            {
+              "bin": "60875.0-72250.0",
+              "count": 18
+            },
+            {
+              "bin": "72250.0-83625.0",
+              "count": 13
+            },
+            {
+              "bin": "83625.0-95000.0",
+              "count": 19
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "ad_spend_usd",
+          "discount_pct",
+          "promo_active",
+          "traffic_sessions",
+          "inventory_days",
+          "competitor_index",
+          "conversion_pct",
+          "revenue_usd"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.107,
+            0.034,
+            0.95,
+            -0.104,
+            -0.028,
+            0.101,
+            0.814
+          ],
+          [
+            0.107,
+            1.0,
+            -0.02,
+            0.08,
+            -0.087,
+            0.071,
+            0.794,
+            0.319
+          ],
+          [
+            0.034,
+            -0.02,
+            1.0,
+            0.294,
+            -0.011,
+            0.097,
+            0.46,
+            0.469
+          ],
+          [
+            0.95,
+            0.08,
+            0.294,
+            1.0,
+            -0.116,
+            0.012,
+            0.205,
+            0.91
+          ],
+          [
+            -0.104,
+            -0.087,
+            -0.011,
+            -0.116,
+            1.0,
+            -0.08,
+            -0.056,
+            -0.142
+          ],
+          [
+            -0.028,
+            0.071,
+            0.097,
+            0.012,
+            -0.08,
+            1.0,
+            -0.008,
+            0.002
+          ],
+          [
+            0.101,
+            0.794,
+            0.46,
+            0.205,
+            -0.056,
+            -0.008,
+            1.0,
+            0.546
+          ],
+          [
+            0.814,
+            0.319,
+            0.469,
+            0.91,
+            -0.142,
+            0.002,
+            0.546,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "ad_spend_usd": 7274.0,
+          "discount_pct": 1.7,
+          "promo_active": 1,
+          "traffic_sessions": 13103.0,
+          "inventory_days": 34.9,
+          "competitor_index": 0.9,
+          "conversion_pct": 2.21,
+          "revenue_usd": 38750.36
+        },
+        {
+          "ad_spend_usd": 7699.0,
+          "discount_pct": 10.8,
+          "promo_active": 0,
+          "traffic_sessions": 13201.0,
+          "inventory_days": 21.1,
+          "competitor_index": 0.78,
+          "conversion_pct": 2.35,
+          "revenue_usd": 40527.89
+        },
+        {
+          "ad_spend_usd": 7558.0,
+          "discount_pct": 9.6,
+          "promo_active": 0,
+          "traffic_sessions": 10921.0,
+          "inventory_days": 23.2,
+          "competitor_index": 0.86,
+          "conversion_pct": 2.15,
+          "revenue_usd": 30044.89
+        },
+        {
+          "ad_spend_usd": 5108.0,
+          "discount_pct": 24.8,
+          "promo_active": 1,
+          "traffic_sessions": 12888.0,
+          "inventory_days": 6.5,
+          "competitor_index": 1.24,
+          "conversion_pct": 4.03,
+          "revenue_usd": 55232.08
+        },
+        {
+          "ad_spend_usd": 2298.0,
+          "discount_pct": 12.8,
+          "promo_active": 1,
+          "traffic_sessions": 8107.0,
+          "inventory_days": 52.3,
+          "competitor_index": 1.1,
+          "conversion_pct": 3.31,
+          "revenue_usd": 29812.68
+        },
+        {
+          "ad_spend_usd": 8845.0,
+          "discount_pct": 21.3,
+          "promo_active": 1,
+          "traffic_sessions": 17422.0,
+          "inventory_days": 36.5,
+          "competitor_index": 1.07,
+          "conversion_pct": 3.67,
+          "revenue_usd": 64056.54
+        },
+        {
+          "ad_spend_usd": 8729.0,
+          "discount_pct": 20.2,
+          "promo_active": 0,
+          "traffic_sessions": 12787.0,
+          "inventory_days": 33.6,
+          "competitor_index": 0.83,
+          "conversion_pct": 3.29,
+          "revenue_usd": 49238.31
+        },
+        {
+          "ad_spend_usd": 9172.0,
+          "discount_pct": 3.2,
+          "promo_active": 0,
+          "traffic_sessions": 14827.0,
+          "inventory_days": 47.6,
+          "competitor_index": 1.16,
+          "conversion_pct": 1.81,
+          "revenue_usd": 36271.39
+        },
+        {
+          "ad_spend_usd": 8826.0,
+          "discount_pct": 13.3,
+          "promo_active": 1,
+          "traffic_sessions": 17306.0,
+          "inventory_days": 45.5,
+          "competitor_index": 1.12,
+          "conversion_pct": 3.24,
+          "revenue_usd": 66791.79
+        },
+        {
+          "ad_spend_usd": 12684.0,
+          "discount_pct": 16.1,
+          "promo_active": 0,
+          "traffic_sessions": 20276.0,
+          "inventory_days": 32.9,
+          "competitor_index": 0.8,
+          "conversion_pct": 2.96,
+          "revenue_usd": 65848.63
+        },
+        {
+          "ad_spend_usd": 8275.0,
+          "discount_pct": 30.0,
+          "promo_active": 0,
+          "traffic_sessions": 13418.0,
+          "inventory_days": 12.4,
+          "competitor_index": 1.2,
+          "conversion_pct": 3.86,
+          "revenue_usd": 54810.32
+        },
+        {
+          "ad_spend_usd": 3285.0,
+          "discount_pct": 13.2,
+          "promo_active": 0,
+          "traffic_sessions": 6854.0,
+          "inventory_days": 31.9,
+          "competitor_index": 1.21,
+          "conversion_pct": 2.78,
+          "revenue_usd": 22840.93
+        },
+        {
+          "ad_spend_usd": 10041.0,
+          "discount_pct": 26.0,
+          "promo_active": 1,
+          "traffic_sessions": 18135.0,
+          "inventory_days": 29.9,
+          "competitor_index": 0.95,
+          "conversion_pct": 4.11,
+          "revenue_usd": 77507.97
+        },
+        {
+          "ad_spend_usd": 3350.0,
+          "discount_pct": 4.0,
+          "promo_active": 0,
+          "traffic_sessions": 6269.0,
+          "inventory_days": 44.5,
+          "competitor_index": 0.82,
+          "conversion_pct": 2.19,
+          "revenue_usd": 18089.09
+        },
+        {
+          "ad_spend_usd": 4695.0,
+          "discount_pct": 7.8,
+          "promo_active": 1,
+          "traffic_sessions": 10646.0,
+          "inventory_days": 21.6,
+          "competitor_index": 1.14,
+          "conversion_pct": 2.67,
+          "revenue_usd": 31686.25
+        },
+        {
+          "ad_spend_usd": 7598.0,
+          "discount_pct": 29.7,
+          "promo_active": 0,
+          "traffic_sessions": 10734.0,
+          "inventory_days": 11.3,
+          "competitor_index": 0.82,
+          "conversion_pct": 4.29,
+          "revenue_usd": 45226.36
+        },
+        {
+          "ad_spend_usd": 9542.0,
+          "discount_pct": 32.0,
+          "promo_active": 1,
+          "traffic_sessions": 18590.0,
+          "inventory_days": 24.5,
+          "competitor_index": 0.78,
+          "conversion_pct": 5.45,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 12568.0,
+          "discount_pct": 3.0,
+          "promo_active": 1,
+          "traffic_sessions": 20802.0,
+          "inventory_days": 11.9,
+          "competitor_index": 1.33,
+          "conversion_pct": 2.19,
+          "revenue_usd": 63141.48
+        },
+        {
+          "ad_spend_usd": 12143.0,
+          "discount_pct": 21.0,
+          "promo_active": 0,
+          "traffic_sessions": 19599.0,
+          "inventory_days": 21.1,
+          "competitor_index": 0.8,
+          "conversion_pct": 3.89,
+          "revenue_usd": 80295.3
+        },
+        {
+          "ad_spend_usd": 11156.0,
+          "discount_pct": 26.4,
+          "promo_active": 1,
+          "traffic_sessions": 21162.0,
+          "inventory_days": 8.2,
+          "competitor_index": 1.26,
+          "conversion_pct": 4.35,
+          "revenue_usd": 91491.35
+        },
+        {
+          "ad_spend_usd": 8738.0,
+          "discount_pct": 29.3,
+          "promo_active": 0,
+          "traffic_sessions": 14030.0,
+          "inventory_days": 38.0,
+          "competitor_index": 1.31,
+          "conversion_pct": 3.68,
+          "revenue_usd": 52777.31
+        },
+        {
+          "ad_spend_usd": 9458.0,
+          "discount_pct": 20.3,
+          "promo_active": 0,
+          "traffic_sessions": 13964.0,
+          "inventory_days": 51.2,
+          "competitor_index": 1.0,
+          "conversion_pct": 3.85,
+          "revenue_usd": 56436.41
+        },
+        {
+          "ad_spend_usd": 6107.0,
+          "discount_pct": 30.9,
+          "promo_active": 1,
+          "traffic_sessions": 13958.0,
+          "inventory_days": 19.0,
+          "competitor_index": 0.84,
+          "conversion_pct": 4.95,
+          "revenue_usd": 62242.89
+        },
+        {
+          "ad_spend_usd": 1496.0,
+          "discount_pct": 3.1,
+          "promo_active": 0,
+          "traffic_sessions": 3081.0,
+          "inventory_days": 40.6,
+          "competitor_index": 1.31,
+          "conversion_pct": 1.46,
+          "revenue_usd": 7401.56
+        },
+        {
+          "ad_spend_usd": 8398.0,
+          "discount_pct": 4.4,
+          "promo_active": 0,
+          "traffic_sessions": 13716.0,
+          "inventory_days": 17.0,
+          "competitor_index": 0.78,
+          "conversion_pct": 1.46,
+          "revenue_usd": 31452.27
+        },
+        {
+          "ad_spend_usd": 6012.0,
+          "discount_pct": 15.2,
+          "promo_active": 0,
+          "traffic_sessions": 10136.0,
+          "inventory_days": 34.1,
+          "competitor_index": 1.12,
+          "conversion_pct": 2.47,
+          "revenue_usd": 28870.25
+        },
+        {
+          "ad_spend_usd": 12263.0,
+          "discount_pct": 24.5,
+          "promo_active": 1,
+          "traffic_sessions": 23080.0,
+          "inventory_days": 27.9,
+          "competitor_index": 1.27,
+          "conversion_pct": 4.75,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 12235.0,
+          "discount_pct": 6.4,
+          "promo_active": 0,
+          "traffic_sessions": 19254.0,
+          "inventory_days": 21.6,
+          "competitor_index": 0.79,
+          "conversion_pct": 2.04,
+          "revenue_usd": 49969.79
+        },
+        {
+          "ad_spend_usd": 11810.0,
+          "discount_pct": 8.1,
+          "promo_active": 0,
+          "traffic_sessions": 18437.0,
+          "inventory_days": 22.4,
+          "competitor_index": 0.75,
+          "conversion_pct": 2.63,
+          "revenue_usd": 59023.15
+        },
+        {
+          "ad_spend_usd": 5709.0,
+          "discount_pct": 0.8,
+          "promo_active": 1,
+          "traffic_sessions": 13128.0,
+          "inventory_days": 12.5,
+          "competitor_index": 0.77,
+          "conversion_pct": 2.7,
+          "revenue_usd": 47277.4
+        },
+        {
+          "ad_spend_usd": 7341.0,
+          "discount_pct": 22.7,
+          "promo_active": 0,
+          "traffic_sessions": 11987.0,
+          "inventory_days": 10.1,
+          "competitor_index": 1.16,
+          "conversion_pct": 3.14,
+          "revenue_usd": 37869.98
+        },
+        {
+          "ad_spend_usd": 4058.0,
+          "discount_pct": 12.0,
+          "promo_active": 0,
+          "traffic_sessions": 9168.0,
+          "inventory_days": 48.9,
+          "competitor_index": 1.14,
+          "conversion_pct": 2.46,
+          "revenue_usd": 27771.31
+        },
+        {
+          "ad_spend_usd": 10550.0,
+          "discount_pct": 30.7,
+          "promo_active": 0,
+          "traffic_sessions": 16662.0,
+          "inventory_days": 10.4,
+          "competitor_index": 1.24,
+          "conversion_pct": 4.25,
+          "revenue_usd": 69294.17
+        },
+        {
+          "ad_spend_usd": 3844.0,
+          "discount_pct": 21.5,
+          "promo_active": 0,
+          "traffic_sessions": 4256.0,
+          "inventory_days": 34.1,
+          "competitor_index": 1.21,
+          "conversion_pct": 4.02,
+          "revenue_usd": 18107.52
+        },
+        {
+          "ad_spend_usd": 11524.0,
+          "discount_pct": 27.2,
+          "promo_active": 1,
+          "traffic_sessions": 20742.0,
+          "inventory_days": 30.3,
+          "competitor_index": 0.96,
+          "conversion_pct": 4.97,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 8486.0,
+          "discount_pct": 12.4,
+          "promo_active": 1,
+          "traffic_sessions": 15559.0,
+          "inventory_days": 21.6,
+          "competitor_index": 1.06,
+          "conversion_pct": 4.02,
+          "revenue_usd": 69505.55
+        },
+        {
+          "ad_spend_usd": 4291.0,
+          "discount_pct": 17.7,
+          "promo_active": 1,
+          "traffic_sessions": 10715.0,
+          "inventory_days": 44.0,
+          "competitor_index": 1.29,
+          "conversion_pct": 3.68,
+          "revenue_usd": 41073.32
+        },
+        {
+          "ad_spend_usd": 11458.0,
+          "discount_pct": 25.2,
+          "promo_active": 0,
+          "traffic_sessions": 17395.0,
+          "inventory_days": 46.2,
+          "competitor_index": 0.79,
+          "conversion_pct": 3.08,
+          "revenue_usd": 59288.69
+        },
+        {
+          "ad_spend_usd": 3491.0,
+          "discount_pct": 9.1,
+          "promo_active": 0,
+          "traffic_sessions": 4354.0,
+          "inventory_days": 45.0,
+          "competitor_index": 0.84,
+          "conversion_pct": 2.46,
+          "revenue_usd": 12112.92
+        },
+        {
+          "ad_spend_usd": 9122.0,
+          "discount_pct": 31.2,
+          "promo_active": 0,
+          "traffic_sessions": 12692.0,
+          "inventory_days": 6.2,
+          "competitor_index": 1.18,
+          "conversion_pct": 3.51,
+          "revenue_usd": 44718.19
+        }
+      ],
+      "created_at": "2026-12-14T13:43:37.417066+00:00"
+    },
+    {
+      "id": "DS-C04B8188",
+      "name": "Omnichannel Demand & Promo Elasticities (240 weeks)",
+      "source": "benchmark:salespulse_omnichannel_2025",
+      "rows": 210,
+      "columns_count": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "anomaly_cells": 0,
+      "numeric_columns": [
+        "ad_spend_usd",
+        "discount_pct",
+        "promo_active",
+        "traffic_sessions",
+        "inventory_days",
+        "competitor_index",
+        "conversion_pct",
+        "revenue_usd"
+      ],
+      "all_columns": [
+        "ad_spend_usd",
+        "discount_pct",
+        "promo_active",
+        "traffic_sessions",
+        "inventory_days",
+        "competitor_index",
+        "conversion_pct",
+        "revenue_usd"
+      ],
+      "recommended_target": "revenue_usd",
+      "column_profiles": [
+        {
+          "name": "ad_spend_usd",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 209,
+          "min": 503.0,
+          "q25": 4296.5,
+          "median": 7327.5,
+          "mean": 7328.105,
+          "q75": 10534.5,
+          "max": 13961.0,
+          "std": 3716.628,
+          "skew": -0.073,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "503.0-2185.2",
+              "count": 22
+            },
+            {
+              "bin": "2185.2-3867.5",
+              "count": 26
+            },
+            {
+              "bin": "3867.5-5549.8",
+              "count": 24
+            },
+            {
+              "bin": "5549.8-7232.0",
+              "count": 29
+            },
+            {
+              "bin": "7232.0-8914.2",
+              "count": 31
+            },
+            {
+              "bin": "8914.2-10596.5",
+              "count": 27
+            },
+            {
+              "bin": "10596.5-12278.8",
+              "count": 29
+            },
+            {
+              "bin": "12278.8-13961.0",
+              "count": 22
+            }
+          ]
+        },
+        {
+          "name": "discount_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 151,
+          "min": 0.0,
+          "q25": 6.55,
+          "median": 16.2,
+          "mean": 15.669,
+          "q75": 23.625,
+          "max": 32.0,
+          "std": 9.529,
+          "skew": -0.01,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-4.0",
+              "count": 33
+            },
+            {
+              "bin": "4.0-8.0",
+              "count": 29
+            },
+            {
+              "bin": "8.0-12.0",
+              "count": 13
+            },
+            {
+              "bin": "12.0-16.0",
+              "count": 27
+            },
+            {
+              "bin": "16.0-20.0",
+              "count": 28
+            },
+            {
+              "bin": "20.0-24.0",
+              "count": 29
+            },
+            {
+              "bin": "24.0-28.0",
+              "count": 24
+            },
+            {
+              "bin": "28.0-32.0",
+              "count": 27
+            }
+          ]
+        },
+        {
+          "name": "promo_active",
+          "kind": "numeric",
+          "dtype": "int64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "mean": 0.338,
+          "q75": 1.0,
+          "max": 1.0,
+          "std": 0.473,
+          "skew": 0.689,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.0-0.1",
+              "count": 139
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 0
+            },
+            {
+              "bin": "0.2-0.4",
+              "count": 0
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0
+            },
+            {
+              "bin": "0.6-0.8",
+              "count": 0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 71
+            }
+          ]
+        },
+        {
+          "name": "traffic_sessions",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 209,
+          "min": 1765.0,
+          "q25": 8216.5,
+          "median": 13078.0,
+          "mean": 12841.562,
+          "q75": 17386.0,
+          "max": 24350.0,
+          "std": 5700.302,
+          "skew": -0.043,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1765.0-4588.1",
+              "count": 20
+            },
+            {
+              "bin": "4588.1-7411.2",
+              "count": 25
+            },
+            {
+              "bin": "7411.2-10234.4",
+              "count": 23
+            },
+            {
+              "bin": "10234.4-13057.5",
+              "count": 36
+            },
+            {
+              "bin": "13057.5-15880.6",
+              "count": 39
+            },
+            {
+              "bin": "15880.6-18703.8",
+              "count": 27
+            },
+            {
+              "bin": "18703.8-21526.9",
+              "count": 28
+            },
+            {
+              "bin": "21526.9-24350.0",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "name": "inventory_days",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 174,
+          "min": 6.2,
+          "q25": 17.0,
+          "median": 29.0,
+          "mean": 29.316,
+          "q75": 40.825,
+          "max": 53.8,
+          "std": 13.907,
+          "skew": 0.015,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "6.2-12.1",
+              "count": 30
+            },
+            {
+              "bin": "12.1-18.1",
+              "count": 28
+            },
+            {
+              "bin": "18.1-24.0",
+              "count": 26
+            },
+            {
+              "bin": "24.0-30.0",
+              "count": 25
+            },
+            {
+              "bin": "30.0-35.9",
+              "count": 22
+            },
+            {
+              "bin": "35.9-41.9",
+              "count": 30
+            },
+            {
+              "bin": "41.9-47.8",
+              "count": 26
+            },
+            {
+              "bin": "47.8-53.8",
+              "count": 23
+            }
+          ]
+        },
+        {
+          "name": "competitor_index",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 60,
+          "min": 0.75,
+          "q25": 0.89,
+          "median": 1.05,
+          "mean": 1.043,
+          "q75": 1.208,
+          "max": 1.35,
+          "std": 0.18,
+          "skew": -0.007,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "0.8-0.8",
+              "count": 36
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 18
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 31
+            },
+            {
+              "bin": "1.0-1.1",
+              "count": 19
+            },
+            {
+              "bin": "1.1-1.1",
+              "count": 28
+            },
+            {
+              "bin": "1.1-1.2",
+              "count": 25
+            },
+            {
+              "bin": "1.2-1.3",
+              "count": 29
+            },
+            {
+              "bin": "1.3-1.4",
+              "count": 24
+            }
+          ]
+        },
+        {
+          "name": "conversion_pct",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 162,
+          "min": 1.12,
+          "q25": 2.44,
+          "median": 2.99,
+          "mean": 3.051,
+          "q75": 3.74,
+          "max": 5.45,
+          "std": 0.931,
+          "skew": 0.083,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "1.1-1.7",
+              "count": 14
+            },
+            {
+              "bin": "1.7-2.2",
+              "count": 29
+            },
+            {
+              "bin": "2.2-2.7",
+              "count": 37
+            },
+            {
+              "bin": "2.7-3.3",
+              "count": 49
+            },
+            {
+              "bin": "3.3-3.8",
+              "count": 31
+            },
+            {
+              "bin": "3.8-4.4",
+              "count": 30
+            },
+            {
+              "bin": "4.4-4.9",
+              "count": 16
+            },
+            {
+              "bin": "4.9-5.5",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "revenue_usd",
+          "kind": "numeric",
+          "dtype": "float64",
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique": 204,
+          "min": 4000.0,
+          "q25": 24485.967,
+          "median": 42228.335,
+          "mean": 44430.449,
+          "q75": 60229.363,
+          "max": 95000.0,
+          "std": 23777.883,
+          "skew": 0.443,
+          "outliers": 0,
+          "histogram": [
+            {
+              "bin": "4000.0-15375.0",
+              "count": 20
+            },
+            {
+              "bin": "15375.0-26750.0",
+              "count": 38
+            },
+            {
+              "bin": "26750.0-38125.0",
+              "count": 34
+            },
+            {
+              "bin": "38125.0-49500.0",
+              "count": 38
+            },
+            {
+              "bin": "49500.0-60875.0",
+              "count": 30
+            },
+            {
+              "bin": "60875.0-72250.0",
+              "count": 18
+            },
+            {
+              "bin": "72250.0-83625.0",
+              "count": 13
+            },
+            {
+              "bin": "83625.0-95000.0",
+              "count": 19
+            }
+          ]
+        }
+      ],
+      "correlation": {
+        "labels": [
+          "ad_spend_usd",
+          "discount_pct",
+          "promo_active",
+          "traffic_sessions",
+          "inventory_days",
+          "competitor_index",
+          "conversion_pct",
+          "revenue_usd"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.107,
+            0.034,
+            0.95,
+            -0.104,
+            -0.028,
+            0.101,
+            0.814
+          ],
+          [
+            0.107,
+            1.0,
+            -0.02,
+            0.08,
+            -0.087,
+            0.071,
+            0.794,
+            0.319
+          ],
+          [
+            0.034,
+            -0.02,
+            1.0,
+            0.294,
+            -0.011,
+            0.097,
+            0.46,
+            0.469
+          ],
+          [
+            0.95,
+            0.08,
+            0.294,
+            1.0,
+            -0.116,
+            0.012,
+            0.205,
+            0.91
+          ],
+          [
+            -0.104,
+            -0.087,
+            -0.011,
+            -0.116,
+            1.0,
+            -0.08,
+            -0.056,
+            -0.142
+          ],
+          [
+            -0.028,
+            0.071,
+            0.097,
+            0.012,
+            -0.08,
+            1.0,
+            -0.008,
+            0.002
+          ],
+          [
+            0.101,
+            0.794,
+            0.46,
+            0.205,
+            -0.056,
+            -0.008,
+            1.0,
+            0.546
+          ],
+          [
+            0.814,
+            0.319,
+            0.469,
+            0.91,
+            -0.142,
+            0.002,
+            0.546,
+            1.0
+          ]
+        ]
+      },
+      "preview": [
+        {
+          "ad_spend_usd": 7274.0,
+          "discount_pct": 1.7,
+          "promo_active": 1,
+          "traffic_sessions": 13103.0,
+          "inventory_days": 34.9,
+          "competitor_index": 0.9,
+          "conversion_pct": 2.21,
+          "revenue_usd": 38750.36
+        },
+        {
+          "ad_spend_usd": 7699.0,
+          "discount_pct": 10.8,
+          "promo_active": 0,
+          "traffic_sessions": 13201.0,
+          "inventory_days": 21.1,
+          "competitor_index": 0.78,
+          "conversion_pct": 2.35,
+          "revenue_usd": 40527.89
+        },
+        {
+          "ad_spend_usd": 7558.0,
+          "discount_pct": 9.6,
+          "promo_active": 0,
+          "traffic_sessions": 10921.0,
+          "inventory_days": 23.2,
+          "competitor_index": 0.86,
+          "conversion_pct": 2.15,
+          "revenue_usd": 30044.89
+        },
+        {
+          "ad_spend_usd": 5108.0,
+          "discount_pct": 24.8,
+          "promo_active": 1,
+          "traffic_sessions": 12888.0,
+          "inventory_days": 6.5,
+          "competitor_index": 1.24,
+          "conversion_pct": 4.03,
+          "revenue_usd": 55232.08
+        },
+        {
+          "ad_spend_usd": 2298.0,
+          "discount_pct": 12.8,
+          "promo_active": 1,
+          "traffic_sessions": 8107.0,
+          "inventory_days": 52.3,
+          "competitor_index": 1.1,
+          "conversion_pct": 3.31,
+          "revenue_usd": 29812.68
+        },
+        {
+          "ad_spend_usd": 8845.0,
+          "discount_pct": 21.3,
+          "promo_active": 1,
+          "traffic_sessions": 17422.0,
+          "inventory_days": 36.5,
+          "competitor_index": 1.07,
+          "conversion_pct": 3.67,
+          "revenue_usd": 64056.54
+        },
+        {
+          "ad_spend_usd": 8729.0,
+          "discount_pct": 20.2,
+          "promo_active": 0,
+          "traffic_sessions": 12787.0,
+          "inventory_days": 33.6,
+          "competitor_index": 0.83,
+          "conversion_pct": 3.29,
+          "revenue_usd": 49238.31
+        },
+        {
+          "ad_spend_usd": 9172.0,
+          "discount_pct": 3.2,
+          "promo_active": 0,
+          "traffic_sessions": 14827.0,
+          "inventory_days": 47.6,
+          "competitor_index": 1.16,
+          "conversion_pct": 1.81,
+          "revenue_usd": 36271.39
+        },
+        {
+          "ad_spend_usd": 8826.0,
+          "discount_pct": 13.3,
+          "promo_active": 1,
+          "traffic_sessions": 17306.0,
+          "inventory_days": 45.5,
+          "competitor_index": 1.12,
+          "conversion_pct": 3.24,
+          "revenue_usd": 66791.79
+        },
+        {
+          "ad_spend_usd": 12684.0,
+          "discount_pct": 16.1,
+          "promo_active": 0,
+          "traffic_sessions": 20276.0,
+          "inventory_days": 32.9,
+          "competitor_index": 0.8,
+          "conversion_pct": 2.96,
+          "revenue_usd": 65848.63
+        },
+        {
+          "ad_spend_usd": 8275.0,
+          "discount_pct": 30.0,
+          "promo_active": 0,
+          "traffic_sessions": 13418.0,
+          "inventory_days": 12.4,
+          "competitor_index": 1.2,
+          "conversion_pct": 3.86,
+          "revenue_usd": 54810.32
+        },
+        {
+          "ad_spend_usd": 3285.0,
+          "discount_pct": 13.2,
+          "promo_active": 0,
+          "traffic_sessions": 6854.0,
+          "inventory_days": 31.9,
+          "competitor_index": 1.21,
+          "conversion_pct": 2.78,
+          "revenue_usd": 22840.93
+        },
+        {
+          "ad_spend_usd": 10041.0,
+          "discount_pct": 26.0,
+          "promo_active": 1,
+          "traffic_sessions": 18135.0,
+          "inventory_days": 29.9,
+          "competitor_index": 0.95,
+          "conversion_pct": 4.11,
+          "revenue_usd": 77507.97
+        },
+        {
+          "ad_spend_usd": 3350.0,
+          "discount_pct": 4.0,
+          "promo_active": 0,
+          "traffic_sessions": 6269.0,
+          "inventory_days": 44.5,
+          "competitor_index": 0.82,
+          "conversion_pct": 2.19,
+          "revenue_usd": 18089.09
+        },
+        {
+          "ad_spend_usd": 4695.0,
+          "discount_pct": 7.8,
+          "promo_active": 1,
+          "traffic_sessions": 10646.0,
+          "inventory_days": 21.6,
+          "competitor_index": 1.14,
+          "conversion_pct": 2.67,
+          "revenue_usd": 31686.25
+        },
+        {
+          "ad_spend_usd": 7598.0,
+          "discount_pct": 29.7,
+          "promo_active": 0,
+          "traffic_sessions": 10734.0,
+          "inventory_days": 11.3,
+          "competitor_index": 0.82,
+          "conversion_pct": 4.29,
+          "revenue_usd": 45226.36
+        },
+        {
+          "ad_spend_usd": 9542.0,
+          "discount_pct": 32.0,
+          "promo_active": 1,
+          "traffic_sessions": 18590.0,
+          "inventory_days": 24.5,
+          "competitor_index": 0.78,
+          "conversion_pct": 5.45,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 12568.0,
+          "discount_pct": 3.0,
+          "promo_active": 1,
+          "traffic_sessions": 20802.0,
+          "inventory_days": 11.9,
+          "competitor_index": 1.33,
+          "conversion_pct": 2.19,
+          "revenue_usd": 63141.48
+        },
+        {
+          "ad_spend_usd": 12143.0,
+          "discount_pct": 21.0,
+          "promo_active": 0,
+          "traffic_sessions": 19599.0,
+          "inventory_days": 21.1,
+          "competitor_index": 0.8,
+          "conversion_pct": 3.89,
+          "revenue_usd": 80295.3
+        },
+        {
+          "ad_spend_usd": 11156.0,
+          "discount_pct": 26.4,
+          "promo_active": 1,
+          "traffic_sessions": 21162.0,
+          "inventory_days": 8.2,
+          "competitor_index": 1.26,
+          "conversion_pct": 4.35,
+          "revenue_usd": 91491.35
+        },
+        {
+          "ad_spend_usd": 8738.0,
+          "discount_pct": 29.3,
+          "promo_active": 0,
+          "traffic_sessions": 14030.0,
+          "inventory_days": 38.0,
+          "competitor_index": 1.31,
+          "conversion_pct": 3.68,
+          "revenue_usd": 52777.31
+        },
+        {
+          "ad_spend_usd": 9458.0,
+          "discount_pct": 20.3,
+          "promo_active": 0,
+          "traffic_sessions": 13964.0,
+          "inventory_days": 51.2,
+          "competitor_index": 1.0,
+          "conversion_pct": 3.85,
+          "revenue_usd": 56436.41
+        },
+        {
+          "ad_spend_usd": 6107.0,
+          "discount_pct": 30.9,
+          "promo_active": 1,
+          "traffic_sessions": 13958.0,
+          "inventory_days": 19.0,
+          "competitor_index": 0.84,
+          "conversion_pct": 4.95,
+          "revenue_usd": 62242.89
+        },
+        {
+          "ad_spend_usd": 1496.0,
+          "discount_pct": 3.1,
+          "promo_active": 0,
+          "traffic_sessions": 3081.0,
+          "inventory_days": 40.6,
+          "competitor_index": 1.31,
+          "conversion_pct": 1.46,
+          "revenue_usd": 7401.56
+        },
+        {
+          "ad_spend_usd": 8398.0,
+          "discount_pct": 4.4,
+          "promo_active": 0,
+          "traffic_sessions": 13716.0,
+          "inventory_days": 17.0,
+          "competitor_index": 0.78,
+          "conversion_pct": 1.46,
+          "revenue_usd": 31452.27
+        },
+        {
+          "ad_spend_usd": 6012.0,
+          "discount_pct": 15.2,
+          "promo_active": 0,
+          "traffic_sessions": 10136.0,
+          "inventory_days": 34.1,
+          "competitor_index": 1.12,
+          "conversion_pct": 2.47,
+          "revenue_usd": 28870.25
+        },
+        {
+          "ad_spend_usd": 12263.0,
+          "discount_pct": 24.5,
+          "promo_active": 1,
+          "traffic_sessions": 23080.0,
+          "inventory_days": 27.9,
+          "competitor_index": 1.27,
+          "conversion_pct": 4.75,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 12235.0,
+          "discount_pct": 6.4,
+          "promo_active": 0,
+          "traffic_sessions": 19254.0,
+          "inventory_days": 21.6,
+          "competitor_index": 0.79,
+          "conversion_pct": 2.04,
+          "revenue_usd": 49969.79
+        },
+        {
+          "ad_spend_usd": 11810.0,
+          "discount_pct": 8.1,
+          "promo_active": 0,
+          "traffic_sessions": 18437.0,
+          "inventory_days": 22.4,
+          "competitor_index": 0.75,
+          "conversion_pct": 2.63,
+          "revenue_usd": 59023.15
+        },
+        {
+          "ad_spend_usd": 5709.0,
+          "discount_pct": 0.8,
+          "promo_active": 1,
+          "traffic_sessions": 13128.0,
+          "inventory_days": 12.5,
+          "competitor_index": 0.77,
+          "conversion_pct": 2.7,
+          "revenue_usd": 47277.4
+        },
+        {
+          "ad_spend_usd": 7341.0,
+          "discount_pct": 22.7,
+          "promo_active": 0,
+          "traffic_sessions": 11987.0,
+          "inventory_days": 10.1,
+          "competitor_index": 1.16,
+          "conversion_pct": 3.14,
+          "revenue_usd": 37869.98
+        },
+        {
+          "ad_spend_usd": 4058.0,
+          "discount_pct": 12.0,
+          "promo_active": 0,
+          "traffic_sessions": 9168.0,
+          "inventory_days": 48.9,
+          "competitor_index": 1.14,
+          "conversion_pct": 2.46,
+          "revenue_usd": 27771.31
+        },
+        {
+          "ad_spend_usd": 10550.0,
+          "discount_pct": 30.7,
+          "promo_active": 0,
+          "traffic_sessions": 16662.0,
+          "inventory_days": 10.4,
+          "competitor_index": 1.24,
+          "conversion_pct": 4.25,
+          "revenue_usd": 69294.17
+        },
+        {
+          "ad_spend_usd": 3844.0,
+          "discount_pct": 21.5,
+          "promo_active": 0,
+          "traffic_sessions": 4256.0,
+          "inventory_days": 34.1,
+          "competitor_index": 1.21,
+          "conversion_pct": 4.02,
+          "revenue_usd": 18107.52
+        },
+        {
+          "ad_spend_usd": 11524.0,
+          "discount_pct": 27.2,
+          "promo_active": 1,
+          "traffic_sessions": 20742.0,
+          "inventory_days": 30.3,
+          "competitor_index": 0.96,
+          "conversion_pct": 4.97,
+          "revenue_usd": 95000.0
+        },
+        {
+          "ad_spend_usd": 8486.0,
+          "discount_pct": 12.4,
+          "promo_active": 1,
+          "traffic_sessions": 15559.0,
+          "inventory_days": 21.6,
+          "competitor_index": 1.06,
+          "conversion_pct": 4.02,
+          "revenue_usd": 69505.55
+        },
+        {
+          "ad_spend_usd": 4291.0,
+          "discount_pct": 17.7,
+          "promo_active": 1,
+          "traffic_sessions": 10715.0,
+          "inventory_days": 44.0,
+          "competitor_index": 1.29,
+          "conversion_pct": 3.68,
+          "revenue_usd": 41073.32
+        },
+        {
+          "ad_spend_usd": 11458.0,
+          "discount_pct": 25.2,
+          "promo_active": 0,
+          "traffic_sessions": 17395.0,
+          "inventory_days": 46.2,
+          "competitor_index": 0.79,
+          "conversion_pct": 3.08,
+          "revenue_usd": 59288.69
+        },
+        {
+          "ad_spend_usd": 3491.0,
+          "discount_pct": 9.1,
+          "promo_active": 0,
+          "traffic_sessions": 4354.0,
+          "inventory_days": 45.0,
+          "competitor_index": 0.84,
+          "conversion_pct": 2.46,
+          "revenue_usd": 12112.92
+        },
+        {
+          "ad_spend_usd": 9122.0,
+          "discount_pct": 31.2,
+          "promo_active": 0,
+          "traffic_sessions": 12692.0,
+          "inventory_days": 6.2,
+          "competitor_index": 1.18,
+          "conversion_pct": 3.51,
+          "revenue_usd": 44718.19
+        }
+      ],
+      "created_at": "2026-12-14T13:43:37.392442+00:00"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "MLRUN-12F01FB",
+      "dataset_id": "DS-2E21FF09",
+      "target_column": "revenue_usd",
+      "task_type": "regression",
+      "hyperparams": {
+        "test_size": 0.25,
+        "n_estimators": 20,
+        "max_depth": 4,
+        "scaler": "standard"
+      },
+      "train_rows": 157,
+      "test_rows": 53,
+      "winner": "RidgeRegression",
+      "leaderboard": [
+        {
+          "model": "RidgeRegression",
+          "r2": 0.9677,
+          "rmse": 4067.036,
+          "mae": 2952.953,
+          "train_ms": 1.08
+        },
+        {
+          "model": "RandomForest",
+          "r2": 0.9373,
+          "rmse": 5667.316,
+          "mae": 4098.024,
+          "train_ms": 20.02
+        },
+        {
+          "model": "GradientBoosting",
+          "r2": 0.931,
+          "rmse": 5948.054,
+          "mae": 4554.543,
+          "train_ms": 15.14
+        },
+        {
+          "model": "ExtraTrees",
+          "r2": 0.9241,
+          "rmse": 6237.896,
+          "mae": 4510.017,
+          "train_ms": 13.76
+        }
+      ],
+      "feature_importances": [
+        {
+          "feature": "traffic_sessions",
+          "importance_pct": 48.08
+        },
+        {
+          "feature": "conversion_pct",
+          "importance_pct": 29.74
+        },
+        {
+          "feature": "ad_spend_usd",
+          "importance_pct": 8.91
+        },
+        {
+          "feature": "discount_pct",
+          "importance_pct": 6.33
+        },
+        {
+          "feature": "promo_active",
+          "importance_pct": 4.34
+        },
+        {
+          "feature": "inventory_days",
+          "importance_pct": 2.46
+        },
+        {
+          "feature": "competitor_index",
+          "importance_pct": 0.14
+        }
+      ],
+      "calibration": [
+        {
+          "idx": 1,
+          "actual": 37869.98,
+          "predicted": 41606.577
+        },
+        {
+          "idx": 2,
+          "actual": 36605.23,
+          "predicted": 34237.592
+        },
+        {
+          "idx": 3,
+          "actual": 62363.4,
+          "predicted": 62066.174
+        },
+        {
+          "idx": 4,
+          "actual": 31650.21,
+          "predicted": 38999.306
+        },
+        {
+          "idx": 5,
+          "actual": 21426.27,
+          "predicted": 22660.911
+        },
+        {
+          "idx": 6,
+          "actual": 37492.37,
+          "predicted": 35326.103
+        },
+        {
+          "idx": 7,
+          "actual": 49888.06,
+          "predicted": 58748.714
+        },
+        {
+          "idx": 8,
+          "actual": 60995.62,
+          "predicted": 60327.345
+        },
+        {
+          "idx": 9,
+          "actual": 65848.63,
+          "predicted": 67743.993
+        },
+        {
+          "idx": 10,
+          "actual": 53719.86,
+          "predicted": 54454.497
+        },
+        {
+          "idx": 11,
+          "actual": 25727.0,
+          "predicted": 28923.805
+        },
+        {
+          "idx": 12,
+          "actual": 16769.35,
+          "predicted": 10535.704
+        },
+        {
+          "idx": 13,
+          "actual": 29261.38,
+          "predicted": 27037.829
+        },
+        {
+          "idx": 14,
+          "actual": 40768.94,
+          "predicted": 45038.325
+        },
+        {
+          "idx": 15,
+          "actual": 45226.36,
+          "predicted": 49071.514
+        },
+        {
+          "idx": 16,
+          "actual": 39276.15,
+          "predicted": 43627.863
+        },
+        {
+          "idx": 17,
+          "actual": 15782.85,
+          "predicted": 11512.189
+        },
+        {
+          "idx": 18,
+          "actual": 80295.3,
+          "predicted": 74993.494
+        },
+        {
+          "idx": 19,
+          "actual": 16057.17,
+          "predicted": 19424.035
+        },
+        {
+          "idx": 20,
+          "actual": 76213.81,
+          "predicted": 75340.124
+        },
+        {
+          "idx": 21,
+          "actual": 17529.06,
+          "predicted": 17194.373
+        },
+        {
+          "idx": 22,
+          "actual": 67885.51,
+          "predicted": 67371.294
+        },
+        {
+          "idx": 23,
+          "actual": 40459.5,
+          "predicted": 39624.572
+        },
+        {
+          "idx": 24,
+          "actual": 16405.23,
+          "predicted": 15188.328
+        },
+        {
+          "idx": 25,
+          "actual": 12733.41,
+          "predicted": 16842.94
+        },
+        {
+          "idx": 26,
+          "actual": 53601.99,
+          "predicted": 58832.607
+        },
+        {
+          "idx": 27,
+          "actual": 28870.25,
+          "predicted": 28325.193
+        },
+        {
+          "idx": 28,
+          "actual": 57087.05,
+          "predicted": 57784.865
+        },
+        {
+          "idx": 29,
+          "actual": 95000.0,
+          "predicted": 87233.232
+        },
+        {
+          "idx": 30,
+          "actual": 58707.0,
+          "predicted": 59869.715
+        }
+      ],
+      "created_at": "2026-12-14T13:43:37.524995+00:00"
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUD-B2FCCB",
+      "action": "MODEL_ARENA_TRAINED",
+      "detail": "Trained 4 algorithms on revenue_usd; winner=RidgeRegression",
+      "timestamp": "2026-12-14T13:43:37.524995+00:00"
+    }
+  ],
+  "batch_jobs": [
+    {
+      "id": "BATCH-6CAC28",
+      "dataset_id": "DS-2E21FF09",
+      "rows_scored": 15,
+      "anomaly_count": 8,
+      "created_at": "2026-12-14T13:43:37.551187+00:00"
+    }
+  ]
+}

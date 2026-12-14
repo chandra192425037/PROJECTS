@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Encrypted Ballots Inspector{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-11">
+
+        <!-- Header -->
+        <div class="card card-cyber authority-header-card p-4 mb-4">
+            <span class="badge bg-light border border-info text-cyan font-mono px-3 py-1 mb-2 align-self-start">MODULE 2 & 3: CRYPTOGRAPHIC BALLOT REGISTRY</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h1 class="h3 fw-bold mb-1 text-dark">Encrypted Ballots & Digital Signature Inspector</h1>
+                    <p class="text-secondary small mb-0">Inspect RSA-OAEP ciphertexts and trigger live RSA-PSS signature verification tests</p>
+                </div>
+                <!-- Election Filter -->
+                <form method="GET" action="{{ url_for('admin.ballots') }}" class="d-flex align-items-center gap-2">
+                    <select name="election_id" class="form-select form-select-sm form-select-cyber w-auto" onchange="this.form.submit()">
+                        <option value="">All Elections</option>
+                        {% for el in elections %}
+                            <option value="{{ el.id }}" {% if selected_election_id == el.id %}selected{% endif %}>{{ el.title }}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <!-- Secrecy Guarantee Notice -->
+        <div class="alert alert-light border border-secondary p-3 mb-4 small text-secondary">
+            <i class="bi bi-shield-lock-fill text-cyan me-1"></i> <strong>Zero Plaintext Guarantee:</strong> As specified in the security model, candidate selections are encrypted under the Authority's RSA-2048 public key with OAEP padding. Plaintext candidate selections are never visible in this registry and cannot be decoded until post-closure tallying.
+        </div>
+
+        <!-- Ballots Table -->
+        <div class="card card-cyber">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-cyber align-middle">
+                        <thead>
+                            <tr>
+                                <th>Ballot UUID</th>
+                                <th>Election</th>
+                                <th>Voter Ref</th>
+                                <th>RSA-OAEP Ciphertext (Snippet)</th>
+                                <th>SHA-256 Receipt Hash</th>
+                                <th>Live Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in ballots %}
+                                <tr>
+                                    <td>
+                                        <span class="font-mono text-cyan fw-bold">{{ b.ballot_uuid }}</span>
+                                        <div class="small text-muted">{{ b.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC') }}</div>
+                                    </td>
+                                    <td class="small fw-bold text-light">{{ b.election.title }}</td>
+                                    <td>
+                                        <span class="badge bg-dark border border-secondary text-secondary font-mono">Voter #{{ b.voter_id }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="font-mono text-muted small text-break p-1 rounded" style="background: #080d19; border: 1px solid #1e293b; max-width: 220px;" title="{{ b.encrypted_ballot }}">
+                                            {{ b.encrypted_ballot[:24] }}...{{ b.encrypted_ballot[-12:] }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="hash-pill font-mono" title="{{ b.ballot_hash }}">{{ b.ballot_hash[:12] }}...</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <button type="button" class="btn btn-sm btn-cyber-outline btn-verify-sig" data-ballot-id="{{ b.id }}">
+                                                <i class="bi bi-shield-check"></i> Verify Signature
+                                            </button>
+                                            <span id="sig-result-{{ b.id }}">
+                                                {% if b.signature and b.signature.is_valid %}
+                                                    <span class="badge bg-success-subtle text-success border border-success"><i class="bi bi-check-circle"></i> Valid</span>
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">No encrypted ballots recorded yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

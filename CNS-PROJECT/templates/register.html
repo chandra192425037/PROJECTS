@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Voter Registration & Electoral Roll Verification{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-3 my-md-4">
+    <div class="col-12 col-lg-8 col-xl-7">
+
+        <div class="card card-cyber card-cyber-glow p-4 p-md-5 position-relative overflow-hidden">
+            <!-- Decorative Watermark Seal -->
+            <img src="{{ url_for('static', filename='images/election_seal.svg') }}" alt="Watermark" class="watermark-seal">
+
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center mb-2">
+                    <img src="{{ url_for('static', filename='images/election_seal.svg') }}" width="64" height="64" alt="Official Seal">
+                </div>
+                <h2 class="h3 fw-bold mt-2 text-dark">Voter Registration Portal</h2>
+                <p class="text-secondary small mb-0">Module 1: Pre-Approved Electoral Roll Verification &amp; 2048-Bit RSA Key Issuance</p>
+            </div>
+
+            <!-- 3-Step Process Progress Pill Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div class="registration-step-pill active">
+                    <span class="badge rounded-circle bg-primary text-white">1</span>
+                    <span class="fw-bold">Roster Check</span>
+                </div>
+                <i class="bi bi-arrow-right text-secondary d-none d-sm-inline"></i>
+                <div class="registration-step-pill">
+                    <span class="badge rounded-circle bg-light text-secondary border">2</span>
+                    <span>Email OTP</span>
+                </div>
+                <i class="bi bi-arrow-right text-secondary d-none d-sm-inline"></i>
+                <div class="registration-step-pill">
+                    <span class="badge rounded-circle bg-light text-secondary border">3</span>
+                    <span>RSA Keys Issued</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info border-0 text-dark small mb-4" style="background: rgba(6, 182, 212, 0.12); border-left: 4px solid var(--accent-cyan) !important;">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-shield-check text-cyan me-2 fs-5 mt-1"></i>
+                    <div>
+                        <strong>Electoral Roll Verification Required:</strong><br>
+                        Your details (Full Name, Voter ID, Date of Birth, Phone, and Email) must strictly match your pre-approved record in the official Electoral Roll. The verification OTP will be dispatched exclusively to the pre-approved email address on file.
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.register') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="full_name">FULL LEGAL NAME *</label>
+                        <input type="text" class="form-control form-control-cyber" id="full_name" name="full_name" value="{{ form_data.get('full_name', '') }}" placeholder="e.g. Alice Montgomery" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="voter_id">OFFICIAL VOTER ID *</label>
+                        <input type="text" class="form-control form-control-cyber font-mono text-cyan" id="voter_id" name="voter_id" value="{{ form_data.get('voter_id', '') }}" placeholder="e.g. VOTER016" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="dob">DATE OF BIRTH (MUST BE 18+) *</label>
+                        <input type="date" class="form-control form-control-cyber font-mono" id="dob" name="dob" value="{{ form_data.get('dob', '') }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="phone">PHONE NUMBER *</label>
+                        <input type="tel" class="form-control form-control-cyber font-mono" id="phone" name="phone" value="{{ form_data.get('phone', '') }}" placeholder="e.g. +1555000016" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-secondary fw-semibold" for="email">AUTHORIZED EMAIL ADDRESS *</label>
+                        <input type="email" class="form-control form-control-cyber" id="email" name="email" value="{{ form_data.get('email', '') }}" placeholder="e.g. voter016@university.edu" required>
+                        <small class="text-muted" style="font-size: 0.75rem;">Must match your pre-approved roster address. A real 6-digit verification code will be sent here.</small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="password">CREATE SECURE PASSWORD *</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control form-control-cyber" id="password" name="password" placeholder="Min 8 chars, 1 upper, 1 num, 1 sym" required>
+                            <button type="button" class="btn btn-outline-secondary password-toggle" data-target="password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary fw-semibold" for="confirm_password">CONFIRM PASSWORD *</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control form-control-cyber" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                            <button type="button" class="btn btn-outline-secondary password-toggle" data-target="confirm_password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-3 rounded" style="background: var(--bg-input); border: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="bi bi-shield-lock text-cyan me-1"></i> <strong>Cryptographic Key Derivation Notice:</strong> Your password is salted and hashed using PBKDF2-HMAC-SHA256 (600,000 iterations). A secondary key derived from your password encrypts your dedicated 2048-bit RSA private signing key at rest via AES-256-GCM.
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-cyber-cyan btn-lg fw-semibold shadow">
+                        <i class="bi bi-check2-circle me-1"></i> Verify Eligibility &amp; Dispatches Email OTP
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <p class="small text-secondary mb-0">
+                    Already registered and verified? <a href="{{ url_for('auth.login') }}" class="text-cyan text-decoration-none fw-bold">Sign In to Voting Portal</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

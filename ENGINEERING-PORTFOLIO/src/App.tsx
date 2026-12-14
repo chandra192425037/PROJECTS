@@ -1,26 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import {
   ArrowDown,
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Copy,
-  Cpu,
   ExternalLink,
-  FolderGit2,
   Github,
-  GraduationCap,
-  Layers,
-  Mail,
-  MapPin,
-  Shield,
-  Sparkles,
-  Terminal,
+  Plus,
   X,
 } from 'lucide-react';
 import {
@@ -31,74 +22,88 @@ import {
   SKILLS_GROUPS,
 } from './data/projects';
 import {
-  AnimatedPlasmaLinesDivider,
-  DiscreteExpandingTabs,
-  HolographicCard,
-  MagneticButton,
-  OdometerCounter,
-  SpatialDepthHUD,
-  SpatialScrollStage,
-  VelocityMarquee,
+  BespokeCursor,
+  CurtainPreloader,
+  ScrollManifesto,
+  SplitMaskLine,
+  StudioButton,
 } from './components/AlphenexMotion';
-import { ThreeSpatialCorridor } from './components/ThreeVolcanicFogHero';
+import { SilkObsidianShader } from './components/ThreeVolcanicFogHero';
+import { ProjectArtwork } from './components/ProjectArtwork';
 
-function getChapterLabel(progress: number): string {
-  if (progress < 0.22) return '01 / CORRIDOR ENTRY';
-  if (progress < 0.48) return '02 / AI STACK MONOLITHS';
-  if (progress < 0.78) return '03 / 3D PROJECT VAULT';
-  return '04 / ARCHITECT CHAMBER';
+const CATEGORIES = [
+  'All (15)',
+  'AI & Deep Learning',
+  'Computer Vision & Data',
+  'Cloud & Security',
+  'Systems & Simulation',
+];
+
+function useChennaiClock() {
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const update = () => {
+      try {
+        const str = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        setTime(str);
+      } catch {
+        setTime(new Date().toTimeString().slice(0, 8));
+      }
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
 }
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<string>('All (15)');
-  const [asciiMode, setAsciiMode] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [scrollPct, setScrollPct] = useState(0);
+  const [viewMode, setViewMode] = useState<'slides' | 'index'>('slides');
+  const [openSkillIdx, setOpenSkillIdx] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<EngineeringProject | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const heroWrapRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
-  const touchStartX = useRef<number | null>(null);
+  const slidesRef = useRef<HTMLDivElement>(null);
+  const istTime = useChennaiClock();
 
-  // Smooth Lenis Scroll + Sync Global 3D Camera Flight Progress
+  // Floating Index Preview Tracker (Dennis Snellenberg style)
+  const rawPreviewX = useMotionValue(0);
+  const rawPreviewY = useMotionValue(0);
+  const previewX = useSpring(rawPreviewX, { stiffness: 260, damping: 28, mass: 0.6 });
+  const previewY = useSpring(rawPreviewY, { stiffness: 260, damping: 28, mass: 0.6 });
+
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.25, smoothWheel: true });
-
-    const syncProgress = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      scrollProgressRef.current = p;
-      setScrollPct(p);
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    const sync = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgressRef.current = Math.max(0, Math.min(1, window.scrollY / max));
     };
-
-    lenis.on('scroll', syncProgress);
-    window.addEventListener('scroll', syncProgress, { passive: true });
-    syncProgress();
+    lenis.on('scroll', sync);
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
 
     let raf = 0;
-    const rafLoop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(rafLoop);
+    const loop = (t: number) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(rafLoop);
+    raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', syncProgress);
+      window.removeEventListener('scroll', sync);
       lenis.destroy();
     };
   }, []);
-
-  // Scroll-Driven 3D Hero Exit Transforms (Hero pitches cleanly into Z-depth as camera flies forward)
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroWrapRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroScale = useTransform(heroScroll, [0, 0.75, 1], [1, 0.88, 0.78]);
-  const heroRotateX = useTransform(heroScroll, [0, 0.8, 1], [0, 14, 22]);
-  const heroY = useTransform(heroScroll, [0, 1], [0, -70]);
-  const heroOpacity = useTransform(heroScroll, [0, 0.65, 0.95], [1, 0.35, 0]);
 
   const filteredProjects =
     activeCategory === 'All (15)'
@@ -106,28 +111,30 @@ export default function App() {
       : ENGINEERING_PROJECTS.filter((p) => p.category === activeCategory);
 
   useEffect(() => {
-    setActiveSlide(0);
+    if (slidesRef.current) slidesRef.current.scrollTo({ left: 0, behavior: 'smooth' });
   }, [activeCategory]);
 
-  // Keyboard arrow support for 3D Coverflow
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (selectedProject) {
-        if (e.key === 'Escape') setSelectedProject(null);
-        return;
-      }
-      if (e.key === 'ArrowRight') {
-        setActiveSlide((prev) => Math.min(filteredProjects.length - 1, prev + 1));
-      } else if (e.key === 'ArrowLeft') {
-        setActiveSlide((prev) => Math.max(0, prev - 1));
-      }
+      if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [filteredProjects.length, selectedProject]);
+  }, []);
 
-  const stepSlide = (idx: number) => {
-    setActiveSlide(Math.max(0, Math.min(filteredProjects.length - 1, idx)));
+  const nudgeSlides = (dir: number) => {
+    const el = slidesRef.current;
+    if (!el) return;
+    const step = Math.min(460, el.clientWidth * 0.8);
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  const stepSelected = (dir: number) => {
+    if (!selectedProject) return;
+    const cur = filteredProjects.findIndex((p) => p.id === selectedProject.id);
+    if (cur < 0) return;
+    const next = (cur + dir + filteredProjects.length) % filteredProjects.length;
+    setSelectedProject(filteredProjects[next]);
   };
 
   const copyEmail = async () => {
@@ -140,482 +147,459 @@ export default function App() {
     }
   };
 
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <div className="relative min-h-screen bg-[#16161a] text-white selection:bg-[#ff6b2b]/40">
-      {/* Continuous Scroll-Driven 3D Obsidian Corridor Background (Zero Globes / Zero Circles) */}
-      <ThreeSpatialCorridor asciiMode={asciiMode} scrollProgressRef={scrollProgressRef} />
+    <div id="top" className="relative min-h-screen bg-[#0b0b0d] text-[#f2efe9]">
+      <CurtainPreloader />
+      <BespokeCursor />
 
-      {/* Subtle Neutral-Charcoal Mist Overlays */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute inset-0 fog-veil-a" />
-        <div className="absolute inset-0 fog-veil-b" />
-      </div>
+      {/* Custom GLSL Dark-Obsidian Silk Wave Background */}
+      <SilkObsidianShader scrollProgressRef={scrollProgressRef} />
 
-      {/* Live 3D Scroll Telemetry & Right-Edge Laser Depth Scrub */}
-      <SpatialDepthHUD progress={scrollPct} chapterLabel={getChapterLabel(scrollPct)} />
-
-      {/* Minimal Floating Obsidian Glass Navbar */}
-      <header className="fixed top-4 inset-x-0 z-40 px-4 pointer-events-none">
-        <div className="max-w-7xl mx-auto px-5 py-3 rounded-full bg-[#191920]/80 border border-white/10 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-wrap items-center justify-between gap-4 pointer-events-auto">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e]" />
-            <span className="font-mono text-xs tracking-[0.16em] uppercase text-white font-semibold">
-              G Chandravardhan Reddy
-            </span>
+      {/* Minimal Studio Top Bar (Zero floating capsule) */}
+      <header className="fixed top-0 inset-x-0 z-40 px-6 sm:px-10 py-5 backdrop-blur-md bg-[#0b0b0d]/55 border-b border-white/[0.06]">
+        <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-4 text-xs">
+          <a href="#top" className="flex items-center gap-2.5 font-medium tracking-tight text-[#f2efe9]">
+            <span className="w-1.5 h-1.5 bg-[#ff4d00] inline-block" />
+            <span>G. Chandravardhan Reddy</span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-300">
-            <a href="#skills" className="hover:text-white transition">02 Architecture</a>
-            <a href="#projects" className="hover:text-white transition">03 3D Vault</a>
-            <a href="#contact" className="hover:text-[#ff6b2b] transition">04 Engineer</a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setAsciiMode((v) => !v)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono border transition ${
-                asciiMode
-                  ? 'bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e] text-white border-transparent'
-                  : 'bg-[#25252d] text-zinc-200 border-white/10 hover:border-white/25'
-              }`}
-            >
-              {asciiMode ? 'ASCII Corridor: ON' : 'ASCII Corridor: OFF'}
-            </button>
-            <a
-              href={PORTFOLIO_PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#16161a] hover:bg-[#ff6b2b] hover:text-white transition"
-            >
-              <Github className="w-3.5 h-3.5" /> GitHub
-            </a>
+          <div className="hidden md:flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#8b8882]">
+            <span>Chennai, IN</span>
+            <span>—</span>
+            <span className="tabular-nums text-[#f2efe9]/80">{istTime} IST</span>
           </div>
+
+          <nav className="flex items-center gap-6 sm:gap-8 font-mono-tech text-[11px] uppercase tracking-[0.16em]">
+            <a href="#work" className="hover-underline text-[#f2efe9]">
+              Work ({ENGINEERING_PROJECTS.length})
+            </a>
+            <a href="#practice" className="hover-underline text-[#f2efe9]">
+              Practice
+            </a>
+            <a href="#contact" className="hover-underline text-[#ff4d00]">
+              Contact
+            </a>
+          </nav>
         </div>
       </header>
 
-      {/* CHAPTER 01: Sticky Spatial Scroll Entry (Camera Flies Straight Down Obsidian Corridor) */}
-      <section id="top" ref={heroWrapRef} className="relative z-10 min-h-[115vh]">
-        <div className="sticky top-0 min-h-screen flex items-center pt-20 pb-10 perspective-stage">
-          <motion.div
-            style={{
-              scale: heroScale,
-              rotateX: heroRotateX,
-              y: heroY,
-              opacity: heroOpacity,
-              transformOrigin: '50% 45% -160px',
-            }}
-            className="max-w-7xl mx-auto px-6 w-full preserve-3d will-change-transform"
-          >
-            <div className="max-w-3xl space-y-6">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-[#1e1e24]/85 border border-white/10 backdrop-blur-xl text-xs font-mono text-zinc-200"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6b2b]" />
-                <span>3RD YEAR STUDENT · SAVEETHA SCHOOL OF ENGINEERING · DEPT OF AI &amp; ML</span>
-              </motion.div>
+      {/* HERO: Clean Editorial Typographic Staging */}
+      <section className="relative z-10 min-h-screen flex flex-col justify-between pt-28 pb-10 px-6 sm:px-10 max-w-[1380px] mx-auto">
+        <div className="pt-8 sm:pt-14 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#8b8882]">
+          <span>Saveetha School of Engineering · B.Tech AI &amp; ML (Year III)</span>
+          <span>Folio Archive · 2024 — 2026</span>
+        </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.08 }}
-                className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold leading-[0.98] text-white tracking-tight"
-              >
-                G Chandravardhan{' '}
-                <span className="bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e] bg-clip-text text-transparent">
-                  Reddy
-                </span>
-              </motion.h1>
+        <div className="my-auto py-12">
+          <h1 className="text-[clamp(2.8rem,7.2vw,6.8rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-[#f2efe9]">
+            <SplitMaskLine delay={0.68}>Designing &amp; engineering</SplitMaskLine>
+            <SplitMaskLine delay={0.76}>
+              <span className="font-editorial italic font-normal text-[#ff4d00] pr-3">intelligent</span>
+              systems from
+            </SplitMaskLine>
+            <SplitMaskLine delay={0.84}>model weights to webGL.</SplitMaskLine>
+          </h1>
+        </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.16 }}
-                className="text-base sm:text-xl text-zinc-300 leading-relaxed max-w-2xl"
-              >
-                AI &amp; Machine Learning Engineer at{' '}
-                <span className="text-white font-medium">Saveetha School of Engineering (SIMATS)</span> — scrolling into
-                applied Deep Learning, Computer Vision, Cloud FinOps, and Spatial 3D Systems.
-              </motion.p>
+        <div className="pt-8 border-t border-white/[0.1] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <p className="max-w-md text-sm sm:text-base text-[#b8b4ad] leading-relaxed">
+            Fifteen applied projects across Deep Learning, Computer Vision, Cloud FinOps, and interactive
+            3D software — engineered end-to-end by{' '}
+            <span className="text-[#f2efe9] font-medium">G Chandravardhan Reddy</span>.
+          </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-4 pt-2"
-              >
-                <MagneticButton href="#projects">
-                  Enter 3D Project Vault <ArrowUpRight className="w-4 h-4" />
-                </MagneticButton>
-                <MagneticButton href="#contact" variant="ghost">
-                  <Mail className="w-4 h-4 text-[#ff6b2b]" /> Engineer Profile
-                </MagneticButton>
-              </motion.div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.32 }}
-              className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl"
-            >
-              {[
-                { label: 'AI & Full-Stack Builds', value: 15, suffix: '' },
-                { label: '3D WebGL Digital Twins', value: 13, suffix: '+' },
-                { label: 'End-to-End Pipelines', value: 16, suffix: '' },
-                { label: 'Automated Pytest Checks', value: 82, suffix: '+' },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="p-5 rounded-2xl bg-[#1a1a21]/80 border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)]"
-                >
-                  <div className="text-3xl font-extrabold bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e] bg-clip-text text-transparent">
-                    <OdometerCounter target={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-xs text-zinc-300 mt-1">{stat.label}</div>
-                </div>
-              ))}
-            </motion.div>
-
-            <div className="mt-10 flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-400">
-              <ArrowDown className="w-4 h-4 text-[#ff6b2b] animate-bounce" />
-              <span>Scroll to navigate the 3D corridor</span>
-            </div>
-          </motion.div>
+          <StudioButton onClick={() => scrollToSection('work')} variant="solid">
+            Selected Work <ArrowDown className="w-3.5 h-3.5" />
+          </StudioButton>
         </div>
       </section>
 
-      <div className="relative z-10">
-        <VelocityMarquee
-          items={[
-            'Saveetha School of Engineering',
-            'Department of AI & ML · 3rd Year',
-            'PyTorch & DistilBERT',
-            'scikit-learn & SHAP',
-            'Computer Vision INT8 Edge',
-            'Three.js PBR + WebGL',
-            'FastAPI & React TypeScript',
-            'Spatial Scroll Choreography',
-            'Multi-Region Cloud FinOps',
-          ]}
-        />
-      </div>
-
-      {/* CHAPTER 02: Scroll-Driven 3D Capabilities Stage */}
-      <section id="skills" className="relative z-10 max-w-7xl mx-auto px-6 py-24">
-        <SpatialScrollStage className="space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-[0.22em] text-[#ff6b2b]">Chapter 02 · Technical Focus</div>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold mt-2 text-white">AI &amp; ML Capabilities</h2>
+      {/* PRACTICE: Scroll-Lit Manifesto & Hairline Spec Accordion */}
+      <section id="practice" className="relative z-10 px-6 sm:px-10 py-28 sm:py-36 max-w-[1380px] mx-auto border-t border-white/[0.08]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4 space-y-3">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#ff4d00]">
+              01 / Engineering Practice
             </div>
-            <p className="text-sm text-zinc-400 max-w-md">
-              Architectural engineering disciplines built across neural modeling, quantized computer vision, cloud FinOps, and spatial 3D software.
+            <p className="text-xs text-[#8b8882] max-w-xs leading-relaxed">
+              Bridging statistical ML rigor with real-time browser graphics so complex models are observable,
+              verifiable, and intuitive to inspect.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SKILLS_GROUPS.map((grp, i) => (
-              <HolographicCard key={grp.group} className="h-full architectural-grid-bg">
-                <div className="p-7 space-y-5">
-                  <div className="flex items-center gap-3 text-base font-bold text-white">
-                    <span className="p-2.5 rounded-xl bg-[#272730] border border-white/10 text-[#ff6b2b]">
-                      {i === 0 ? <Cpu className="w-4 h-4" /> : i === 1 ? <Shield className="w-4 h-4" /> : <Terminal className="w-4 h-4" />}
-                    </span>
-                    {grp.group}
+          <div className="lg:col-span-8 space-y-16">
+            <ScrollManifesto
+              text="I build reproducible AI pipelines, calibrated predictors, and interactive spatial interfaces that turn dense model internals into tangible software."
+              accentWords={['reproducible', 'interactive', 'tangible']}
+            />
+
+            {/* Editorial Hairline Accordion (Zero bento cards) */}
+            <div className="border-t border-white/[0.1]">
+              {SKILLS_GROUPS.map((grp, idx) => {
+                const isOpen = openSkillIdx === idx;
+                return (
+                  <div key={grp.group} className="border-b border-white/[0.1]">
+                    <button
+                      type="button"
+                      onClick={() => setOpenSkillIdx(isOpen ? -1 : idx)}
+                      className="w-full py-6 flex items-center justify-between gap-4 text-left group"
+                    >
+                      <div className="flex items-baseline gap-5">
+                        <span className="font-mono-tech text-xs text-[#8b8882]">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-lg sm:text-2xl font-medium tracking-tight text-[#f2efe9] group-hover:text-[#ff4d00] transition-colors">
+                          {grp.group}
+                        </span>
+                      </div>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="p-1 text-[#8b8882] group-hover:text-[#f2efe9]"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </motion.span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pb-7 pl-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-[#b8b4ad]">
+                            {grp.items.map((item) => (
+                              <div key={item} className="flex items-start gap-2.5">
+                                <span className="mt-2 w-1 h-1 bg-[#ff4d00] shrink-0" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                  <ul className="space-y-3 text-sm text-zinc-300">
-                    {grp.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-sm bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </HolographicCard>
-            ))}
+                );
+              })}
+            </div>
           </div>
-        </SpatialScrollStage>
+        </div>
       </section>
 
-      <AnimatedPlasmaLinesDivider label="Chapter 03 · Interactive 3D Spatial Project Vault" />
+      {/* WORK: Interactive Exhibition Slides & Floating-Preview Archive Index */}
+      <section id="work" className="relative z-10 px-6 sm:px-10 py-24 sm:py-32 max-w-[1380px] mx-auto border-t border-white/[0.08] space-y-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="space-y-3">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#ff4d00]">
+              02 / Selected Work
+            </div>
+            <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#f2efe9]">
+              Project <span className="font-editorial italic font-normal text-[#ff4d00]">Exhibition</span>
+            </h2>
+          </div>
 
-      {/* CHAPTER 03: True 3D Perspective Coverflow Stage (RotateY + TranslateZ Depth Monoliths) */}
-      <section id="projects" className="relative z-10 max-w-7xl mx-auto px-6 py-20 overflow-hidden">
-        <SpatialScrollStage className="space-y-10">
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-[0.22em] text-[#ff6b2b]">
-                Spatial Coverflow · Click Front Monolith For Full Case Study
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold mt-2 text-white">3D Project Vault</h2>
+          <div className="flex flex-wrap items-center gap-6">
+            {/* Editorial View Switcher */}
+            <div className="inline-flex border border-white/[0.12] p-0.5 font-mono-tech text-[11px] uppercase tracking-[0.14em]">
+              <button
+                type="button"
+                onClick={() => setViewMode('slides')}
+                className={`px-3.5 py-1.5 transition-colors ${
+                  viewMode === 'slides' ? 'bg-[#f2efe9] text-[#0b0b0d]' : 'text-[#8b8882] hover:text-[#f2efe9]'
+                }`}
+              >
+                Gallery Slides
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('index')}
+                className={`px-3.5 py-1.5 transition-colors ${
+                  viewMode === 'index' ? 'bg-[#f2efe9] text-[#0b0b0d]' : 'text-[#8b8882] hover:text-[#f2efe9]'
+                }`}
+              >
+                Index List
+              </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <DiscreteExpandingTabs
-                tabs={['All (15)', 'AI & Deep Learning', 'Computer Vision & Data', 'Cloud & Security', 'Systems & Simulation']}
-                active={activeCategory}
-                onChange={setActiveCategory}
-              />
+            {viewMode === 'slides' && (
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => stepSlide(activeSlide - 1)}
-                  disabled={activeSlide === 0}
-                  aria-label="Previous 3D slide"
-                  className="p-2.5 rounded-full bg-[#1e1e24] border border-white/10 hover:border-[#ff6b2b] disabled:opacity-35 text-white transition"
+                  onClick={() => nudgeSlides(-1)}
+                  aria-label="Previous project slides"
+                  className="w-10 h-10 border border-white/[0.14] flex items-center justify-center hover:border-[#ff4d00] hover:text-[#ff4d00] transition-colors"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ArrowLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => stepSlide(activeSlide + 1)}
-                  disabled={activeSlide >= filteredProjects.length - 1}
-                  aria-label="Next 3D slide"
-                  className="p-2.5 rounded-full bg-[#1e1e24] border border-white/10 hover:border-[#ff6b2b] disabled:opacity-35 text-white transition"
+                  onClick={() => nudgeSlides(1)}
+                  aria-label="Next project slides"
+                  className="w-10 h-10 border border-white/[0.14] flex items-center justify-center hover:border-[#ff4d00] hover:text-[#ff4d00] transition-colors"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            )}
           </div>
+        </div>
 
-          {/* 3D Perspective Coverflow Deck */}
+        {/* Category Hairline Filter Strip */}
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-white/[0.08] pb-4 font-mono-tech text-xs">
+          {CATEGORIES.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`relative pb-1 transition-colors ${
+                  active ? 'text-[#ff4d00]' : 'text-[#8b8882] hover:text-[#f2efe9]'
+                }`}
+              >
+                {cat}
+                {active && (
+                  <motion.span
+                    layoutId="category-rule"
+                    className="absolute left-0 right-0 -bottom-[17px] h-[2px] bg-[#ff4d00]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* VIEW MODE A: Interactive Horizontal Exhibition Plates */}
+        {viewMode === 'slides' ? (
           <div
-            onTouchStart={(e) => {
-              touchStartX.current = e.touches[0].clientX;
-            }}
-            onTouchEnd={(e) => {
-              if (touchStartX.current === null) return;
-              const delta = e.changedTouches[0].clientX - touchStartX.current;
-              if (Math.abs(delta) > 40) stepSlide(activeSlide + (delta < 0 ? 1 : -1));
-              touchStartX.current = null;
-            }}
-            className="relative h-[435px] sm:h-[450px] w-full flex items-center justify-center perspective-stage select-none"
+            ref={slidesRef}
+            className="flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 no-scrollbar"
           >
-            {filteredProjects.map((proj, idx) => {
-              const offset = idx - activeSlide;
-              const abs = Math.abs(offset);
-              if (abs > 3) return null;
+            {filteredProjects.map((proj, idx) => (
+              <motion.article
+                key={proj.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: Math.min(idx * 0.05, 0.25) }}
+                onClick={() => setSelectedProject(proj)}
+                data-cursor="VIEW CASE ↗"
+                className="snap-start shrink-0 w-[85vw] sm:w-[440px] group cursor-pointer flex flex-col border border-white/[0.1] bg-[#101014]/90 hover:border-[#ff4d00]/60 transition-colors duration-300"
+              >
+                <div className="h-[250px] overflow-hidden border-b border-white/[0.08]">
+                  <div className="w-full h-full transform group-hover:scale-[1.045] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <ProjectArtwork project={proj} index={idx} />
+                  </div>
+                </div>
 
-              const isActive = offset === 0;
-              const translateX = offset * 305;
-              const translateZ = isActive ? 70 : -110 - abs * 85;
-              const rotateY = offset === 0 ? 0 : offset > 0 ? -24 - abs * 5 : 24 + abs * 5;
-              const scale = isActive ? 1 : Math.max(0.72, 0.88 - abs * 0.06);
-              const opacity = isActive ? 1 : Math.max(0.28, 0.85 - abs * 0.24);
-              const zIndex = 30 - abs * 5;
-
-              return (
-                <motion.div
-                  key={proj.id}
-                  initial={false}
-                  animate={{
-                    x: translateX,
-                    z: translateZ,
-                    rotateY,
-                    scale,
-                    opacity,
-                  }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-                  style={{ zIndex, transformStyle: 'preserve-3d' }}
-                  onClick={() => (isActive ? setSelectedProject(proj) : stepSlide(idx))}
-                  className={`absolute w-[86vw] sm:w-[410px] cursor-pointer ${
-                    isActive ? 'pointer-events-auto' : 'pointer-events-auto'
-                  }`}
-                >
-                  <HolographicCard className={`h-full ${isActive ? 'ring-1 ring-[#ff6b2b]/50' : ''}`}>
-                    {/* Top Architectural Accent Strip */}
-                    <div
-                      className="h-1.5 w-full"
-                      style={{ background: `linear-gradient(90deg, ${proj.accentFrom}, ${proj.accentTo})` }}
-                    />
-                    <div className="p-7 flex flex-col justify-between min-h-[375px] gap-5 architectural-grid-bg">
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-zinc-400">
-                            MONOLITH {String(idx + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
-                          </span>
-                          <span className="px-3 py-1 rounded-full bg-[#26262e] text-zinc-200 border border-white/10 text-[11px]">
-                            {proj.category}
-                          </span>
-                        </div>
-
-                        <div>
-                          <h3 className="font-display text-2xl font-bold text-white">{proj.title}</h3>
-                          <p className="text-xs font-mono text-[#ff6b2b] mt-1">{proj.tagline}</p>
-                        </div>
-
-                        <p className="text-sm text-zinc-300 leading-relaxed line-clamp-4">{proj.whatItIs}</p>
-                      </div>
-
-                      <div className="space-y-4 pt-3 border-t border-white/10">
-                        <div className="flex flex-wrap gap-1.5">
-                          {proj.stack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2.5 py-0.5 rounded-full bg-[#25252d] border border-white/10 text-[11px] font-mono text-zinc-200"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center justify-between text-xs font-semibold">
-                          <span className="text-[#ff6b2b] inline-flex items-center gap-1">
-                            {isActive ? 'Open Case Study & Demo' : 'Bring Into 3D Focus'} <ArrowUpRight className="w-3.5 h-3.5" />
-                          </span>
-                          <span className="text-zinc-400 font-mono text-[11px]">{proj.metricBadge}</span>
-                        </div>
-                      </div>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8b8882]">
+                      <span>{proj.category}</span>
+                      <span className="text-[#ff4d00]">Case Study ↗</span>
                     </div>
-                  </HolographicCard>
-                </motion.div>
-              );
-            })}
-          </div>
+                    <h3 className="text-2xl font-semibold tracking-tight text-[#f2efe9] group-hover:text-[#ff4d00] transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="text-xs font-mono-tech text-[#8b8882]">{proj.tagline}</p>
+                    <p className="text-sm text-[#b8b4ad] leading-relaxed line-clamp-3 pt-1">
+                      {proj.whatItIs}
+                    </p>
+                  </div>
 
-          {/* Interactive Slide Thumbnails + Quick Navigation Rail */}
-          <div className="flex flex-col items-center gap-4 pt-2">
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {filteredProjects.map((p, idx) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => stepSlide(idx)}
-                  title={p.title}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    activeSlide === idx
-                      ? 'w-8 bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e]'
-                      : 'w-2 bg-zinc-600 hover:bg-zinc-400'
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">
-              Click side monoliths or use Arrow keys (← / →) · Active: {filteredProjects[activeSlide]?.title}
-            </p>
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/[0.07]">
+                    {proj.stack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono-tech text-[10px] uppercase tracking-wider text-[#b8b4ad]"
+                      >
+                        #{tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
           </div>
-        </SpatialScrollStage>
+        ) : (
+          /* VIEW MODE B: Full Editorial Archive Index + Floating Cursor Artwork Preview */
+          <div
+            onMouseMove={(e) => {
+              rawPreviewX.set(e.clientX + 28);
+              rawPreviewY.set(e.clientY - 120);
+            }}
+            onMouseLeave={() => setHoveredIdx(null)}
+            className="relative border-t border-white/[0.1]"
+          >
+            {filteredProjects.map((proj, idx) => (
+              <div
+                key={proj.id}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onClick={() => setSelectedProject(proj)}
+                data-cursor="OPEN ↗"
+                className="group border-b border-white/[0.1] py-6 grid grid-cols-12 items-center gap-4 cursor-pointer hover:px-3 transition-all duration-300"
+              >
+                <span className="col-span-2 sm:col-span-1 font-mono-tech text-xs text-[#8b8882] group-hover:text-[#ff4d00]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div className="col-span-10 sm:col-span-5">
+                  <h3 className="text-xl sm:text-2xl font-medium text-[#f2efe9] group-hover:text-[#ff4d00] transition-colors">
+                    {proj.title}
+                  </h3>
+                  <p className="text-xs text-[#8b8882] sm:hidden mt-1">{proj.tagline}</p>
+                </div>
+                <span className="hidden md:block sm:col-span-3 font-mono-tech text-xs text-[#8b8882]">
+                  {proj.category}
+                </span>
+                <span className="hidden sm:block sm:col-span-2 font-mono-tech text-[11px] text-[#b8b4ad]">
+                  {proj.metricBadge}
+                </span>
+                <span className="hidden sm:flex sm:col-span-1 justify-end text-[#8b8882] group-hover:text-[#ff4d00] transition-transform group-hover:translate-x-1">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </div>
+            ))}
+
+            {/* Floating Artwork Preview Card following Cursor on Index Hover */}
+            <AnimatePresence>
+              {hoveredIdx !== null && filteredProjects[hoveredIdx] && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.88 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.88 }}
+                  transition={{ duration: 0.2 }}
+                  style={{ x: previewX, y: previewY }}
+                  className="fixed top-0 left-0 z-50 w-[300px] h-[195px] border border-white/20 bg-[#0b0b0d] shadow-2xl pointer-events-none hidden lg:block overflow-hidden"
+                >
+                  <ProjectArtwork project={filteredProjects[hoveredIdx]} index={hoveredIdx} compact />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
       </section>
 
-      <AnimatedPlasmaLinesDivider label="Chapter 04 · Architect Profile · Saveetha School of Engineering" />
+      {/* PROFILE & CONTACT: Editorial Academic Colophon */}
+      <section id="contact" className="relative z-10 px-6 sm:px-10 py-28 max-w-[1380px] mx-auto border-t border-white/[0.08]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Clean Portrait Frame (Subtle monochrome -> color on hover, zero fake rings/badges) */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#ff4d00]">
+              03 / Architect &amp; Contact
+            </div>
+            <div className="w-64 sm:w-72 border border-white/[0.12] bg-[#121216] p-2.5 group">
+              <div className="overflow-hidden bg-[#1a1a20]">
+                <img
+                  src={PORTFOLIO_PROFILE.avatarUrl}
+                  alt={PORTFOLIO_PROFILE.fullName}
+                  className="w-full aspect-[4/5] object-cover object-top grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-700 ease-out"
+                />
+              </div>
+              <div className="pt-2.5 px-1 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#8b8882]">
+                <span>@{GITHUB_USER}</span>
+                <span>Year III · AI &amp; ML</span>
+              </div>
+            </div>
+          </div>
 
-      {/* CHAPTER 04: Final Illuminated Profile Chamber */}
-      <section id="contact" className="relative z-10 max-w-7xl mx-auto px-6 py-20">
-        <SpatialScrollStage>
-          <div className="rounded-[30px] bg-[#1a1a22]/90 border border-white/10 backdrop-blur-2xl p-8 md:p-12 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] architectural-grid-bg">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Clean Rounded-Rectangle Portrait Frame */}
-              <div className="lg:col-span-4 flex justify-center lg:justify-start">
-                <div className="w-60 rounded-3xl bg-[#25252d] border border-white/10 p-3 shadow-2xl">
-                  <div className="overflow-hidden rounded-2xl bg-white">
-                    <img
-                      src={PORTFOLIO_PROFILE.avatarUrl}
-                      alt={PORTFOLIO_PROFILE.fullName}
-                      className="w-full aspect-[4/5] object-cover object-top"
-                    />
-                  </div>
-                  <div className="pt-3 px-1 flex items-center justify-between text-xs font-mono text-zinc-300">
-                    <span>@{GITHUB_USER}</span>
-                    <span className="text-[#ff6b2b] font-semibold">AI &amp; ML</span>
-                  </div>
+          {/* Direct Inquiry & Academic Credentials */}
+          <div className="lg:col-span-8 space-y-10">
+            <div className="space-y-4">
+              <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-[#f2efe9]">
+                Let&apos;s build something{' '}
+                <span className="font-editorial italic font-normal text-[#ff4d00]">remarkable.</span>
+              </h2>
+              <p className="text-base sm:text-lg text-[#b8b4ad] leading-relaxed max-w-2xl">
+                {PORTFOLIO_PROFILE.fullName} — {PORTFOLIO_PROFILE.year} in the{' '}
+                <span className="text-[#f2efe9]">{PORTFOLIO_PROFILE.department}</span> at{' '}
+                <span className="text-[#f2efe9]">{PORTFOLIO_PROFILE.institution}</span>, {PORTFOLIO_PROFILE.location}.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-white/[0.1]">
+              <div className="py-6 sm:pr-8 sm:border-r border-white/[0.1] space-y-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8b8882]">
+                  Direct Email
+                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                    className="text-lg font-medium text-[#f2efe9] hover:text-[#ff4d00] transition-colors break-all"
+                  >
+                    {PORTFOLIO_PROFILE.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/[0.15] font-mono-tech text-[10px] uppercase tracking-wider text-[#b8b4ad] hover:border-[#ff4d00] hover:text-[#ff4d00] transition-colors"
+                  >
+                    {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
                 </div>
               </div>
 
-              {/* Clean Credentials & Contact */}
-              <div className="lg:col-span-8 space-y-6">
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#ff6b2b]">Engineer Profile &amp; Contact</div>
-                  <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5">
-                    {PORTFOLIO_PROFILE.fullName}
-                  </h2>
-                  <p className="text-sm text-zinc-300 mt-2 leading-relaxed max-w-2xl">
-                    {PORTFOLIO_PROFILE.year} in the <span className="text-white font-medium">{PORTFOLIO_PROFILE.department}</span> at{' '}
-                    <span className="text-white font-medium">{PORTFOLIO_PROFILE.institution}</span>. Focused on building practical machine
-                    learning models, autonomous vision tools, and interactive 3D engineering software.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl bg-[#141418]/90 border border-white/10 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#ff6b2b]">
-                      <GraduationCap className="w-4 h-4" /> Institution
-                    </div>
-                    <div className="text-sm font-bold text-white">{PORTFOLIO_PROFILE.institution}</div>
-                    <div className="text-xs text-zinc-300">{PORTFOLIO_PROFILE.year} · {PORTFOLIO_PROFILE.department}</div>
-                    <div className="text-xs text-zinc-400 flex items-center gap-1 pt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-zinc-400" /> {PORTFOLIO_PROFILE.location}
-                    </div>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-[#141418]/90 border border-white/10 space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#f43f5e]">
-                      <Mail className="w-4 h-4" /> Email Contact
-                    </div>
-                    <a
-                      href={`mailto:${PORTFOLIO_PROFILE.email}`}
-                      className="block text-sm font-bold text-white hover:text-[#ff6b2b] transition font-mono break-all"
-                    >
-                      {PORTFOLIO_PROFILE.email}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={copyEmail}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[#25252d] hover:bg-[#ff6b2b] text-white border border-white/10 transition"
-                    >
-                      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      {copied ? 'Copied!' : 'Copy Email'}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <MagneticButton href={`mailto:${PORTFOLIO_PROFILE.email}`}>
-                    <Mail className="w-4 h-4" /> Contact Me
-                  </MagneticButton>
+              <div className="py-6 sm:pl-8 space-y-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8b8882]">
+                  Repositories &amp; Course Archive
+                </span>
+                <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
                   <a
                     href={PORTFOLIO_PROFILE.projectsRepoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono font-semibold bg-[#25252d] border border-white/10 hover:border-[#ff6b2b] text-white transition"
+                    className="hover-underline inline-flex items-center gap-1.5 text-[#f2efe9]"
                   >
-                    <FolderGit2 className="w-4 h-4 text-[#ff6b2b]" /> PROJECTS Repo
+                    PROJECTS (16) <ArrowUpRight className="w-3.5 h-3.5 text-[#ff4d00]" />
                   </a>
                   <a
                     href={PORTFOLIO_PROFILE.subjectsRepoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono font-semibold bg-[#25252d] border border-white/10 hover:border-[#f43f5e] text-white transition"
+                    className="hover-underline inline-flex items-center gap-1.5 text-[#f2efe9]"
                   >
-                    <BookOpen className="w-4 h-4 text-[#f43f5e]" /> SUBJECTS Archive
+                    SUBJECTS <ArrowUpRight className="w-3.5 h-3.5 text-[#ff4d00]" />
+                  </a>
+                  <a
+                    href={PORTFOLIO_PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover-underline inline-flex items-center gap-1.5 text-[#f2efe9]"
+                  >
+                    GitHub <ArrowUpRight className="w-3.5 h-3.5 text-[#ff4d00]" />
                   </a>
                 </div>
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <StudioButton href={`mailto:${PORTFOLIO_PROFILE.email}`} variant="solid">
+                Send Email <ArrowUpRight className="w-3.5 h-3.5" />
+              </StudioButton>
+              <StudioButton onClick={() => scrollToSection('top')} variant="outline">
+                Back To Top ↑
+              </StudioButton>
+            </div>
           </div>
-        </SpatialScrollStage>
+        </div>
       </section>
 
-      <footer className="relative z-10 border-t border-white/10 py-8 px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
-          <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#ff6b2b]" />
-            <span>
-              {PORTFOLIO_PROFILE.fullName} · Saveetha School of Engineering (SIMATS) · Dept. of AI &amp; ML
-            </span>
-          </div>
-          <a href={`mailto:${PORTFOLIO_PROFILE.email}`} className="font-mono text-zinc-200 hover:text-[#ff6b2b] transition">
-            {PORTFOLIO_PROFILE.email}
-          </a>
+      <footer className="relative z-10 px-6 sm:px-10 py-6 border-t border-white/[0.08]">
+        <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8b8882]">
+          <span>© 2026 {PORTFOLIO_PROFILE.fullName}</span>
+          <span>Saveetha School of Engineering · AI &amp; ML</span>
         </div>
       </footer>
 
-      {/* Case-Study Modal when Active 3D Project Monolith is Clicked */}
+      {/* ARCHITECTURAL SLIDE-OVER CASE STUDY SHEET */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -623,90 +607,126 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end"
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0, y: 16 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 10 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-[28px] bg-[#1c1c22] border border-white/15 overflow-hidden shadow-2xl"
+              className="w-full max-w-2xl h-full bg-[#101014] border-l border-white/[0.12] flex flex-col"
             >
-              <div
-                className="h-1.5 w-full"
-                style={{ background: `linear-gradient(90deg, ${selectedProject.accentFrom}, ${selectedProject.accentTo})` }}
-              />
-              <div className="p-7 md:p-8 space-y-5 max-h-[86vh] overflow-y-auto">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#ff6b2b]">
-                      {selectedProject.category} · {selectedProject.metricBadge}
-                    </span>
-                    <h3 className="font-display text-3xl font-extrabold text-white mt-1">{selectedProject.title}</h3>
-                    <p className="text-xs font-mono text-zinc-400 mt-0.5">{selectedProject.tagline}</p>
-                  </div>
+              <div className="px-7 py-5 border-b border-white/[0.08] flex items-center justify-between">
+                <div className="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#8b8882]">
+                  <span className="text-[#ff4d00]">{selectedProject.category}</span>
+                  <span>/</span>
+                  <span>{selectedProject.metricBadge}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => stepSelected(-1)}
+                    aria-label="Previous project case study"
+                    className="p-2 border border-white/[0.12] hover:border-[#ff4d00] transition-colors"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepSelected(1)}
+                    aria-label="Next project case study"
+                    className="p-2 border border-white/[0.12] hover:border-[#ff4d00] transition-colors"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="p-2 rounded-full bg-[#26262e] hover:bg-white/15 text-zinc-200 transition"
+                    aria-label="Close drawer"
+                    className="p-2 border border-white/[0.12] hover:border-[#ff4d00] transition-colors ml-1"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
+              </div>
 
-                <div className="p-4 rounded-2xl bg-[#16161a] border border-white/10 space-y-1.5">
-                  <div className="text-xs font-mono uppercase tracking-wider text-zinc-400">What It Is</div>
-                  <p className="text-sm text-zinc-200 leading-relaxed">{selectedProject.whatItIs}</p>
+              <div className="flex-1 overflow-y-auto p-7 sm:p-9 space-y-7">
+                <div className="h-[220px] border border-white/[0.08] overflow-hidden">
+                  <ProjectArtwork
+                    project={selectedProject}
+                    index={Math.max(0, ENGINEERING_PROJECTS.findIndex((p) => p.id === selectedProject.id))}
+                  />
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#16161a] border border-white/10 space-y-1.5">
-                  <div className="text-xs font-mono uppercase tracking-wider text-zinc-400">System Architecture</div>
-                  <p className="text-xs font-mono text-zinc-300 leading-relaxed">{selectedProject.architecture}</p>
+                <div>
+                  <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#f2efe9]">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="font-mono-tech text-xs text-[#ff4d00] mt-1.5">{selectedProject.tagline}</p>
                 </div>
 
-                <div className="space-y-2.5">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#ff6b2b]">What I Did &amp; Implemented</div>
-                  <ul className="space-y-2">
+                <div className="space-y-2 border-t border-white/[0.08] pt-5">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8b8882]">Overview</div>
+                  <p className="text-sm sm:text-base text-[#d4d0c8] leading-relaxed">{selectedProject.whatItIs}</p>
+                </div>
+
+                <div className="space-y-2 border-t border-white/[0.08] pt-5">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8b8882]">
+                    System Architecture
+                  </div>
+                  <p className="font-mono-tech text-xs text-[#f2efe9] bg-[#16161b] border border-white/[0.08] p-4 leading-relaxed">
+                    {selectedProject.architecture}
+                  </p>
+                </div>
+
+                <div className="space-y-3 border-t border-white/[0.08] pt-5">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#ff4d00]">
+                    Key Contributions
+                  </div>
+                  <ul className="space-y-2.5">
                     {selectedProject.contributions.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                        <CheckCircle2 className="w-4 h-4 text-[#ff6b2b] shrink-0 mt-0.5" />
+                      <li key={item} className="flex items-start gap-3 text-sm text-[#d4d0c8] leading-relaxed">
+                        <CheckCircle2 className="w-4 h-4 text-[#ff4d00] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-2 border-t border-white/[0.08] pt-5">
                   {selectedProject.stack.map((tech) => (
-                    <span key={tech} className="px-3 py-1 rounded-full bg-[#25252d] border border-white/10 text-xs font-mono text-zinc-200">
+                    <span
+                      key={tech}
+                      className="px-3 py-1 border border-white/[0.12] font-mono-tech text-[11px] text-[#f2efe9]"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
-                  {selectedProject.liveUrl && (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#ff6b2b] to-[#f43f5e] text-white hover:opacity-95 transition"
-                    >
-                      Launch Live Demo <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+              <div className="px-7 py-5 border-t border-white/[0.08] bg-[#0b0b0d] flex flex-wrap items-center gap-3">
+                {selectedProject.liveUrl && (
                   <a
-                    href={selectedProject.repoUrl}
+                    href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#25252d] border border-white/15 hover:border-white text-white transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ff4d00] text-[#0b0b0d] font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#f2efe9] transition-colors"
                   >
-                    <Github className="w-3.5 h-3.5" /> Source Code on GitHub
+                    Launch Live Demo <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                </div>
+                )}
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/[0.18] font-mono-tech text-xs uppercase tracking-[0.14em] text-[#f2efe9] hover:border-[#ff4d00] hover:text-[#ff4d00] transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" /> Source Code
+                </a>
               </div>
-            </motion.div>
+            </motion.aside>
           </motion.div>
         )}
       </AnimatePresence>

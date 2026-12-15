@@ -1,62 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 
 /**
- * Architectural Opening Curtain Preloader (~0.85s smooth baseline wipe).
- */
-export function CurtainPreloader() {
-  const [pct, setPct] = useState(0);
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let raf = 0;
-    const start = performance.now();
-    const duration = 680;
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setPct(Math.round(eased * 100));
-      if (p < 1) {
-        raf = requestAnimationFrame(step);
-      } else {
-        setTimeout(() => setDone(true), 140);
-      }
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return (
-    <AnimatePresence>
-      {!done && (
-        <motion.div
-          initial={{ y: 0 }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#09090b] flex flex-col justify-between p-8 sm:p-12 pointer-events-none"
-        >
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#8b8882]">
-            <span>G. Chandravardhan Reddy</span>
-            <span>AI &amp; ML Engineering Folio</span>
-          </div>
-
-          <div className="flex items-end justify-between border-b border-white/10 pb-4">
-            <span className="font-editorial italic text-3xl sm:text-5xl text-[#f2efe9]">
-              Loading Index
-            </span>
-            <span className="font-mono-tech text-4xl sm:text-6xl font-medium tabular-nums text-[#ff4d00]">
-              {String(pct).padStart(3, '0')}
-            </span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-/**
- * Custom Physics-Damped Studio Cursor (Desktop pointer only).
- * Morphs cleanly into a concise label badge over [data-cursor] elements.
+ * Custom Physics-Damped Desktop Cursor (subtle dot -> morphs to crisp action label over interactive targets).
  */
 export function BespokeCursor() {
   const [label, setLabel] = useState<string | null>(null);
@@ -74,7 +20,6 @@ export function BespokeCursor() {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       if (!visible) setVisible(true);
-
       const target = e.target as HTMLElement | null;
       const marked = target?.closest('[data-cursor]') as HTMLElement | null;
       setLabel(marked ? marked.getAttribute('data-cursor') : null);
@@ -98,15 +43,15 @@ export function BespokeCursor() {
     >
       <motion.div
         animate={{
-          width: label ? 'auto' : 10,
-          height: label ? 32 : 10,
+          width: label ? 'auto' : 9,
+          height: label ? 32 : 9,
           paddingLeft: label ? 14 : 0,
           paddingRight: label ? 14 : 0,
         }}
         transition={{ type: 'spring', stiffness: 420, damping: 30 }}
         className={`rounded-full flex items-center justify-center whitespace-nowrap ${
           label
-            ? 'bg-[#ff4d00] text-[#0b0b0d] font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em] shadow-xl'
+            ? 'bg-[#ff4d00] text-[#0b0b0d] font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] shadow-xl'
             : 'bg-[#f2efe9] mix-blend-difference'
         }`}
       >
@@ -117,7 +62,7 @@ export function BespokeCursor() {
 }
 
 /**
- * Baseline Clipped Mask Typography Reveal.
+ * Clean Clipped Baseline Reveal for Hero Heading & Intro Lines (Immediate entrance, zero blocking curtain).
  */
 export function SplitMaskLine({
   children,
@@ -131,10 +76,9 @@ export function SplitMaskLine({
   return (
     <span className={`block overflow-hidden ${className}`}>
       <motion.span
-        initial={{ y: '108%' }}
-        whileInView={{ y: '0%' }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ y: '105%', opacity: 0.2 }}
+        animate={{ y: '0%', opacity: 1 }}
+        transition={{ duration: 0.78, delay, ease: [0.16, 1, 0.3, 1] }}
         className="block"
       >
         {children}
@@ -143,73 +87,110 @@ export function SplitMaskLine({
   );
 }
 
-function ManifestoWord({
-  word,
-  progress,
-  range,
-  italic = false,
-}: {
-  word: string;
-  progress: ReturnType<typeof useScroll>['scrollYProgress'];
-  range: [number, number];
-  italic?: boolean;
-}) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
-  return (
-    <span className="relative inline-block mr-[0.26em]">
-      <motion.span
-        style={{ opacity }}
-        className={italic ? 'font-editorial italic text-[#ff4d00] font-normal' : ''}
-      >
-        {word}
-      </motion.span>
-    </span>
-  );
-}
-
 /**
- * Scroll-Linked Word-by-Word Illuminated Statement Paragraph.
+ * Liquid Cloud Flow Projection Overlay:
+ * When clicking any project slide, renders an organic vapor/liquid turbulence cloud bloom
+ * that projects the case study cleanly out of soft mist from your click coordinates.
  */
-export function ScrollManifesto({
-  text,
-  accentWords = [],
+export function LiquidCloudProjection({
+  open,
+  origin,
+  onClose,
+  children,
 }: {
-  text: string;
-  accentWords?: string[];
+  open: boolean;
+  origin: { x: number; y: number } | null;
+  onClose: () => void;
+  children: React.ReactNode;
 }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 0.85', 'end 0.45'],
-  });
-  const words = text.split(' ');
-  const accentSet = new Set(accentWords.map((w) => w.toLowerCase()));
+  const ox = origin ? `${origin.x}px` : '50%';
+  const oy = origin ? `${origin.y}px` : '50%';
 
   return (
-    <p
-      ref={ref}
-      className="text-2xl sm:text-4xl lg:text-[2.85rem] font-medium leading-[1.18] tracking-[-0.025em] text-[#f2efe9]"
-    >
-      {words.map((w, i) => {
-        const start = i / words.length;
-        const end = Math.min(1, start + 1.4 / words.length);
-        const clean = w.replace(/[^a-zA-Z0-9-]/g, '').toLowerCase();
-        return (
-          <ManifestoWord
-            key={`${w}-${i}`}
-            word={w}
-            progress={scrollYProgress}
-            range={[start, end]}
-            italic={accentSet.has(clean)}
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+        >
+          {/* SVG Liquid Displacement Cloud Filter */}
+          <svg className="hidden" aria-hidden="true">
+            <defs>
+              <filter id="liquid-vapor-morph">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="3" seed="7" result="noise">
+                  <animate attributeName="baseFrequency" values="0.02 0.03;0.008 0.014;0.02 0.03" dur="14s" repeatCount="indefinite" />
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="48" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+
+          {/* Expanding Backdrop Mist Veil */}
+          <motion.div
+            initial={{ clipPath: `circle(2% at ${ox} ${oy})`, backdropFilter: 'blur(0px)' }}
+            animate={{ clipPath: `circle(150% at ${ox} ${oy})`, backdropFilter: 'blur(18px)' }}
+            exit={{ clipPath: `circle(0% at ${ox} ${oy})`, backdropFilter: 'blur(0px)' }}
+            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 bg-[#070709]/82"
           />
-        );
-      })}
-    </p>
+
+          {/* Swirling Volumetric Cloud Vapor Bloom projecting out of click origin */}
+          <motion.div
+            initial={{ scale: 0.15, opacity: 0.95 }}
+            animate={{ scale: 2.2, opacity: 0.35 }}
+            exit={{ scale: 0.1, opacity: 0 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              left: ox,
+              top: oy,
+              filter: 'url(#liquid-vapor-morph)',
+              background:
+                'radial-gradient(circle, rgba(255,107,43,0.42) 0%, rgba(242,239,233,0.18) 38%, rgba(255,77,0,0.08) 65%, transparent 78%)',
+            }}
+            className="pointer-events-none fixed -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full"
+          />
+
+          {/* Crisp Projected Case Panel expanding smoothly out of mist */}
+          <motion.div
+            initial={{
+              opacity: 0,
+              scale: 0.72,
+              y: 36,
+              filter: 'blur(18px)',
+              clipPath: 'ellipse(38% 32% at 50% 50%)',
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              clipPath: 'ellipse(140% 140% at 50% 50%)',
+            }}
+            exit={{
+              opacity: 0,
+              scale: 0.84,
+              y: 20,
+              filter: 'blur(14px)',
+              clipPath: 'ellipse(35% 28% at 50% 50%)',
+            }}
+            transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 w-full max-w-3xl max-h-[88vh] rounded-[28px] bg-[#111116]/95 border border-white/15 shadow-[0_32px_90px_-15px_rgba(255,77,0,0.22)] flex flex-col overflow-hidden"
+          >
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
 /**
- * Weighted Editorial Action Link / Button with Bottom-to-Top Fill Sweep.
+ * Weighted Action Pill Button.
  */
 export function StudioButton({
   children,
@@ -240,7 +221,7 @@ export function StudioButton({
       onMouseMove={onMove}
       onMouseLeave={() => setDelta({ x: 0, y: 0 })}
       style={{ transform: `translate3d(${delta.x}px, ${delta.y}px, 0)` }}
-      className={`group relative overflow-hidden inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-xs font-mono-tech uppercase tracking-[0.14em] transition-transform duration-300 ease-out cursor-pointer ${
+      className={`group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs font-mono-tech uppercase tracking-[0.14em] transition-transform duration-300 ease-out cursor-pointer ${
         variant === 'solid'
           ? 'bg-[#f2efe9] text-[#0b0b0d]'
           : 'border border-white/20 text-[#f2efe9] bg-transparent'
@@ -251,11 +232,7 @@ export function StudioButton({
           variant === 'solid' ? 'bg-[#ff4d00]' : 'bg-[#f2efe9]'
         }`}
       />
-      <span
-        className={`relative z-10 inline-flex items-center gap-2.5 transition-colors duration-300 ${
-          variant === 'solid' ? 'group-hover:text-[#0b0b0d]' : 'group-hover:text-[#0b0b0d]'
-        }`}
-      >
+      <span className="relative z-10 inline-flex items-center gap-2.5 group-hover:text-[#0b0b0d] transition-colors duration-300">
         {children}
       </span>
     </div>
